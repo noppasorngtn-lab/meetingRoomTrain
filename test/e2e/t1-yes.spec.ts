@@ -214,7 +214,11 @@ test.describe.serial('เข้าสู่ระบบด้วยรหัส 
     // เฉพาะจดหมายถึงอีเมลนี้ — กล่องเมลใช้ร่วมกับตัวจับเวลาเตือนของ api (เมลเตือนของการจองอื่นไม่ใช่ความผิดของเคสนี้)
     expect((await mails()).filter((m) => m.To.some((t) => t.Address === UNLISTED)), 'Email นอกรายชื่อต้องไม่ได้รับรหัส').toHaveLength(0);
     // เข้าสู่ระบบไม่ได้: ไม่มีรหัสให้กรอก ลองรหัสสมมติแล้วต้องไม่ผ่าน
+    // หน้านี้คือ UI-mrr-002 อยู่แล้วก่อนกด จึงต้องรอคำตอบของ API ก่อน แล้วตรวจว่าไม่เกิด session
+    const answered = page.waitForResponse((r) => r.url().endsWith('/auth/otp/verify'));
     await verify(page, '123456');
+    expect((await answered).status()).toBe(401); // [Inferred] จากโค้ด: ไม่มีรหัสของ Email นี้ → SignInRefused.wrong()
+    expect((await page.request.get('/auth/me')).status()).toBe(401);
     await expect(page).toHaveURL(/\/UI-mrr-002/);
     await ctx.close();
   });

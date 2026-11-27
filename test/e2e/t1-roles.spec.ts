@@ -38,7 +38,12 @@ test.describe('ผู้ใช้หลายคน (BR-mrr-001 · BR-mrr-003)',
     const slot = nearSlot();
     const first = await book(clients.u1, 'open', slot, title('ยกเลิกแล้วจองต่อ'));
     expect((await clients.u1.post(`/bookings/${first.id}/cancel`)).status()).toBeLessThan(300);
-    const second = await book(clients.u2, 'open', slot, title('จองต่อจากที่ยกเลิก'));
+    // ยิงตรงด้วยช่วงเดิม: book() จะย้ายวันเมื่อได้ 409 "ไม่ว่าง" ซึ่งคือความผิดที่เคสนี้ต้องจับ (หลัง book() ครั้งแรก `slot` คือช่วงที่จองได้จริง)
+    const res = await clients.u2.post('/bookings', {
+      data: { roomId: world.rooms.open, startAt: slot.startAt, endAt: slot.endAt, title: title('จองต่อจากที่ยกเลิก'), attendeeIds: [world.users.ra1.id], equipmentIds: [] },
+    });
+    expect(res.status(), await res.text()).toBe(201);
+    const second = await res.json();
     expect(second.status).toBe('CONFIRMED');
     expect(second.message).toBe('จองห้องสำเร็จ');
   });

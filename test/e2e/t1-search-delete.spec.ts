@@ -1,6 +1,6 @@
 import { execFileSync } from 'node:child_process';
 import { expect, test, type Page } from '@playwright/test';
-import { as, nearSlot, stateOf } from './support/world';
+import { as, nearSlot, stateOf, world } from './support/world';
 import { SEARCH_ROOMS as R, ensureRoom, holdEveryRoom, holdSlot, roomStatus, setMaintenance } from './support/search-fixture';
 import { uiDate } from './support/ui-format';
 
@@ -142,10 +142,14 @@ test.describe('room delete · UI-mrr-012', () => {
       await expect(page.getByTestId('ui-mrr-004-ent-003-name').filter({ hasText: NAME })).toHaveCount(0);
       // ไม่แสดงในการจอง: API ไม่รับการจองห้องที่เลิกใช้
       const u1 = await as('u1');
+      // ข้อมูลอื่นต้องถูกต้องครบ (มีผู้เข้าร่วม) ไม่เช่นนั้น API ปฏิเสธที่การตรวจข้อมูลก่อนถึงการตรวจห้อง
       const res = await u1.post('/bookings', {
-        data: { roomId, startAt: slot.startAt, endAt: slot.endAt, title: 'E2E DEL booking', attendeeIds: [], equipmentIds: [] },
+        data: { roomId, startAt: slot.startAt, endAt: slot.endAt, title: 'E2E DEL booking', attendeeIds: [world.users.ra1.id], equipmentIds: [] },
       });
-      expect(res.status()).toBeGreaterThanOrEqual(400);
+      // [Inferred] 404 "ไม่พบห้อง" มาจากโค้ด (BookingRoomNotFound) — EX-mrr-109 ไม่ได้ระบุข้อความ
+      expect(res.status(), await res.text()).toBe(404);
+      expect((await res.json()).message).toBe('ไม่พบห้อง');
+      expect(psql(`select count(*) from bookings where title = 'E2E DEL booking' and start_at = '${slot.startAt}' and status <> 'CANCELLED' and room_version_id in (select id from meeting_room_versions where room_id = '${roomId}')`)).toBe('0');
       await u1.dispose();
     });
   });
