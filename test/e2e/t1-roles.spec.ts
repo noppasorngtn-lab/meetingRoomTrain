@@ -31,6 +31,8 @@ test.afterAll(async () => {
 
 const statusOf = async (who: APIRequestContext, id: string) => (await (await who.get(`/bookings/${id}`)).json()).status as string;
 const msgOf = async (res: { json(): Promise<{ message: string }> }) => (await res.json()).message;
+const dbValue = (sql: string) =>
+  execFileSync('docker', ['exec', 'mrr-db-1', 'psql', '-U', 'mrr', '-d', 'mrr', '-At', '-F', '|', '-c', sql], { encoding: 'utf8' }).trim();
 
 // ------------------------------------------------------------------ จองต่อจากผู้จองที่ยกเลิก · ขอบเขตผู้จอง
 test.describe('ผู้ใช้หลายคน (BR-mrr-001 · BR-mrr-003)', () => {
@@ -401,10 +403,15 @@ test.describe.serial('ห้องปิดปรับปรุง (BR-mrr-012)
   });
 
   test('[real] TC-RMM-UI012-101 RA ตั้งห้องเป็นปิดปรับปรุง → การจองที่มีอยู่คงเดิม (EX-mrr-016 · BR-mrr-012)', async () => {
+    // "คงเดิม" (EX-mrr-016): เก็บห้อง เวลา ผู้จอง หัวข้อ สถานะ ก่อนปิดห้อง แล้วเทียบทั้งแถว
+    const row = () => dbValue(`select room_id, room_version_id, booked_by, title, start_at, end_at, status from bookings where id = '${existing}'`);
+    const before = row();
+    expect(before).toMatch(/\|CONFIRMED$/);
     const body = await toggle(200)();
     expect(body.status).toBe('UNDER_MAINTENANCE');
     expect(body.message).toBe('ตั้งห้องเป็นปิดปรับปรุงแล้ว การจองที่มีอยู่คงเดิม');
     expect(await statusOf(clients.u1, existing)).toBe('CONFIRMED');
+    expect(row(), 'การจองเดิมต้องไม่เปลี่ยน').toBe(before);
   });
 
   test('[real] TC-BKG-UI006-028 จองห้องปิดปรับปรุงจริง → ไม่สร้างการจอง (EX-mrr-081 · BR-mrr-012)', async () => {
@@ -443,10 +450,20 @@ test.describe.serial('ห้องปิดปรับปรุง (BR-mrr-012)
 // ------------------------------------------------------------------ บัญชีไม่ active
 test('[real] TC-AUTH-UI001-109 บัญชี HR ที่ไม่ active ขอรหัส → ข้อความเหมือนปกติ แต่ไม่ส่ง Email (EX-mrr-099 · BR-mrr-026)', async ({ request }) => {
   const MAIL = 'http://localhost:8025/api/v1/messages';
+  const EMAIL = 'e2e.u5.inactive@mrr.local';
+  // given ของ EX-mrr-099: บัญชีมีอยู่ในรายชื่อแต่ไม่ active (ถ้าไม่มีบัญชีเลย เคสจะผ่านแบบเดียวกับ Email นอกรายชื่อ)
+  expect(dbValue(`select active from users where email = '${EMAIL}'`)).toBe('f');
+  const codes = () => dbValue(`select count(*) from login_codes c join users u on u.id = c.user_id where u.email = '${EMAIL}'`);
+  const codesBefore = codes();
   await fetch(MAIL, { method: 'DELETE' });
-  const res = await request.post('http://localhost:4173/auth/otp/request', { data: { email: 'e2e.u5.inactive@mrr.local' } });
+  const res = await request.post('http://localhost:4173/auth/otp/request', { data: { email: EMAIL } });
   expect(res.status()).toBeLessThan(300);
   expect((await res.json()).message).toBe('หากเป็น Email ในระบบ เราได้ส่งรหัสเข้าสู่ระบบไปแล้ว กรุณาตรวจสอบ Email');
   await new Promise((r) => setTimeout(r, 3000));
   expect(((await (await fetch(MAIL)).json()).messages ?? []).filter((m: { To: { Address: string }[] }) => m.To.some((t) => t.Address.includes('u5.inactive')))).toHaveLength(0);
+  // เข้าสู่ระบบไม่ได้: ไม่มีรหัส/ลิงก์ถูกออกให้บัญชีนี้ (หลักฐานหลัก) · ลองรหัสสมมติแล้วไม่เกิด session
+  expect(codes(), 'ต้องไม่มีรหัสใหม่ของบัญชีที่ไม่ active').toBe(codesBefore);
+  const tried = await request.post('http://localhost:4173/auth/otp/verify', { data: { email: EMAIL, code: '123456' } });
+  expect(tried.status(), await tried.text()).toBe(401); // [Inferred] จากโค้ด: SignInRefused.wrong()
+  expect((await request.get('http://localhost:4173/auth/me')).status()).toBe(401);
 });
