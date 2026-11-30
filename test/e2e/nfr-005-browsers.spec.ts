@@ -4,7 +4,7 @@ import { expect, test, type Page } from '@playwright/test';
 /**
  * NFR-mrr-005: Chrome, Safari, Edge, Firefox and a layout that works on mobile.
  * The NFR gives no measurable threshold ("พิสูจน์ด้วย" is empty), so the checks below are QA's operational
- * reading of it [Recommended · TBD: PO to confirm]:
+ * reading of it. The PO accepted these criteria 2026-11-30 (as the user reported · po-decision-nfr005-criteria-2026-11-30.md):
  *   1. the main screens render their heading and the page never scrolls sideways (overflow);
  *   2. the booking form works in the engine: date-time inputs accept a value, the attendee picker opens,
  *      validation shows, and the request carries the Bangkok offset (+07:00);

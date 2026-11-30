@@ -1,0 +1,2184 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\04 - Claude-Training\\workshop\\meetingRoomTrain\\test\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "e2e/nfr-005-browsers.spec.ts",
+      "--project=chromium",
+      "--project=firefox",
+      "--project=webkit-safari",
+      "--project=edge",
+      "--project=mobile-chrome",
+      "--project=mobile-safari",
+      "--reporter=list,json",
+      "--output=C:/Users/NOPPAS~1/AppData/Local/Temp/claude/f1c6ebc6f3ed506d/3606e971-d168-4029-af15-8b067ce9c24c/scratchpad/fix/nfr005"
+    ],
+    "configFile": "C:\\04 - Claude-Training\\workshop\\meetingRoomTrain\\test\\playwright.config.ts",
+    "rootDir": "C:/04 - Claude-Training/workshop/meetingRoomTrain/test/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": "C:\\04 - Claude-Training\\workshop\\meetingRoomTrain\\test\\e2e\\global-setup.ts",
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/NOPPAS~1/AppData/Local/Temp/claude/f1c6ebc6f3ed506d/3606e971-d168-4029-af15-8b067ce9c24c/scratchpad/fix/nfr005",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "C:/04 - Claude-Training/workshop/meetingRoomTrain/test/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "C:/Users/NOPPAS~1/AppData/Local/Temp/claude/f1c6ebc6f3ed506d/3606e971-d168-4029-af15-8b067ce9c24c/scratchpad/fix/nfr005",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "firefox",
+        "name": "firefox",
+        "testDir": "C:/04 - Claude-Training/workshop/meetingRoomTrain/test/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "e2e/nfr-005-browsers.spec.ts"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "C:/Users/NOPPAS~1/AppData/Local/Temp/claude/f1c6ebc6f3ed506d/3606e971-d168-4029-af15-8b067ce9c24c/scratchpad/fix/nfr005",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit-safari",
+        "name": "webkit-safari",
+        "testDir": "C:/04 - Claude-Training/workshop/meetingRoomTrain/test/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "e2e/nfr-005-browsers.spec.ts"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "C:/Users/NOPPAS~1/AppData/Local/Temp/claude/f1c6ebc6f3ed506d/3606e971-d168-4029-af15-8b067ce9c24c/scratchpad/fix/nfr005",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "edge",
+        "name": "edge",
+        "testDir": "C:/04 - Claude-Training/workshop/meetingRoomTrain/test/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "e2e/nfr-005-browsers.spec.ts"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "C:/Users/NOPPAS~1/AppData/Local/Temp/claude/f1c6ebc6f3ed506d/3606e971-d168-4029-af15-8b067ce9c24c/scratchpad/fix/nfr005",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "mobile-chrome",
+        "name": "mobile-chrome",
+        "testDir": "C:/04 - Claude-Training/workshop/meetingRoomTrain/test/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "e2e/nfr-005-browsers.spec.ts"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "C:/Users/NOPPAS~1/AppData/Local/Temp/claude/f1c6ebc6f3ed506d/3606e971-d168-4029-af15-8b067ce9c24c/scratchpad/fix/nfr005",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "mobile-safari",
+        "name": "mobile-safari",
+        "testDir": "C:/04 - Claude-Training/workshop/meetingRoomTrain/test/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "e2e/nfr-005-browsers.spec.ts"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\NOPPAS~1\\AppData\\Local\\Temp\\claude\\f1c6ebc6f3ed506d\\3606e971-d168-4029-af15-8b067ce9c24c\\scratchpad\\fix\\nfr005",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "C:\\04 - Claude-Training\\workshop\\meetingRoomTrain\\test\\e2e",
+        "snapshotDir": "C:\\04 - Claude-Training\\workshop\\meetingRoomTrain\\test\\e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "http://localhost:4173",
+          "locale": "th-TH",
+          "timezoneId": "Asia/Bangkok",
+          "screenshot": "on",
+          "trace": "retain-on-failure",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.4 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\NOPPAS~1\\AppData\\Local\\Temp\\claude\\f1c6ebc6f3ed506d\\3606e971-d168-4029-af15-8b067ce9c24c\\scratchpad\\fix\\nfr005",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "firefox",
+        "testDir": "C:\\04 - Claude-Training\\workshop\\meetingRoomTrain\\test\\e2e",
+        "snapshotDir": "C:\\04 - Claude-Training\\workshop\\meetingRoomTrain\\test\\e2e",
+        "testIgnore": [],
+        "testMatch": "e2e/nfr-005-browsers.spec.ts",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "http://localhost:4173",
+          "locale": "th-TH",
+          "timezoneId": "Asia/Bangkok",
+          "screenshot": "on",
+          "trace": "retain-on-failure",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:157.0) Gecko/20100101 Firefox/157.0",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "firefox"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "firefox"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\NOPPAS~1\\AppData\\Local\\Temp\\claude\\f1c6ebc6f3ed506d\\3606e971-d168-4029-af15-8b067ce9c24c\\scratchpad\\fix\\nfr005",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "webkit-safari",
+        "testDir": "C:\\04 - Claude-Training\\workshop\\meetingRoomTrain\\test\\e2e",
+        "snapshotDir": "C:\\04 - Claude-Training\\workshop\\meetingRoomTrain\\test\\e2e",
+        "testIgnore": [],
+        "testMatch": "e2e/nfr-005-browsers.spec.ts",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "http://localhost:4173",
+          "locale": "th-TH",
+          "timezoneId": "Asia/Bangkok",
+          "screenshot": "on",
+          "trace": "retain-on-failure",
+          "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1792,
+            "height": 1120
+          },
+          "deviceScaleFactor": 2,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "webkit"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "webkit-safari"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\NOPPAS~1\\AppData\\Local\\Temp\\claude\\f1c6ebc6f3ed506d\\3606e971-d168-4029-af15-8b067ce9c24c\\scratchpad\\fix\\nfr005",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "edge",
+        "testDir": "C:\\04 - Claude-Training\\workshop\\meetingRoomTrain\\test\\e2e",
+        "snapshotDir": "C:\\04 - Claude-Training\\workshop\\meetingRoomTrain\\test\\e2e",
+        "testIgnore": [],
+        "testMatch": "e2e/nfr-005-browsers.spec.ts",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "http://localhost:4173",
+          "locale": "th-TH",
+          "timezoneId": "Asia/Bangkok",
+          "screenshot": "on",
+          "trace": "retain-on-failure",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.4 Safari/537.36 Edg/156.0.8078.4",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "channel": "msedge"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "edge"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\NOPPAS~1\\AppData\\Local\\Temp\\claude\\f1c6ebc6f3ed506d\\3606e971-d168-4029-af15-8b067ce9c24c\\scratchpad\\fix\\nfr005",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "mobile-chrome",
+        "testDir": "C:\\04 - Claude-Training\\workshop\\meetingRoomTrain\\test\\e2e",
+        "snapshotDir": "C:\\04 - Claude-Training\\workshop\\meetingRoomTrain\\test\\e2e",
+        "testIgnore": [],
+        "testMatch": "e2e/nfr-005-browsers.spec.ts",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "http://localhost:4173",
+          "locale": "th-TH",
+          "timezoneId": "Asia/Bangkok",
+          "screenshot": "on",
+          "trace": "retain-on-failure",
+          "userAgent": "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.4 Mobile Safari/537.36",
+          "viewport": {
+            "width": 412,
+            "height": 839
+          },
+          "screen": {
+            "width": 412,
+            "height": 915
+          },
+          "deviceScaleFactor": 2.625,
+          "isMobile": true,
+          "hasTouch": true,
+          "defaultBrowserType": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "mobile-chrome"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\NOPPAS~1\\AppData\\Local\\Temp\\claude\\f1c6ebc6f3ed506d\\3606e971-d168-4029-af15-8b067ce9c24c\\scratchpad\\fix\\nfr005",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "mobile-safari",
+        "testDir": "C:\\04 - Claude-Training\\workshop\\meetingRoomTrain\\test\\e2e",
+        "snapshotDir": "C:\\04 - Claude-Training\\workshop\\meetingRoomTrain\\test\\e2e",
+        "testIgnore": [],
+        "testMatch": "e2e/nfr-005-browsers.spec.ts",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "http://localhost:4173",
+          "locale": "th-TH",
+          "timezoneId": "Asia/Bangkok",
+          "screenshot": "on",
+          "trace": "retain-on-failure",
+          "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1",
+          "viewport": {
+            "width": 390,
+            "height": 664
+          },
+          "screen": {
+            "width": 390,
+            "height": 844
+          },
+          "deviceScaleFactor": 3,
+          "isMobile": true,
+          "hasTouch": true,
+          "defaultBrowserType": "webkit"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "mobile-safari"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.64.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "nfr-005-browsers.spec.ts",
+      "file": "nfr-005-browsers.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "หน้าที่ต้องเข้าสู่ระบบ",
+          "file": "nfr-005-browsers.spec.ts",
+          "line": 46,
+          "column": 6,
+          "specs": [
+            {
+              "title": "[real] UI-mrr-004 ค้นหาห้องว่าง แสดงหัวข้อและไม่เลื่อนซ้ายขวา",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 824,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-30T06:45:42.849Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\NOPPAS~1\\AppData\\Local\\Temp\\claude\\f1c6ebc6f3ed506d\\3606e971-d168-4029-af15-8b067ce9c24c\\scratchpad\\fix\\nfr005\\nfr-005-browsers-หน้าที่ต้-048f0-ดงหัวข้อและไม่เลื่อนซ้ายขวา-chromium\\test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "325f7c74d0bf0e0caf83-69c683ce63081b5f515c",
+              "file": "nfr-005-browsers.spec.ts",
+              "line": 54,
+              "column": 5
+            },
+            {
+              "title": "[real] UI-mrr-006 จองห้องประชุม แสดงหัวข้อและไม่เลื่อนซ้ายขวา",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 745,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-30T06:45:43.790Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\NOPPAS~1\\AppData\\Local\\Temp\\claude\\f1c6ebc6f3ed506d\\3606e971-d168-4029-af15-8b067ce9c24c\\scratchpad\\fix\\nfr005\\nfr-005-browsers-หน้าที่ต้-5a253-ดงหัวข้อและไม่เลื่อนซ้ายขวา-chromium\\test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "325f7c74d0bf0e0caf83-ea60b071066827f68820",
+              "file": "nfr-005-browsers.spec.ts",
+              "line": 54,
+              "column": 5
+            },
+            {
+              "title": "[real] UI-mrr-007 การจองของฉัน แสดงหัวข้อและไม่เลื่อนซ้ายขวา",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 758,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-30T06:45:44.546Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\NOPPAS~1\\AppData\\Local\\Temp\\claude\\f1c6ebc6f3ed506d\\3606e971-d168-4029-af15-8b067ce9c24c\\scratchpad\\fix\\nfr005\\nfr-005-browsers-หน้าที่ต้-79baa-ดงหัวข้อและไม่เลื่อนซ้ายขวา-chromium\\test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "325f7c74d0bf0e0caf83-7a77f02c2fe6f95e1dcb",
+              "file": "nfr-005-browsers.spec.ts",
+              "line": 54,
+              "column": 5
+            },
+            {
+              "title": "[stub] ฟอร์มจอง: ช่องวันเวลารับค่า เลือกผู้เข้าร่วมได้ และคำขอส่งเวลาเป็น +07:00",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 518,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-30T06:45:45.313Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\NOPPAS~1\\AppData\\Local\\Temp\\claude\\f1c6ebc6f3ed506d\\3606e971-d168-4029-af15-8b067ce9c24c\\scratchpad\\fix\\nfr005\\nfr-005-browsers-หน้าที่ต้-dfc80-ด้-และคำขอส่งเวลาเป็น-07-00-chromium\\test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "325f7c74d0bf0e0caf83-07d87ca2f2460d71ce9b",
+              "file": "nfr-005-browsers.spec.ts",
+              "line": 62,
+              "column": 3
+            },
+            {
+              "title": "[real] ฟอร์มจอง: กดยืนยันทั้งที่ว่าง แจ้งทุกช่องที่ขาด",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 365,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-30T06:45:45.843Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\NOPPAS~1\\AppData\\Local\\Temp\\claude\\f1c6ebc6f3ed506d\\3606e971-d168-4029-af15-8b067ce9c24c\\scratchpad\\fix\\nfr005\\nfr-005-browsers-หน้าที่ต้-54286-้งที่ว่าง-แจ้งทุกช่องที่ขาด-chromium\\test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "325f7c74d0bf0e0caf83-d5faaf78679b22f48f7e",
+              "file": "nfr-005-browsers.spec.ts",
+              "line": 82,
+              "column": 3
+            },
+            {
+              "title": "[real] อุปกรณ์สัมผัส: ปุ่มยืนยันและยกเลิกกดได้ (≥ 24 px) และอยู่ในจอ",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "ตรวจเฉพาะอุปกรณ์สัมผัส",
+                      "location": {
+                        "file": "C:\\04 - Claude-Training\\workshop\\meetingRoomTrain\\test\\e2e\\nfr-005-browsers.spec.ts",
+                        "line": 92,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 122,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-30T06:45:46.240Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "ตรวจเฉพาะอุปกรณ์สัมผัส",
+                          "location": {
+                            "file": "C:\\04 - Claude-Training\\workshop\\meetingRoomTrain\\test\\e2e\\nfr-005-browsers.spec.ts",
+                            "line": 92,
+                            "column": 10
+                          }
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\NOPPAS~1\\AppData\\Local\\Temp\\claude\\f1c6ebc6f3ed506d\\3606e971-d168-4029-af15-8b067ce9c24c\\scratchpad\\fix\\nfr005\\nfr-005-browsers-หน้าที่ต้-e3719-ิกกดได้-≥-24-px-และอยู่ในจอ-chromium\\test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "325f7c74d0bf0e0caf83-f29159dc9e60b0f87f36",
+              "file": "nfr-005-browsers.spec.ts",
+              "line": 91,
+              "column": 3
+            },
+            {
+              "title": "[real] UI-mrr-004 ค้นหาห้องว่าง แสดงหัวข้อและไม่เลื่อนซ้ายขวา",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2294,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-30T06:45:47.178Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\NOPPAS~1\\AppData\\Local\\Temp\\claude\\f1c6ebc6f3ed506d\\3606e971-d168-4029-af15-8b067ce9c24c\\scratchpad\\fix\\nfr005\\nfr-005-browsers-หน้าที่ต้-048f0-ดงหัวข้อและไม่เลื่อนซ้ายขวา-firefox\\test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "325f7c74d0bf0e0caf83-5eee24c9b11a1285817f",
+              "file": "nfr-005-browsers.spec.ts",
+              "line": 54,
+              "column": 5
+            },
+            {
+              "title": "[real] UI-mrr-006 จองห้องประชุม แสดงหัวข้อและไม่เลื่อนซ้ายขวา",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 912,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-30T06:45:50.732Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\NOPPAS~1\\AppData\\Local\\Temp\\claude\\f1c6ebc6f3ed506d\\3606e971-d168-4029-af15-8b067ce9c24c\\scratchpad\\fix\\nfr005\\nfr-005-browsers-หน้าที่ต้-5a253-ดงหัวข้อและไม่เลื่อนซ้ายขวา-firefox\\test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "325f7c74d0bf0e0caf83-8520b8f76142d55f01ea",
+              "file": "nfr-005-browsers.spec.ts",
+              "line": 54,
+              "column": 5
+            },
+            {
+              "title": "[real] UI-mrr-007 การจองของฉัน แสดงหัวข้อและไม่เลื่อนซ้ายขวา",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 950,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-30T06:45:51.656Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\NOPPAS~1\\AppData\\Local\\Temp\\claude\\f1c6ebc6f3ed506d\\3606e971-d168-4029-af15-8b067ce9c24c\\scratchpad\\fix\\nfr005\\nfr-005-browsers-หน้าที่ต้-79baa-ดงหัวข้อและไม่เลื่อนซ้ายขวา-firefox\\test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "325f7c74d0bf0e0caf83-86f66b5207c2c0c5b597",
+              "file": "nfr-005-browsers.spec.ts",
+              "line": 54,
+              "column": 5
+            },
+            {
+              "title": "[stub] ฟอร์มจอง: ช่องวันเวลารับค่า เลือกผู้เข้าร่วมได้ และคำขอส่งเวลาเป็น +07:00",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1284,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-30T06:45:52.618Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\NOPPAS~1\\AppData\\Local\\Temp\\claude\\f1c6ebc6f3ed506d\\3606e971-d168-4029-af15-8b067ce9c24c\\scratchpad\\fix\\nfr005\\nfr-005-browsers-หน้าที่ต้-dfc80-ด้-และคำขอส่งเวลาเป็น-07-00-firefox\\test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "325f7c74d0bf0e0caf83-f75a00cc8974470751c7",
+              "file": "nfr-005-browsers.spec.ts",
+              "line": 62,
+              "column": 3
+            },
+            {
+              "title": "[real] ฟอร์มจอง: กดยืนยันทั้งที่ว่าง แจ้งทุกช่องที่ขาด",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1120,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-30T06:45:53.913Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\NOPPAS~1\\AppData\\Local\\Temp\\claude\\f1c6ebc6f3ed506d\\3606e971-d168-4029-af15-8b067ce9c24c\\scratchpad\\fix\\nfr005\\nfr-005-browsers-หน้าที่ต้-54286-้งที่ว่าง-แจ้งทุกช่องที่ขาด-firefox\\test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "325f7c74d0bf0e0caf83-8f357b0050e8b82e747f",
+              "file": "nfr-005-browsers.spec.ts",
+              "line": 82,
+              "column": 3
+            },
+            {
+              "title": "[real] อุปกรณ์สัมผัส: ปุ่มยืนยันและยกเลิกกดได้ (≥ 24 px) และอยู่ในจอ",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "ตรวจเฉพาะอุปกรณ์สัมผัส",
+                      "location": {
+                        "file": "C:\\04 - Claude-Training\\workshop\\meetingRoomTrain\\test\\e2e\\nfr-005-browsers.spec.ts",
+                        "line": 92,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 310,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-30T06:45:55.043Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "ตรวจเฉพาะอุปกรณ์สัมผัส",
+                          "location": {
+                            "file": "C:\\04 - Claude-Training\\workshop\\meetingRoomTrain\\test\\e2e\\nfr-005-browsers.spec.ts",
+                            "line": 92,
+                            "column": 10
+                          }
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\NOPPAS~1\\AppData\\Local\\Temp\\claude\\f1c6ebc6f3ed506d\\3606e971-d168-4029-af15-8b067ce9c24c\\scratchpad\\fix\\nfr005\\nfr-005-browsers-หน้าที่ต้-e3719-ิกกดได้-≥-24-px-และอยู่ในจอ-firefox\\test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "325f7c74d0bf0e0caf83-48a06e7d9aed5f04c1db",
+              "file": "nfr-005-browsers.spec.ts",
+              "line": 91,
+              "column": 3
+            },
+            {
+              "title": "[real] UI-mrr-004 ค้นหาห้องว่าง แสดงหัวข้อและไม่เลื่อนซ้ายขวา",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit-safari",
+                  "projectName": "webkit-safari",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1581,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-30T06:45:56.894Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\NOPPAS~1\\AppData\\Local\\Temp\\claude\\f1c6ebc6f3ed506d\\3606e971-d168-4029-af15-8b067ce9c24c\\scratchpad\\fix\\nfr005\\nfr-005-browsers-หน้าที่ต้-048f0-ดงหัวข้อและไม่เลื่อนซ้ายขวา-webkit-safari\\test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "325f7c74d0bf0e0caf83-74f04fa9269b75259ee2",
+              "file": "nfr-005-browsers.spec.ts",
+              "line": 54,
+              "column": 5
+            },
+            {
+              "title": "[real] UI-mrr-006 จองห้องประชุม แสดงหัวข้อและไม่เลื่อนซ้ายขวา",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit-safari",
+                  "projectName": "webkit-safari",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1056,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-30T06:45:58.949Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\NOPPAS~1\\AppData\\Local\\Temp\\claude\\f1c6ebc6f3ed506d\\3606e971-d168-4029-af15-8b067ce9c24c\\scratchpad\\fix\\nfr005\\nfr-005-browsers-หน้าที่ต้-5a253-ดงหัวข้อและไม่เลื่อนซ้ายขวา-webkit-safari\\test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "325f7c74d0bf0e0caf83-819e9aaf68055d75b899",
+              "file": "nfr-005-browsers.spec.ts",
+              "line": 54,
+              "column": 5
+            },
+            {
+              "title": "[real] UI-mrr-007 การจองของฉัน แสดงหัวข้อและไม่เลื่อนซ้ายขวา",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit-safari",
+                  "projectName": "webkit-safari",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1078,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-30T06:46:00.019Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\NOPPAS~1\\AppData\\Local\\Temp\\claude\\f1c6ebc6f3ed506d\\3606e971-d168-4029-af15-8b067ce9c24c\\scratchpad\\fix\\nfr005\\nfr-005-browsers-หน้าที่ต้-79baa-ดงหัวข้อและไม่เลื่อนซ้ายขวา-webkit-safari\\test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "325f7c74d0bf0e0caf83-925fee1d1a052b3685fe",
+              "file": "nfr-005-browsers.spec.ts",
+              "line": 54,
+              "column": 5
+            },
+            {
+              "title": "[stub] ฟอร์มจอง: ช่องวันเวลารับค่า เลือกผู้เข้าร่วมได้ และคำขอส่งเวลาเป็น +07:00",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit-safari",
+                  "projectName": "webkit-safari",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1278,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-30T06:46:01.110Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\NOPPAS~1\\AppData\\Local\\Temp\\claude\\f1c6ebc6f3ed506d\\3606e971-d168-4029-af15-8b067ce9c24c\\scratchpad\\fix\\nfr005\\nfr-005-browsers-หน้าที่ต้-dfc80-ด้-และคำขอส่งเวลาเป็น-07-00-webkit-safari\\test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "325f7c74d0bf0e0caf83-fd68d3839f69e1c66baa",
+              "file": "nfr-005-browsers.spec.ts",
+              "line": 62,
+              "column": 3
+            },
+            {
+              "title": "[real] ฟอร์มจอง: กดยืนยันทั้งที่ว่าง แจ้งทุกช่องที่ขาด",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit-safari",
+                  "projectName": "webkit-safari",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 836,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-30T06:46:02.401Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\NOPPAS~1\\AppData\\Local\\Temp\\claude\\f1c6ebc6f3ed506d\\3606e971-d168-4029-af15-8b067ce9c24c\\scratchpad\\fix\\nfr005\\nfr-005-browsers-หน้าที่ต้-54286-้งที่ว่าง-แจ้งทุกช่องที่ขาด-webkit-safari\\test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "325f7c74d0bf0e0caf83-602c3cab02fa56e7aabc",
+              "file": "nfr-005-browsers.spec.ts",
+              "line": 82,
+              "column": 3
+            },
+            {
+              "title": "[real] อุปกรณ์สัมผัส: ปุ่มยืนยันและยกเลิกกดได้ (≥ 24 px) และอยู่ในจอ",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "ตรวจเฉพาะอุปกรณ์สัมผัส",
+                      "location": {
+                        "file": "C:\\04 - Claude-Training\\workshop\\meetingRoomTrain\\test\\e2e\\nfr-005-browsers.spec.ts",
+                        "line": 92,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "webkit-safari",
+                  "projectName": "webkit-safari",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 307,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-30T06:46:03.247Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "ตรวจเฉพาะอุปกรณ์สัมผัส",
+                          "location": {
+                            "file": "C:\\04 - Claude-Training\\workshop\\meetingRoomTrain\\test\\e2e\\nfr-005-browsers.spec.ts",
+                            "line": 92,
+                            "column": 10
+                          }
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\NOPPAS~1\\AppData\\Local\\Temp\\claude\\f1c6ebc6f3ed506d\\3606e971-d168-4029-af15-8b067ce9c24c\\scratchpad\\fix\\nfr005\\nfr-005-browsers-หน้าที่ต้-e3719-ิกกดได้-≥-24-px-และอยู่ในจอ-webkit-safari\\test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "325f7c74d0bf0e0caf83-f4191c999e97f16e1063",
+              "file": "nfr-005-browsers.spec.ts",
+              "line": 91,
+              "column": 3
+            },
+            {
+              "title": "[real] UI-mrr-004 ค้นหาห้องว่าง แสดงหัวข้อและไม่เลื่อนซ้ายขวา",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "edge",
+                  "projectName": "edge",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 965,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-30T06:46:04.549Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\NOPPAS~1\\AppData\\Local\\Temp\\claude\\f1c6ebc6f3ed506d\\3606e971-d168-4029-af15-8b067ce9c24c\\scratchpad\\fix\\nfr005\\nfr-005-browsers-หน้าที่ต้-048f0-ดงหัวข้อและไม่เลื่อนซ้ายขวา-edge\\test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "325f7c74d0bf0e0caf83-50087ba0d3ecf0c0e7db",
+              "file": "nfr-005-browsers.spec.ts",
+              "line": 54,
+              "column": 5
+            },
+            {
+              "title": "[real] UI-mrr-006 จองห้องประชุม แสดงหัวข้อและไม่เลื่อนซ้ายขวา",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "edge",
+                  "projectName": "edge",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 830,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-30T06:46:06.092Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\NOPPAS~1\\AppData\\Local\\Temp\\claude\\f1c6ebc6f3ed506d\\3606e971-d168-4029-af15-8b067ce9c24c\\scratchpad\\fix\\nfr005\\nfr-005-browsers-หน้าที่ต้-5a253-ดงหัวข้อและไม่เลื่อนซ้ายขวา-edge\\test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "325f7c74d0bf0e0caf83-14253b0ba85ad9da27c1",
+              "file": "nfr-005-browsers.spec.ts",
+              "line": 54,
+              "column": 5
+            },
+            {
+              "title": "[real] UI-mrr-007 การจองของฉัน แสดงหัวข้อและไม่เลื่อนซ้ายขวา",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "edge",
+                  "projectName": "edge",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 860,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-30T06:46:06.933Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\NOPPAS~1\\AppData\\Local\\Temp\\claude\\f1c6ebc6f3ed506d\\3606e971-d168-4029-af15-8b067ce9c24c\\scratchpad\\fix\\nfr005\\nfr-005-browsers-หน้าที่ต้-79baa-ดงหัวข้อและไม่เลื่อนซ้ายขวา-edge\\test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "325f7c74d0bf0e0caf83-9ede554488d8a3d34a29",
+              "file": "nfr-005-browsers.spec.ts",
+              "line": 54,
+              "column": 5
+            },
+            {
+              "title": "[stub] ฟอร์มจอง: ช่องวันเวลารับค่า เลือกผู้เข้าร่วมได้ และคำขอส่งเวลาเป็น +07:00",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "edge",
+                  "projectName": "edge",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 550,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-30T06:46:07.804Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\NOPPAS~1\\AppData\\Local\\Temp\\claude\\f1c6ebc6f3ed506d\\3606e971-d168-4029-af15-8b067ce9c24c\\scratchpad\\fix\\nfr005\\nfr-005-browsers-หน้าที่ต้-dfc80-ด้-และคำขอส่งเวลาเป็น-07-00-edge\\test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "325f7c74d0bf0e0caf83-ba925412f017173627ff",
+              "file": "nfr-005-browsers.spec.ts",
+              "line": 62,
+              "column": 3
+            },
+            {
+              "title": "[real] ฟอร์มจอง: กดยืนยันทั้งที่ว่าง แจ้งทุกช่องที่ขาด",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "edge",
+                  "projectName": "edge",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 353,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-30T06:46:08.364Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\NOPPAS~1\\AppData\\Local\\Temp\\claude\\f1c6ebc6f3ed506d\\3606e971-d168-4029-af15-8b067ce9c24c\\scratchpad\\fix\\nfr005\\nfr-005-browsers-หน้าที่ต้-54286-้งที่ว่าง-แจ้งทุกช่องที่ขาด-edge\\test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "325f7c74d0bf0e0caf83-10216db6e8242a3faad4",
+              "file": "nfr-005-browsers.spec.ts",
+              "line": 82,
+              "column": 3
+            },
+            {
+              "title": "[real] อุปกรณ์สัมผัส: ปุ่มยืนยันและยกเลิกกดได้ (≥ 24 px) และอยู่ในจอ",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "ตรวจเฉพาะอุปกรณ์สัมผัส",
+                      "location": {
+                        "file": "C:\\04 - Claude-Training\\workshop\\meetingRoomTrain\\test\\e2e\\nfr-005-browsers.spec.ts",
+                        "line": 92,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "edge",
+                  "projectName": "edge",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 164,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-30T06:46:08.726Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "ตรวจเฉพาะอุปกรณ์สัมผัส",
+                          "location": {
+                            "file": "C:\\04 - Claude-Training\\workshop\\meetingRoomTrain\\test\\e2e\\nfr-005-browsers.spec.ts",
+                            "line": 92,
+                            "column": 10
+                          }
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\NOPPAS~1\\AppData\\Local\\Temp\\claude\\f1c6ebc6f3ed506d\\3606e971-d168-4029-af15-8b067ce9c24c\\scratchpad\\fix\\nfr005\\nfr-005-browsers-หน้าที่ต้-e3719-ิกกดได้-≥-24-px-และอยู่ในจอ-edge\\test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "325f7c74d0bf0e0caf83-cc976639fb830fed2e8d",
+              "file": "nfr-005-browsers.spec.ts",
+              "line": 91,
+              "column": 3
+            },
+            {
+              "title": "[real] UI-mrr-004 ค้นหาห้องว่าง แสดงหัวข้อและไม่เลื่อนซ้ายขวา",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mobile-chrome",
+                  "projectName": "mobile-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 836,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-30T06:46:09.890Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\NOPPAS~1\\AppData\\Local\\Temp\\claude\\f1c6ebc6f3ed506d\\3606e971-d168-4029-af15-8b067ce9c24c\\scratchpad\\fix\\nfr005\\nfr-005-browsers-หน้าที่ต้-048f0-ดงหัวข้อและไม่เลื่อนซ้ายขวา-mobile-chrome\\test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "325f7c74d0bf0e0caf83-44a91f59da2cb2ced8d1",
+              "file": "nfr-005-browsers.spec.ts",
+              "line": 54,
+              "column": 5
+            },
+            {
+              "title": "[real] UI-mrr-006 จองห้องประชุม แสดงหัวข้อและไม่เลื่อนซ้ายขวา",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mobile-chrome",
+                  "projectName": "mobile-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 770,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-30T06:46:10.825Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\NOPPAS~1\\AppData\\Local\\Temp\\claude\\f1c6ebc6f3ed506d\\3606e971-d168-4029-af15-8b067ce9c24c\\scratchpad\\fix\\nfr005\\nfr-005-browsers-หน้าที่ต้-5a253-ดงหัวข้อและไม่เลื่อนซ้ายขวา-mobile-chrome\\test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "325f7c74d0bf0e0caf83-6dc252da1be5b93a386d",
+              "file": "nfr-005-browsers.spec.ts",
+              "line": 54,
+              "column": 5
+            },
+            {
+              "title": "[real] UI-mrr-007 การจองของฉัน แสดงหัวข้อและไม่เลื่อนซ้ายขวา",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mobile-chrome",
+                  "projectName": "mobile-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 793,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-30T06:46:11.606Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\NOPPAS~1\\AppData\\Local\\Temp\\claude\\f1c6ebc6f3ed506d\\3606e971-d168-4029-af15-8b067ce9c24c\\scratchpad\\fix\\nfr005\\nfr-005-browsers-หน้าที่ต้-79baa-ดงหัวข้อและไม่เลื่อนซ้ายขวา-mobile-chrome\\test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "325f7c74d0bf0e0caf83-f92ef46840ea3c7bd07c",
+              "file": "nfr-005-browsers.spec.ts",
+              "line": 54,
+              "column": 5
+            },
+            {
+              "title": "[stub] ฟอร์มจอง: ช่องวันเวลารับค่า เลือกผู้เข้าร่วมได้ และคำขอส่งเวลาเป็น +07:00",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mobile-chrome",
+                  "projectName": "mobile-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 486,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-30T06:46:12.409Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\NOPPAS~1\\AppData\\Local\\Temp\\claude\\f1c6ebc6f3ed506d\\3606e971-d168-4029-af15-8b067ce9c24c\\scratchpad\\fix\\nfr005\\nfr-005-browsers-หน้าที่ต้-dfc80-ด้-และคำขอส่งเวลาเป็น-07-00-mobile-chrome\\test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "325f7c74d0bf0e0caf83-1ab97b155f7392c0b1b5",
+              "file": "nfr-005-browsers.spec.ts",
+              "line": 62,
+              "column": 3
+            },
+            {
+              "title": "[real] ฟอร์มจอง: กดยืนยันทั้งที่ว่าง แจ้งทุกช่องที่ขาด",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mobile-chrome",
+                  "projectName": "mobile-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 342,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-30T06:46:12.906Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\NOPPAS~1\\AppData\\Local\\Temp\\claude\\f1c6ebc6f3ed506d\\3606e971-d168-4029-af15-8b067ce9c24c\\scratchpad\\fix\\nfr005\\nfr-005-browsers-หน้าที่ต้-54286-้งที่ว่าง-แจ้งทุกช่องที่ขาด-mobile-chrome\\test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "325f7c74d0bf0e0caf83-bdf959ea9fb3fdd167f1",
+              "file": "nfr-005-browsers.spec.ts",
+              "line": 82,
+              "column": 3
+            },
+            {
+              "title": "[real] อุปกรณ์สัมผัส: ปุ่มยืนยันและยกเลิกกดได้ (≥ 24 px) และอยู่ในจอ",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mobile-chrome",
+                  "projectName": "mobile-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 357,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-30T06:46:13.258Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\NOPPAS~1\\AppData\\Local\\Temp\\claude\\f1c6ebc6f3ed506d\\3606e971-d168-4029-af15-8b067ce9c24c\\scratchpad\\fix\\nfr005\\nfr-005-browsers-หน้าที่ต้-e3719-ิกกดได้-≥-24-px-และอยู่ในจอ-mobile-chrome\\test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "325f7c74d0bf0e0caf83-8a65a745da24224e08cc",
+              "file": "nfr-005-browsers.spec.ts",
+              "line": 91,
+              "column": 3
+            },
+            {
+              "title": "[real] UI-mrr-004 ค้นหาห้องว่าง แสดงหัวข้อและไม่เลื่อนซ้ายขวา",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mobile-safari",
+                  "projectName": "mobile-safari",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1008,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-30T06:46:14.367Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\NOPPAS~1\\AppData\\Local\\Temp\\claude\\f1c6ebc6f3ed506d\\3606e971-d168-4029-af15-8b067ce9c24c\\scratchpad\\fix\\nfr005\\nfr-005-browsers-หน้าที่ต้-048f0-ดงหัวข้อและไม่เลื่อนซ้ายขวา-mobile-safari\\test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "325f7c74d0bf0e0caf83-816b6a3fbcf11d5f9d0e",
+              "file": "nfr-005-browsers.spec.ts",
+              "line": 54,
+              "column": 5
+            },
+            {
+              "title": "[real] UI-mrr-006 จองห้องประชุม แสดงหัวข้อและไม่เลื่อนซ้ายขวา",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mobile-safari",
+                  "projectName": "mobile-safari",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 965,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-30T06:46:15.461Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\NOPPAS~1\\AppData\\Local\\Temp\\claude\\f1c6ebc6f3ed506d\\3606e971-d168-4029-af15-8b067ce9c24c\\scratchpad\\fix\\nfr005\\nfr-005-browsers-หน้าที่ต้-5a253-ดงหัวข้อและไม่เลื่อนซ้ายขวา-mobile-safari\\test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "325f7c74d0bf0e0caf83-20a1615a778f7c691730",
+              "file": "nfr-005-browsers.spec.ts",
+              "line": 54,
+              "column": 5
+            },
+            {
+              "title": "[real] UI-mrr-007 การจองของฉัน แสดงหัวข้อและไม่เลื่อนซ้ายขวา",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mobile-safari",
+                  "projectName": "mobile-safari",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1011,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-30T06:46:16.435Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\NOPPAS~1\\AppData\\Local\\Temp\\claude\\f1c6ebc6f3ed506d\\3606e971-d168-4029-af15-8b067ce9c24c\\scratchpad\\fix\\nfr005\\nfr-005-browsers-หน้าที่ต้-79baa-ดงหัวข้อและไม่เลื่อนซ้ายขวา-mobile-safari\\test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "325f7c74d0bf0e0caf83-e7c95fffa40c00b22770",
+              "file": "nfr-005-browsers.spec.ts",
+              "line": 54,
+              "column": 5
+            },
+            {
+              "title": "[stub] ฟอร์มจอง: ช่องวันเวลารับค่า เลือกผู้เข้าร่วมได้ และคำขอส่งเวลาเป็น +07:00",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mobile-safari",
+                  "projectName": "mobile-safari",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 965,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-30T06:46:17.465Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\NOPPAS~1\\AppData\\Local\\Temp\\claude\\f1c6ebc6f3ed506d\\3606e971-d168-4029-af15-8b067ce9c24c\\scratchpad\\fix\\nfr005\\nfr-005-browsers-หน้าที่ต้-dfc80-ด้-และคำขอส่งเวลาเป็น-07-00-mobile-safari\\test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "325f7c74d0bf0e0caf83-cd507d7aaf05a6bb3961",
+              "file": "nfr-005-browsers.spec.ts",
+              "line": 62,
+              "column": 3
+            },
+            {
+              "title": "[real] ฟอร์มจอง: กดยืนยันทั้งที่ว่าง แจ้งทุกช่องที่ขาด",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mobile-safari",
+                  "projectName": "mobile-safari",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 665,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-30T06:46:18.441Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\NOPPAS~1\\AppData\\Local\\Temp\\claude\\f1c6ebc6f3ed506d\\3606e971-d168-4029-af15-8b067ce9c24c\\scratchpad\\fix\\nfr005\\nfr-005-browsers-หน้าที่ต้-54286-้งที่ว่าง-แจ้งทุกช่องที่ขาด-mobile-safari\\test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "325f7c74d0bf0e0caf83-28be5ecbea9eca35f337",
+              "file": "nfr-005-browsers.spec.ts",
+              "line": 82,
+              "column": 3
+            },
+            {
+              "title": "[real] อุปกรณ์สัมผัส: ปุ่มยืนยันและยกเลิกกดได้ (≥ 24 px) และอยู่ในจอ",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mobile-safari",
+                  "projectName": "mobile-safari",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 823,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-30T06:46:19.119Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\NOPPAS~1\\AppData\\Local\\Temp\\claude\\f1c6ebc6f3ed506d\\3606e971-d168-4029-af15-8b067ce9c24c\\scratchpad\\fix\\nfr005\\nfr-005-browsers-หน้าที่ต้-e3719-ิกกดได้-≥-24-px-และอยู่ในจอ-mobile-safari\\test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "325f7c74d0bf0e0caf83-5d09204d6f8199c28080",
+              "file": "nfr-005-browsers.spec.ts",
+              "line": 91,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "หน้าเข้าสู่ระบบ (ยังไม่ล็อกอิน)",
+          "file": "nfr-005-browsers.spec.ts",
+          "line": 99,
+          "column": 6,
+          "specs": [
+            {
+              "title": "[real] UI-mrr-001 ช่อง Email และปุ่มขอรหัสมองเห็น ไม่เลื่อนซ้ายขวา",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 245,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-30T06:45:46.373Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\NOPPAS~1\\AppData\\Local\\Temp\\claude\\f1c6ebc6f3ed506d\\3606e971-d168-4029-af15-8b067ce9c24c\\scratchpad\\fix\\nfr005\\nfr-005-browsers-หน้าเข้าส-fbd02-หัสมองเห็น-ไม่เลื่อนซ้ายขวา-chromium\\test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "325f7c74d0bf0e0caf83-a690cf7ba8159c00f9e1",
+              "file": "nfr-005-browsers.spec.ts",
+              "line": 102,
+              "column": 3
+            },
+            {
+              "title": "[real] UI-mrr-001 ช่อง Email และปุ่มขอรหัสมองเห็น ไม่เลื่อนซ้ายขวา",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 760,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-30T06:45:55.364Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\NOPPAS~1\\AppData\\Local\\Temp\\claude\\f1c6ebc6f3ed506d\\3606e971-d168-4029-af15-8b067ce9c24c\\scratchpad\\fix\\nfr005\\nfr-005-browsers-หน้าเข้าส-fbd02-หัสมองเห็น-ไม่เลื่อนซ้ายขวา-firefox\\test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "325f7c74d0bf0e0caf83-26f312e59efe00d6cf53",
+              "file": "nfr-005-browsers.spec.ts",
+              "line": 102,
+              "column": 3
+            },
+            {
+              "title": "[real] UI-mrr-001 ช่อง Email และปุ่มขอรหัสมองเห็น ไม่เลื่อนซ้ายขวา",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit-safari",
+                  "projectName": "webkit-safari",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 492,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-30T06:46:03.575Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\NOPPAS~1\\AppData\\Local\\Temp\\claude\\f1c6ebc6f3ed506d\\3606e971-d168-4029-af15-8b067ce9c24c\\scratchpad\\fix\\nfr005\\nfr-005-browsers-หน้าเข้าส-fbd02-หัสมองเห็น-ไม่เลื่อนซ้ายขวา-webkit-safari\\test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "325f7c74d0bf0e0caf83-f2c1c2e89087ef338288",
+              "file": "nfr-005-browsers.spec.ts",
+              "line": 102,
+              "column": 3
+            },
+            {
+              "title": "[real] UI-mrr-001 ช่อง Email และปุ่มขอรหัสมองเห็น ไม่เลื่อนซ้ายขวา",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "edge",
+                  "projectName": "edge",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 305,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-30T06:46:08.899Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\NOPPAS~1\\AppData\\Local\\Temp\\claude\\f1c6ebc6f3ed506d\\3606e971-d168-4029-af15-8b067ce9c24c\\scratchpad\\fix\\nfr005\\nfr-005-browsers-หน้าเข้าส-fbd02-หัสมองเห็น-ไม่เลื่อนซ้ายขวา-edge\\test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "325f7c74d0bf0e0caf83-ac6ab885327397b62a0c",
+              "file": "nfr-005-browsers.spec.ts",
+              "line": 102,
+              "column": 3
+            },
+            {
+              "title": "[real] UI-mrr-001 ช่อง Email และปุ่มขอรหัสมองเห็น ไม่เลื่อนซ้ายขวา",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mobile-chrome",
+                  "projectName": "mobile-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 250,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-30T06:46:13.626Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\NOPPAS~1\\AppData\\Local\\Temp\\claude\\f1c6ebc6f3ed506d\\3606e971-d168-4029-af15-8b067ce9c24c\\scratchpad\\fix\\nfr005\\nfr-005-browsers-หน้าเข้าส-fbd02-หัสมองเห็น-ไม่เลื่อนซ้ายขวา-mobile-chrome\\test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "325f7c74d0bf0e0caf83-3b8498c3a7146eb0b977",
+              "file": "nfr-005-browsers.spec.ts",
+              "line": 102,
+              "column": 3
+            },
+            {
+              "title": "[real] UI-mrr-001 ช่อง Email และปุ่มขอรหัสมองเห็น ไม่เลื่อนซ้ายขวา",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mobile-safari",
+                  "projectName": "mobile-safari",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 437,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-30T06:46:19.953Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\NOPPAS~1\\AppData\\Local\\Temp\\claude\\f1c6ebc6f3ed506d\\3606e971-d168-4029-af15-8b067ce9c24c\\scratchpad\\fix\\nfr005\\nfr-005-browsers-หน้าเข้าส-fbd02-หัสมองเห็น-ไม่เลื่อนซ้ายขวา-mobile-safari\\test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "325f7c74d0bf0e0caf83-fdc2b3dec1e7f2f093fe",
+              "file": "nfr-005-browsers.spec.ts",
+              "line": 102,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-30T06:45:33.627Z",
+    "duration": 46829.227999999996,
+    "expected": 38,
+    "skipped": 4,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}
