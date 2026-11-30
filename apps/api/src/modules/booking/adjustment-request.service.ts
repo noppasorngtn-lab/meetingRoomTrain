@@ -4,7 +4,7 @@ import { Caller } from '../../common/auth/current-user';
 import { CLOCK, Clock } from '../../common/clock';
 import { KYSELY } from '../../common/database/database.module';
 import { Database } from '../../common/database/schema';
-import { checkAttendeesForEdit, EXCLUSION_VIOLATION, SlotTaken } from './booking.service';
+import { checkAttendeesForEdit, checkEquipmentForEdit, EXCLUSION_VIOLATION, SlotTaken } from './booking.service';
 import { assertRoomAdministrator, recordAudit } from './room-admin';
 
 /** No such adjustment request. */
@@ -137,6 +137,8 @@ export class AdjustmentRequestService {
       }
       if (Array.isArray(changes.equipmentIds)) {
         const equipmentIds = changes.equipmentIds as string[];
+        // BR-mrr-002@v4 · API-018: what the request ADDS to the booking as it is now must still be in use.
+        await checkEquipmentForEdit(tx, request.booking_id, equipmentIds);
         await tx.deleteFrom('booking_equipment_requests').where('booking_id', '=', request.booking_id).execute();
         if (equipmentIds.length) {
           await tx

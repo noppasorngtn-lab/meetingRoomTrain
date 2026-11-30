@@ -236,4 +236,36 @@ describe('FE-mrr-032 another Room Administrator decides an adjustment request (U
       await expect(service.listPending({ userId: u1 }, 1)).rejects.toThrow('คุณไม่มีสิทธิ์เข้าหน้านี้');
     });
   });
+
+  describe('BR-mrr-002@v4 · equipment in a request, checked when it is approved (CHG-mrr-009)', () => {
+    const addFacility = async (name: string) =>
+      (await db.insertInto('facilities').values({ name }).returning('id').executeTakeFirstOrThrow()).id;
+    const retire = (id: string) => db.updateTable('facilities').set({ active: false }).where('id', '=', id).execute();
+    const onBooking = async () =>
+      (await db.selectFrom('booking_equipment_requests').select('facility_id').where('booking_id', '=', booking).execute())
+        .map((e) => e.facility_id)
+        .sort();
+
+    it('AC-mrr-161 ไมโครโฟน taken out of use while the request waits — refused, nothing added, still pending', async () => {
+      const mic = await addFacility('ไมโครโฟน');
+      request = await seedRequest({ equipmentIds: [mic] });
+      await retire(mic);
+
+      await expect(service.approve({ userId: ra2 }, request)).rejects.toThrow(new BookingInvalid('equipment', 'ไม่พบอุปกรณ์เสริมบางรายการ'));
+      expect(await onBooking()).toEqual([]);
+      expect(await state()).toEqual({ status: 'PENDING', decided_by: null, decided_at: null });
+    });
+
+    // API-018 — only what the request adds is checked. No acceptance criterion of its own.
+    it('API-018 retired equipment already on the booking does not block the approval', async () => {
+      const projector = await addFacility('โปรเจกเตอร์');
+      await db.insertInto('booking_equipment_requests').values({ booking_id: booking, facility_id: projector }).execute();
+      await retire(projector);
+      const mic = await addFacility('ไมโครโฟน');
+      request = await seedRequest({ equipmentIds: [projector, mic] });
+
+      expect(await service.approve({ userId: ra2 }, request)).toEqual({ message: 'อนุมัติคำขอแก้ไขสำเร็จ' });
+      expect(await onBooking()).toEqual([projector, mic].sort());
+    });
+  });
 });
