@@ -78,8 +78,10 @@
           "required": false,
           "entity": "ENT-005",
           "attribute": "facility",
-          "validation": "เลือกจาก Facility ที่ active",
-          "rules": [],
+          "validation": "เลือกจาก Facility ที่ active · ถ้าห้องมีรายการที่ปิดใช้แล้ว แสดง 'สิ่งอำนวยความสะดวกที่ปิดใช้แล้ว <จำนวน> รายการจะไม่อยู่ในเวอร์ชันใหม่' ก่อนบันทึก",
+          "rules": [
+            "BR-mrr-002@v4"
+          ],
           "visibleTo": [
             "ROLE-002"
           ],
@@ -157,7 +159,7 @@
           "conventions": [],
           "destination": "หน้าห้องประชุม",
           "rules": [
-            "BR-mrr-005@v1",
+            "BR-mrr-005@v3",
             "BR-mrr-010@v2",
             "BR-mrr-013@v1"
           ]

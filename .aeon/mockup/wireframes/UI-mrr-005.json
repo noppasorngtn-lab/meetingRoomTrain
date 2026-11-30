@@ -131,7 +131,7 @@
           "attribute": "startAt",
           "validation": "[เริ่ม, จบ) ของการจองที่ไม่ใช่ CANCELLED/REJECTED",
           "rules": [
-            "BR-mrr-001@v1"
+            "BR-mrr-001@v2"
           ],
           "visibleTo": [
             "ROLE-001",
