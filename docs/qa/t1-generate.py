@@ -77,7 +77,7 @@ EXISTING = {
     "EX-mrr-001": "TC-BKG-UI006-019", "EX-mrr-002": "TC-BKG-UI006-020",
     "EX-mrr-003": "TC-BKG-UI006-021", "EX-mrr-005": "เคส #8, #10 (booking.spec.ts)",
     "EX-mrr-006": "TC-BKG-UI006-023", "EX-mrr-007": "TC-BKG-UI006-024",
-    "EX-mrr-012": "TC-BKG-UI006-025", "EX-mrr-062": "TC-BKG-UI006-027 (stub) · TC-BKG-UI006-109 (real · §B9)",
+    "EX-mrr-012": "TC-BKG-UI006-210", "EX-mrr-062": "TC-BKG-UI006-027 (stub) · TC-BKG-UI006-109 (real · §B9)",
     "EX-mrr-119": "TC-BKG-UI006-104 (§B4 · ผูกเพิ่มตามคำตัดสิน QA 2026-11-18)",
 }
 # EX-019 ถูกคลุมบางส่วนโดย TC-BKG-UI006-026 (Email ถึงผู้จอง) — ไม่คลุม "U2/U3 ไม่ได้รับ"

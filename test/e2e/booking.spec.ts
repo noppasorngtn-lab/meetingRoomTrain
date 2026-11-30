@@ -156,7 +156,7 @@ test.describe.serial('จองสำเร็จและจองซ้ำ (BR
     expect(res.status()).toBe(201);
     const body = await res.json();
     expect(body.status).toBe('PENDING_APPROVAL');
-    expect(body.message).toBe('ส่งคำขอจองแล้ว รอการอนุมัติ'); // TC-BKG-UI006-025 · EX-mrr-012
+    expect(body.message).toBe('ส่งคำขอจองแล้ว รอการอนุมัติ'); // TC-BKG-UI006-210 · EX-mrr-012
     await expect(page).toHaveURL(/\/UI-mrr-007/);
     await expect(page.getByText(body.message, { exact: true })).toBeVisible();
     // "การจองของฉัน" เรียงเริ่มช้าสุดก่อนและสะสมแถวจากรอบก่อน ๆ — ไปหน้าที่การจองนี้อยู่จริง ไม่คาดว่าอยู่หน้า 1
