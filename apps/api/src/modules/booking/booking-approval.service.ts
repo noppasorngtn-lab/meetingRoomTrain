@@ -199,6 +199,8 @@ export class BookingApprovalService {
       if (current.start_at.getTime() <= now.getTime()) {
         throw new DecisionLocked('การประชุมเริ่มแล้ว ไม่สามารถเปลี่ยนผลการอนุมัติได้');
       }
+      // Only toward APPROVED: a booking of a deleted room can still be turned down (AC-mrr-174 · AC-mrr-176).
+      if (input.decision === 'APPROVED') await assertRoomNotArchived(tx, current.room_id);
       try {
         await tx.updateTable('bookings').set({ status: input.decision }).where('id', '=', id).execute();
       } catch (err) {

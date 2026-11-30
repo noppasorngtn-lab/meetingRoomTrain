@@ -116,6 +116,16 @@ describe('FE-mrr-029 POST /bookings/:id/decision', () => {
     expect(await status()).toBe('APPROVED');
   });
 
+  it('AC-mrr-174 409 ห้องนี้เลิกใช้งานแล้ว when approving again a booking of a deleted room, still rejected', async () => {
+    await db.updateTable('bookings').set({ status: 'REJECTED' }).where('id', '=', booking).execute();
+    await db.updateTable('meeting_rooms').set({ status: 'ARCHIVED' }).where('id', '=', roomB.roomId).execute();
+
+    const res = await decide({ decision: 'APPROVED', reason: 'ปฏิเสธผิดคน' }, ra);
+
+    expect([res.status, res.body.message]).toEqual([409, 'ห้องนี้เลิกใช้งานแล้ว อนุมัติการจองไม่ได้']);
+    expect(await status()).toBe('REJECTED');
+  });
+
   it('409 ห้องนี้ไม่ว่าง when approving again a slot someone has booked since', async () => {
     await db.updateTable('bookings').set({ status: 'REJECTED' }).where('id', '=', booking).execute();
     await seedBooking(db, { room: roomB, bookedBy: u1, title: 'อื่น', startAt: at(18, '10:00'), endAt: at(18, '11:00'), status: 'CONFIRMED' });

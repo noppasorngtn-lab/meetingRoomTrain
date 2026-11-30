@@ -245,4 +245,28 @@ describe('FE-mrr-029 change an approval decision (UC-mrr-008)', () => {
     await expect(refused).rejects.toThrow('การประชุมเริ่มแล้ว ไม่สามารถเปลี่ยนผลการอนุมัติได้');
     expect(await status()).toBe('APPROVED');
   });
+
+  describe('BR-mrr-005@v3 · a booking of a deleted room (CHG-mrr-010)', () => {
+    const deleteRoomB = () => db.updateTable('meeting_rooms').set({ status: 'ARCHIVED' }).where('id', '=', roomB.roomId).execute();
+
+    it('AC-mrr-174 rejected → approved is refused — still ปฏิเสธแล้ว, no mail', async () => {
+      await rejected();
+      await deleteRoomB();
+
+      await expect(service.changeDecision({ userId: ra }, booking, { decision: 'APPROVED', reason: 'ปฏิเสธผิดคน' })).rejects.toThrow(
+        'ห้องนี้เลิกใช้งานแล้ว อนุมัติการจองไม่ได้',
+      );
+      expect(await status()).toBe('REJECTED');
+      expect(mail.sent).toEqual([]);
+    });
+
+    it('AC-mrr-176 approved → rejected still goes through — เปลี่ยนผลการอนุมัติสำเร็จ', async () => {
+      await deleteRoomB();
+
+      expect(await service.changeDecision({ userId: ra }, booking, { decision: 'REJECTED', reason: 'ห้องเลิกใช้งาน' })).toEqual({
+        message: 'เปลี่ยนผลการอนุมัติสำเร็จ',
+      });
+      expect(await status()).toBe('REJECTED');
+    });
+  });
 });
