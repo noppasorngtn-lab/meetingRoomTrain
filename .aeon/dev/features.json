@@ -442,15 +442,15 @@
         },
         {
           "ref": "ENT-002",
-          "hash": "sha256:7bd4462781c97371ae4393e3e2e3e2f6ac05850bb65f59920cc4b7eed84ee2e9"
+          "hash": "sha256:5418fa3dfe3e4e26c01176645444f2de2a6bdc4e98e3e7ab160ec8029206c36a"
         },
         {
           "ref": "ENT-007",
-          "hash": "sha256:4a4a0deb2688ad8c9c39cf68c97b6863ddf1d94ee699b32e3e008eb72db0c4b2"
+          "hash": "sha256:352871355ea927642d3c2e29e20a2384326027c2ea577bf67f6f3010c929d5ec"
         },
         {
           "ref": "ENT-008",
-          "hash": "sha256:73d93b1489c92d589d70dbcde56495d6a26bdc3535f40784a3384c4738f1b9af"
+          "hash": "sha256:4b65942e17c508af5b2ba5eebe42855745e834951cd44b21d8af10306d3c64b8"
         }
       ],
       "status": "validated",
@@ -816,40 +816,47 @@
         "AC-mrr-116",
         "AC-mrr-117",
         "AC-mrr-122",
-        "AC-mrr-150"
+        "AC-mrr-150",
+        "AC-mrr-152",
+        "AC-mrr-153",
+        "AC-mrr-154",
+        "AC-mrr-157",
+        "AC-mrr-158",
+        "AC-mrr-162",
+        "AC-mrr-169"
       ],
       "traces_up": [
         {
           "ref": "UC-mrr-003",
-          "hash": "sha256:203d58ad3e1cad8cbb63d9506407770cc48965ea3577fd2e51e4b818183a17c5"
+          "hash": "sha256:a3d940c31e46ee6072bf7fd6af3d56b541331fbf5a944864563dd09fd5a3a748"
         },
         {
           "ref": "AC-mrr-001",
-          "hash": "sha256:5c74c65c0c77dfa50beddf627d2cce5e1921ff82173df3bb7d535d1607650d42"
+          "hash": "sha256:536a5f734e328594d3cfcf9bbacffd0e03258e4865f2461c0295f83ea1e3f456"
         },
         {
           "ref": "AC-mrr-002",
-          "hash": "sha256:257f201ca9ae7aa2c267bfe83ee24768e766bcc1f81f169ee3a6281a8d5da10a"
+          "hash": "sha256:c912f9a29e6a86b13f4afeb2baf661264c486212ea0bc968704b13eaddcf2ced"
         },
         {
           "ref": "AC-mrr-003",
-          "hash": "sha256:c3a98bcc62f2e7850742a71a8b3cf15824469cdac15fbc1ac6786a5a23278c96"
+          "hash": "sha256:346e599ce762812c015c4c95d0f79d829ab70200332facf4ed7b3a75bfbeedce"
         },
         {
           "ref": "AC-mrr-004",
-          "hash": "sha256:24a10350bb939827e3835c093c579ebd0cb7e7ef54fa494683671bd09facb183"
+          "hash": "sha256:a35dd46685568c6818ecc83753a39233cb30e170226042abde7c5002f4404d29"
         },
         {
           "ref": "AC-mrr-005",
-          "hash": "sha256:33126d6ba8c7648d3fd2a6928c9c698ea572e7e79b9e8f108b8729577f9f37e8"
+          "hash": "sha256:c0228ae8dc2962525b9a2e18733e72a8563c47264b4f9450a5cea5a90f4420b6"
         },
         {
           "ref": "AC-mrr-006",
-          "hash": "sha256:3ec23b359932fb877a269afdcf13c7dccbe273357dcce77f81138f8df11bee05"
+          "hash": "sha256:5e0a19eade3b287306fd19e71bfde98e3b532e786d413267496e22fc18ec1460"
         },
         {
           "ref": "AC-mrr-007",
-          "hash": "sha256:fbbff0e62df1ece4c7fcf9c2ddf7c32ce14b0a8ba8cb30d59c7641afdc1fc2de"
+          "hash": "sha256:23d0df2e9c10f253e9909dc7718f060fee3764b088379e566964f8de66351f88"
         },
         {
           "ref": "AC-mrr-012",
@@ -897,11 +904,11 @@
         },
         {
           "ref": "AC-mrr-122",
-          "hash": "sha256:f713cea81ee7ea1248f1b2275c0ab9fce451b92479197ec7d717218ccbebbb26"
+          "hash": "sha256:7f4b2ba3115a55c61cf52edde0e3d35f808653772c5c699018f24b45aa9a42d6"
         },
         {
           "ref": "API-004",
-          "hash": "sha256:e290d3141042b83e947d5d920724c255deb47da5b5d43d5f7fe9431938e34f3b"
+          "hash": "sha256:2ced563c7499b101629ea78bccbe727f91078c90fb64a86b0a3fa2ee08e8c7df"
         },
         {
           "ref": "API-005",
@@ -913,30 +920,58 @@
         },
         {
           "ref": "ENT-002",
-          "hash": "sha256:7bd4462781c97371ae4393e3e2e3e2f6ac05850bb65f59920cc4b7eed84ee2e9"
+          "hash": "sha256:5418fa3dfe3e4e26c01176645444f2de2a6bdc4e98e3e7ab160ec8029206c36a"
         },
         {
           "ref": "ENT-003",
-          "hash": "sha256:e73cb8fdebdffb7d079d4e8dbdef24368ef76e8041578a3e0ddecbe5d14463ae"
+          "hash": "sha256:f3703837f4ee167d331a07667b058eec4364c254f5884ced662b9e0eee7353fe"
         },
         {
           "ref": "ENT-007",
-          "hash": "sha256:4a4a0deb2688ad8c9c39cf68c97b6863ddf1d94ee699b32e3e008eb72db0c4b2"
+          "hash": "sha256:352871355ea927642d3c2e29e20a2384326027c2ea577bf67f6f3010c929d5ec"
         },
         {
           "ref": "ENT-008",
-          "hash": "sha256:73d93b1489c92d589d70dbcde56495d6a26bdc3535f40784a3384c4738f1b9af"
+          "hash": "sha256:4b65942e17c508af5b2ba5eebe42855745e834951cd44b21d8af10306d3c64b8"
         },
         {
           "ref": "ENT-009",
-          "hash": "sha256:7ddcfcdcff7e003606940b8886332344a7d359e423277f315e3f5a905d1cc941"
+          "hash": "sha256:1121e1190f442bfe5220a5afeb3086b14b1c9ac13b45e18b8e63ef48774b0fb9"
         },
         {
           "ref": "AC-mrr-150",
           "hash": "sha256:0d0b3955a9e1cddabec5121b5d982c89f2362e660492f7754ddc73e941d5454b"
+        },
+        {
+          "ref": "AC-mrr-152",
+          "hash": "sha256:6a3c893e5f51c1858de3c7f582eee0abae7a0dce53e860899e6743f064ced7f2"
+        },
+        {
+          "ref": "AC-mrr-153",
+          "hash": "sha256:ccc202c27ece30db1a577eaceeb0d56d297628d36019a1b1b8ecf53331d9edc9"
+        },
+        {
+          "ref": "AC-mrr-154",
+          "hash": "sha256:dfb22d6ac283c1a7945328a206372ed15b12df1224d12c731e876fb79f7dc285"
+        },
+        {
+          "ref": "AC-mrr-157",
+          "hash": "sha256:f0f01f23accd45d3b2c81d7ce28af64e88dd999cd101b320025006db083fff9b"
+        },
+        {
+          "ref": "AC-mrr-158",
+          "hash": "sha256:6532fb64d14eb91b8dff14f770b730b820835c072dca2929f8c65dcec751092e"
+        },
+        {
+          "ref": "AC-mrr-162",
+          "hash": "sha256:d78a81f54f134b44e76cf477e9f0cfc2c07b4ef99c51bb3ed122f5963bd7f90c"
+        },
+        {
+          "ref": "AC-mrr-169",
+          "hash": "sha256:ffb5ba06c80f1dea9e2beed5ee5491ebd51820612404a999705cb16061d314a6"
         }
       ],
-      "status": "validated",
+      "status": "draft",
       "build": {
         "iterations": 0,
         "proof": [
@@ -1056,40 +1091,47 @@
         "AC-mrr-081",
         "AC-mrr-116",
         "AC-mrr-117",
-        "AC-mrr-122"
+        "AC-mrr-122",
+        "AC-mrr-152",
+        "AC-mrr-153",
+        "AC-mrr-154",
+        "AC-mrr-157",
+        "AC-mrr-158",
+        "AC-mrr-162",
+        "AC-mrr-169"
       ],
       "traces_up": [
         {
           "ref": "UC-mrr-003",
-          "hash": "sha256:203d58ad3e1cad8cbb63d9506407770cc48965ea3577fd2e51e4b818183a17c5"
+          "hash": "sha256:a3d940c31e46ee6072bf7fd6af3d56b541331fbf5a944864563dd09fd5a3a748"
         },
         {
           "ref": "AC-mrr-001",
-          "hash": "sha256:5c74c65c0c77dfa50beddf627d2cce5e1921ff82173df3bb7d535d1607650d42"
+          "hash": "sha256:536a5f734e328594d3cfcf9bbacffd0e03258e4865f2461c0295f83ea1e3f456"
         },
         {
           "ref": "AC-mrr-002",
-          "hash": "sha256:257f201ca9ae7aa2c267bfe83ee24768e766bcc1f81f169ee3a6281a8d5da10a"
+          "hash": "sha256:c912f9a29e6a86b13f4afeb2baf661264c486212ea0bc968704b13eaddcf2ced"
         },
         {
           "ref": "AC-mrr-003",
-          "hash": "sha256:c3a98bcc62f2e7850742a71a8b3cf15824469cdac15fbc1ac6786a5a23278c96"
+          "hash": "sha256:346e599ce762812c015c4c95d0f79d829ab70200332facf4ed7b3a75bfbeedce"
         },
         {
           "ref": "AC-mrr-004",
-          "hash": "sha256:24a10350bb939827e3835c093c579ebd0cb7e7ef54fa494683671bd09facb183"
+          "hash": "sha256:a35dd46685568c6818ecc83753a39233cb30e170226042abde7c5002f4404d29"
         },
         {
           "ref": "AC-mrr-005",
-          "hash": "sha256:33126d6ba8c7648d3fd2a6928c9c698ea572e7e79b9e8f108b8729577f9f37e8"
+          "hash": "sha256:c0228ae8dc2962525b9a2e18733e72a8563c47264b4f9450a5cea5a90f4420b6"
         },
         {
           "ref": "AC-mrr-006",
-          "hash": "sha256:3ec23b359932fb877a269afdcf13c7dccbe273357dcce77f81138f8df11bee05"
+          "hash": "sha256:5e0a19eade3b287306fd19e71bfde98e3b532e786d413267496e22fc18ec1460"
         },
         {
           "ref": "AC-mrr-007",
-          "hash": "sha256:fbbff0e62df1ece4c7fcf9c2ddf7c32ce14b0a8ba8cb30d59c7641afdc1fc2de"
+          "hash": "sha256:23d0df2e9c10f253e9909dc7718f060fee3764b088379e566964f8de66351f88"
         },
         {
           "ref": "AC-mrr-012",
@@ -1137,14 +1179,42 @@
         },
         {
           "ref": "AC-mrr-122",
-          "hash": "sha256:f713cea81ee7ea1248f1b2275c0ab9fce451b92479197ec7d717218ccbebbb26"
+          "hash": "sha256:7f4b2ba3115a55c61cf52edde0e3d35f808653772c5c699018f24b45aa9a42d6"
         },
         {
           "ref": "UI-mrr-006",
           "hash": "sha256:666080555c819182a9aa333a938293235b1547c32df616c837963f4576c713b3"
+        },
+        {
+          "ref": "AC-mrr-152",
+          "hash": "sha256:6a3c893e5f51c1858de3c7f582eee0abae7a0dce53e860899e6743f064ced7f2"
+        },
+        {
+          "ref": "AC-mrr-153",
+          "hash": "sha256:ccc202c27ece30db1a577eaceeb0d56d297628d36019a1b1b8ecf53331d9edc9"
+        },
+        {
+          "ref": "AC-mrr-154",
+          "hash": "sha256:dfb22d6ac283c1a7945328a206372ed15b12df1224d12c731e876fb79f7dc285"
+        },
+        {
+          "ref": "AC-mrr-157",
+          "hash": "sha256:f0f01f23accd45d3b2c81d7ce28af64e88dd999cd101b320025006db083fff9b"
+        },
+        {
+          "ref": "AC-mrr-158",
+          "hash": "sha256:6532fb64d14eb91b8dff14f770b730b820835c072dca2929f8c65dcec751092e"
+        },
+        {
+          "ref": "AC-mrr-162",
+          "hash": "sha256:d78a81f54f134b44e76cf477e9f0cfc2c07b4ef99c51bb3ed122f5963bd7f90c"
+        },
+        {
+          "ref": "AC-mrr-169",
+          "hash": "sha256:ffb5ba06c80f1dea9e2beed5ee5491ebd51820612404a999705cb16061d314a6"
         }
       ],
-      "status": "validated",
+      "status": "draft",
       "build": {
         "iterations": 0,
         "proof": [
@@ -1353,12 +1423,14 @@
         "AC-mrr-140",
         "AC-mrr-142",
         "AC-mrr-147",
-        "AC-mrr-149"
+        "AC-mrr-149",
+        "AC-mrr-159",
+        "AC-mrr-160"
       ],
       "traces_up": [
         {
           "ref": "UC-mrr-004",
-          "hash": "sha256:731ff87aeb854f127f09198ab543853afebb0118443685c9b9dd9e25db8dd12b"
+          "hash": "sha256:450d15482cae891c441ad8dd53f8ffff8c82a90097d120f6eb6f66c9370d590c"
         },
         {
           "ref": "AC-mrr-008",
@@ -1390,31 +1462,31 @@
         },
         {
           "ref": "API-008",
-          "hash": "sha256:b074b987b1b2f8c2d8ce7d8e6916b2daa283c6189a27c924fc89aa2deb1c3763"
+          "hash": "sha256:135233f6ad670fb8ff38ec79bcdae15e8bb967895d61b5dca81686f3adb3c563"
         },
         {
           "ref": "ENT-007",
-          "hash": "sha256:4a4a0deb2688ad8c9c39cf68c97b6863ddf1d94ee699b32e3e008eb72db0c4b2"
+          "hash": "sha256:352871355ea927642d3c2e29e20a2384326027c2ea577bf67f6f3010c929d5ec"
         },
         {
           "ref": "ENT-008",
-          "hash": "sha256:73d93b1489c92d589d70dbcde56495d6a26bdc3535f40784a3384c4738f1b9af"
+          "hash": "sha256:4b65942e17c508af5b2ba5eebe42855745e834951cd44b21d8af10306d3c64b8"
         },
         {
           "ref": "ENT-009",
-          "hash": "sha256:7ddcfcdcff7e003606940b8886332344a7d359e423277f315e3f5a905d1cc941"
+          "hash": "sha256:1121e1190f442bfe5220a5afeb3086b14b1c9ac13b45e18b8e63ef48774b0fb9"
         },
         {
           "ref": "AC-mrr-139",
-          "hash": "sha256:e08225e5eb50d1d0d49048b45904a9aa61725064a3983be4bf3d2cc693343218"
+          "hash": "sha256:cf04163fc30892ef74f3ff8b5502c01269e398bd209b018b5ba38473aee4b062"
         },
         {
           "ref": "AC-mrr-140",
-          "hash": "sha256:1451aff6844f890f85d7f41917ca33ec96996c264dacda1165f66f4e44efa386"
+          "hash": "sha256:fc1e35b5deeffcd7cb4518f165dc5e53097c708aa66c20ed35b5ca33350d1b94"
         },
         {
           "ref": "AC-mrr-142",
-          "hash": "sha256:f1dad1433eec835a7eacb0f79964938cf439cd8cde2506bb0789147fd1e6c559"
+          "hash": "sha256:4fa822748b62adf4e8a8f8bde0e9cdf648bb7c73fe805d2471d0ccd7536b0224"
         },
         {
           "ref": "AC-mrr-147",
@@ -1423,9 +1495,17 @@
         {
           "ref": "AC-mrr-149",
           "hash": "sha256:77b3aef97e72f1bd10836019c2b08385869839d271146ca9239ed464c7f6347f"
+        },
+        {
+          "ref": "AC-mrr-159",
+          "hash": "sha256:71d283853147acb9bca756e8b3cb2b2ece3b2ae340bb259f27e390c0873b8185"
+        },
+        {
+          "ref": "AC-mrr-160",
+          "hash": "sha256:826553ee2e62f1ce3c6568da5bccd7d840c6156681461531c7b6c4416aa191fd"
         }
       ],
-      "status": "validated",
+      "status": "draft",
       "build": {
         "iterations": 0,
         "proof": [
@@ -1506,12 +1586,14 @@
         "AC-mrr-140",
         "AC-mrr-142",
         "AC-mrr-147",
-        "AC-mrr-149"
+        "AC-mrr-149",
+        "AC-mrr-159",
+        "AC-mrr-160"
       ],
       "traces_up": [
         {
           "ref": "UC-mrr-004",
-          "hash": "sha256:731ff87aeb854f127f09198ab543853afebb0118443685c9b9dd9e25db8dd12b"
+          "hash": "sha256:450d15482cae891c441ad8dd53f8ffff8c82a90097d120f6eb6f66c9370d590c"
         },
         {
           "ref": "AC-mrr-008",
@@ -1543,15 +1625,15 @@
         },
         {
           "ref": "AC-mrr-139",
-          "hash": "sha256:e08225e5eb50d1d0d49048b45904a9aa61725064a3983be4bf3d2cc693343218"
+          "hash": "sha256:cf04163fc30892ef74f3ff8b5502c01269e398bd209b018b5ba38473aee4b062"
         },
         {
           "ref": "AC-mrr-140",
-          "hash": "sha256:1451aff6844f890f85d7f41917ca33ec96996c264dacda1165f66f4e44efa386"
+          "hash": "sha256:fc1e35b5deeffcd7cb4518f165dc5e53097c708aa66c20ed35b5ca33350d1b94"
         },
         {
           "ref": "AC-mrr-142",
-          "hash": "sha256:f1dad1433eec835a7eacb0f79964938cf439cd8cde2506bb0789147fd1e6c559"
+          "hash": "sha256:4fa822748b62adf4e8a8f8bde0e9cdf648bb7c73fe805d2471d0ccd7536b0224"
         },
         {
           "ref": "AC-mrr-147",
@@ -1560,9 +1642,17 @@
         {
           "ref": "AC-mrr-149",
           "hash": "sha256:77b3aef97e72f1bd10836019c2b08385869839d271146ca9239ed464c7f6347f"
+        },
+        {
+          "ref": "AC-mrr-159",
+          "hash": "sha256:71d283853147acb9bca756e8b3cb2b2ece3b2ae340bb259f27e390c0873b8185"
+        },
+        {
+          "ref": "AC-mrr-160",
+          "hash": "sha256:826553ee2e62f1ce3c6568da5bccd7d840c6156681461531c7b6c4416aa191fd"
         }
       ],
-      "status": "validated",
+      "status": "draft",
       "build": {
         "iterations": 1,
         "proof": [
@@ -1785,7 +1875,7 @@
         },
         {
           "ref": "ENT-007",
-          "hash": "sha256:4a4a0deb2688ad8c9c39cf68c97b6863ddf1d94ee699b32e3e008eb72db0c4b2"
+          "hash": "sha256:352871355ea927642d3c2e29e20a2384326027c2ea577bf67f6f3010c929d5ec"
         },
         {
           "ref": "AC-mrr-135",
@@ -2085,7 +2175,7 @@
         },
         {
           "ref": "ENT-007",
-          "hash": "sha256:4a4a0deb2688ad8c9c39cf68c97b6863ddf1d94ee699b32e3e008eb72db0c4b2"
+          "hash": "sha256:352871355ea927642d3c2e29e20a2384326027c2ea577bf67f6f3010c929d5ec"
         }
       ],
       "status": "validated",
@@ -2293,12 +2383,15 @@
         "AC-mrr-121",
         "AC-mrr-123",
         "AC-mrr-126",
-        "AC-mrr-146"
+        "AC-mrr-146",
+        "AC-mrr-172",
+        "AC-mrr-173",
+        "AC-mrr-175"
       ],
       "traces_up": [
         {
           "ref": "UC-mrr-007",
-          "hash": "sha256:d0179dd6906209dc3ae93cc135e9df2a14869341ebf395df7b028d76567cd5c8"
+          "hash": "sha256:cee30a9533ee9e196bb00180da9b6de9a1e5d23b120a183ee1f71fa38fb1c5fd"
         },
         {
           "ref": "AC-mrr-013",
@@ -2322,7 +2415,7 @@
         },
         {
           "ref": "AC-mrr-051",
-          "hash": "sha256:c43a838e237397ac66b3a36df7ea012979c2030b538918f3c01cc15a4c6ff382"
+          "hash": "sha256:ce15ed63b7e86d1d71d0e818392a1861e95f16e7e4f0f2b749d2b82dc54c9224"
         },
         {
           "ref": "AC-mrr-052",
@@ -2354,26 +2447,38 @@
         },
         {
           "ref": "API-011",
-          "hash": "sha256:8866a4b143cedcdfe0acabdbfe3840851c0412887dc1954e16c53378741cff82"
+          "hash": "sha256:201c71feb1900f95054e916ee56caf5869bf31f69cd06e70e2546a6cb55ecd31"
         },
         {
           "ref": "API-012",
-          "hash": "sha256:5d0152cf5084ccf034229e230b1385ae1ab95b67a1cc836c381e59aeeaa60224"
+          "hash": "sha256:4a160492a6571ff4f607d6e08de9c51ea5b416c5f6ae024bff1ed7ed2a2c3d9f"
         },
         {
           "ref": "ENT-007",
-          "hash": "sha256:4a4a0deb2688ad8c9c39cf68c97b6863ddf1d94ee699b32e3e008eb72db0c4b2"
+          "hash": "sha256:352871355ea927642d3c2e29e20a2384326027c2ea577bf67f6f3010c929d5ec"
         },
         {
           "ref": "ENT-010",
-          "hash": "sha256:76108a416fae838b45a9f78414d63831a1719afff7ca9b35121ce0bf5a43a90a"
+          "hash": "sha256:3557d7a36e3f2d09783a9b28a439b337cc7a44a1493b58220c06040b3561cec3"
         },
         {
           "ref": "AC-mrr-146",
           "hash": "sha256:f214d146ff971c851e881659e89f92d9553b662778d4b5d3205fdcdec1757078"
+        },
+        {
+          "ref": "AC-mrr-172",
+          "hash": "sha256:0a0a666ca2defa8e55816d912e92166241b3d289f9dcdc73a79ea440029b2980"
+        },
+        {
+          "ref": "AC-mrr-173",
+          "hash": "sha256:25952e89e92ed524dd13deca004b5da66965c71d33ef8399d34f077717621223"
+        },
+        {
+          "ref": "AC-mrr-175",
+          "hash": "sha256:39d0eaadbe16eec626276850c346688955b7034fcac768fc19ed7adb53a6c715"
         }
       ],
-      "status": "validated",
+      "status": "draft",
       "build": {
         "iterations": 1,
         "proof": [
@@ -2504,12 +2609,15 @@
         "AC-mrr-121",
         "AC-mrr-123",
         "AC-mrr-126",
-        "AC-mrr-146"
+        "AC-mrr-146",
+        "AC-mrr-172",
+        "AC-mrr-173",
+        "AC-mrr-175"
       ],
       "traces_up": [
         {
           "ref": "UC-mrr-007",
-          "hash": "sha256:d0179dd6906209dc3ae93cc135e9df2a14869341ebf395df7b028d76567cd5c8"
+          "hash": "sha256:cee30a9533ee9e196bb00180da9b6de9a1e5d23b120a183ee1f71fa38fb1c5fd"
         },
         {
           "ref": "AC-mrr-013",
@@ -2533,7 +2641,7 @@
         },
         {
           "ref": "AC-mrr-051",
-          "hash": "sha256:c43a838e237397ac66b3a36df7ea012979c2030b538918f3c01cc15a4c6ff382"
+          "hash": "sha256:ce15ed63b7e86d1d71d0e818392a1861e95f16e7e4f0f2b749d2b82dc54c9224"
         },
         {
           "ref": "AC-mrr-052",
@@ -2566,9 +2674,21 @@
         {
           "ref": "AC-mrr-146",
           "hash": "sha256:f214d146ff971c851e881659e89f92d9553b662778d4b5d3205fdcdec1757078"
+        },
+        {
+          "ref": "AC-mrr-172",
+          "hash": "sha256:0a0a666ca2defa8e55816d912e92166241b3d289f9dcdc73a79ea440029b2980"
+        },
+        {
+          "ref": "AC-mrr-173",
+          "hash": "sha256:25952e89e92ed524dd13deca004b5da66965c71d33ef8399d34f077717621223"
+        },
+        {
+          "ref": "AC-mrr-175",
+          "hash": "sha256:39d0eaadbe16eec626276850c346688955b7034fcac768fc19ed7adb53a6c715"
         }
       ],
-      "status": "validated",
+      "status": "draft",
       "build": {
         "iterations": 1,
         "proof": [
@@ -2795,28 +2915,30 @@
         "AC-mrr-035",
         "AC-mrr-036",
         "AC-mrr-124",
-        "AC-mrr-127"
+        "AC-mrr-127",
+        "AC-mrr-174",
+        "AC-mrr-176"
       ],
       "traces_up": [
         {
           "ref": "UC-mrr-008",
-          "hash": "sha256:ec46105b9a2f60c41a8eeb456efd723637748ae918e6d3d14a22fbb7611ff127"
+          "hash": "sha256:2351b612be2af9ba0e26a8ef342c08ceb6eda8f465e3523706066b38869a9fd4"
         },
         {
           "ref": "AC-mrr-033",
-          "hash": "sha256:d0dde76a15084a1a1ec39643c7e0eb3014c87b42ecda12082ee9c32dd44ac120"
+          "hash": "sha256:802b46134e497a2d6ba466d1e6dea0256d3ed5f9729aa7695c8d968d70c87a29"
         },
         {
           "ref": "AC-mrr-034",
-          "hash": "sha256:46c6c0fbdc530cb174a2c1e3de56f5f012165dbd72770077c009656448997e3e"
+          "hash": "sha256:d2a87314cfa378cf1ac5b84894795b3373a724210d52e993e1bc3bfa32acde7a"
         },
         {
           "ref": "AC-mrr-035",
-          "hash": "sha256:23b64242c60df6df480e506f561dd8cc34ac39c55a54353c66add687c280c83e"
+          "hash": "sha256:dfff233e4318eadee0bb2750fe5f248958951d292631b7e2e6459b8c9cf70150"
         },
         {
           "ref": "AC-mrr-036",
-          "hash": "sha256:3d14801823aff4eed8e81e2ce001ff522ea281ba2ce78e1bce7dfe9d9799eb78"
+          "hash": "sha256:33fd87a23b2a0be776476f6629d200ff3d62b051c19dd34a1831796fc92b697c"
         },
         {
           "ref": "AC-mrr-124",
@@ -2828,18 +2950,26 @@
         },
         {
           "ref": "API-013",
-          "hash": "sha256:283a67d90c73e64880b2ef6fbe1c66a43060c594f5a0c22bb5a176a652e7e59b"
+          "hash": "sha256:59c02ebf0a6d03b7da58241838283b8badfd0f9946b2279f9af7fbdc8e887d1c"
         },
         {
           "ref": "ENT-007",
-          "hash": "sha256:4a4a0deb2688ad8c9c39cf68c97b6863ddf1d94ee699b32e3e008eb72db0c4b2"
+          "hash": "sha256:352871355ea927642d3c2e29e20a2384326027c2ea577bf67f6f3010c929d5ec"
         },
         {
           "ref": "ENT-010",
-          "hash": "sha256:76108a416fae838b45a9f78414d63831a1719afff7ca9b35121ce0bf5a43a90a"
+          "hash": "sha256:3557d7a36e3f2d09783a9b28a439b337cc7a44a1493b58220c06040b3561cec3"
+        },
+        {
+          "ref": "AC-mrr-174",
+          "hash": "sha256:7611efa86c17223b88c2401b1ef309136872996604e161eaee43b36b3eb31882"
+        },
+        {
+          "ref": "AC-mrr-176",
+          "hash": "sha256:bb8a7e5eb2d5c103fd9580472d50ae53929f93193afd9b669dbd9bd82f2cbe8a"
         }
       ],
-      "status": "validated",
+      "status": "draft",
       "build": {
         "iterations": 1,
         "proof": [
@@ -2951,28 +3081,30 @@
         "AC-mrr-036",
         "AC-mrr-087",
         "AC-mrr-124",
-        "AC-mrr-127"
+        "AC-mrr-127",
+        "AC-mrr-174",
+        "AC-mrr-176"
       ],
       "traces_up": [
         {
           "ref": "UC-mrr-008",
-          "hash": "sha256:ec46105b9a2f60c41a8eeb456efd723637748ae918e6d3d14a22fbb7611ff127"
+          "hash": "sha256:2351b612be2af9ba0e26a8ef342c08ceb6eda8f465e3523706066b38869a9fd4"
         },
         {
           "ref": "AC-mrr-033",
-          "hash": "sha256:d0dde76a15084a1a1ec39643c7e0eb3014c87b42ecda12082ee9c32dd44ac120"
+          "hash": "sha256:802b46134e497a2d6ba466d1e6dea0256d3ed5f9729aa7695c8d968d70c87a29"
         },
         {
           "ref": "AC-mrr-034",
-          "hash": "sha256:46c6c0fbdc530cb174a2c1e3de56f5f012165dbd72770077c009656448997e3e"
+          "hash": "sha256:d2a87314cfa378cf1ac5b84894795b3373a724210d52e993e1bc3bfa32acde7a"
         },
         {
           "ref": "AC-mrr-035",
-          "hash": "sha256:23b64242c60df6df480e506f561dd8cc34ac39c55a54353c66add687c280c83e"
+          "hash": "sha256:dfff233e4318eadee0bb2750fe5f248958951d292631b7e2e6459b8c9cf70150"
         },
         {
           "ref": "AC-mrr-036",
-          "hash": "sha256:3d14801823aff4eed8e81e2ce001ff522ea281ba2ce78e1bce7dfe9d9799eb78"
+          "hash": "sha256:33fd87a23b2a0be776476f6629d200ff3d62b051c19dd34a1831796fc92b697c"
         },
         {
           "ref": "UI-mrr-010",
@@ -2980,7 +3112,7 @@
         },
         {
           "ref": "AC-mrr-087",
-          "hash": "sha256:3333432659f54346e15e6eee76bf3e0ea342cefc96cc4e3a3151b9fd4a76e66e"
+          "hash": "sha256:dde3567851417d8031ef6c550f86a4cf0cd056937d9a6c30680b8eac051b1823"
         },
         {
           "ref": "AC-mrr-124",
@@ -2989,9 +3121,17 @@
         {
           "ref": "AC-mrr-127",
           "hash": "sha256:9fd540dd54664cd519cf17cf288dc8c13687588012b521c69f5e31a67d1cfe76"
+        },
+        {
+          "ref": "AC-mrr-174",
+          "hash": "sha256:7611efa86c17223b88c2401b1ef309136872996604e161eaee43b36b3eb31882"
+        },
+        {
+          "ref": "AC-mrr-176",
+          "hash": "sha256:bb8a7e5eb2d5c103fd9580472d50ae53929f93193afd9b669dbd9bd82f2cbe8a"
         }
       ],
-      "status": "validated",
+      "status": "draft",
       "build": {
         "iterations": 1,
         "proof": [
@@ -3176,7 +3316,7 @@
       "traces_up": [
         {
           "ref": "UC-mrr-009",
-          "hash": "sha256:6b07aff96e13b3b9410d7477a76dcb6ec5dd0356449a827d1caeb208cf92d9e2"
+          "hash": "sha256:8f789f1ab0cacb5fc5c3e09b74f182aa30ee3ee2d1d05f16f83fc6c6088cf981"
         },
         {
           "ref": "AC-mrr-028",
@@ -3212,7 +3352,7 @@
         },
         {
           "ref": "API-014",
-          "hash": "sha256:c6d4e333228dc23281511c9d2d57ab4eae8d129967e1424626f147eb3eea88b7"
+          "hash": "sha256:c8d021dbadf4f91c5df3786cc057aa3c38f35771739979a0f24214bc4e12ca1d"
         },
         {
           "ref": "API-015",
@@ -3220,11 +3360,11 @@
         },
         {
           "ref": "ENT-007",
-          "hash": "sha256:4a4a0deb2688ad8c9c39cf68c97b6863ddf1d94ee699b32e3e008eb72db0c4b2"
+          "hash": "sha256:352871355ea927642d3c2e29e20a2384326027c2ea577bf67f6f3010c929d5ec"
         },
         {
           "ref": "ENT-010",
-          "hash": "sha256:76108a416fae838b45a9f78414d63831a1719afff7ca9b35121ce0bf5a43a90a"
+          "hash": "sha256:3557d7a36e3f2d09783a9b28a439b337cc7a44a1493b58220c06040b3561cec3"
         },
         {
           "ref": "AC-mrr-137",
@@ -3232,14 +3372,14 @@
         },
         {
           "ref": "AC-mrr-141",
-          "hash": "sha256:0c01e9c63b7c577492833f4a4cfb3ce788bd9589eeac27d74d29eddd9884c873"
+          "hash": "sha256:bef08f408d16493af9304ce0336ca57b2b3a47cede6219c904361ca7ebae927a"
         },
         {
           "ref": "AC-mrr-145",
           "hash": "sha256:988b65284812917bf4737a9e95608a55ad39f5f2b33a156205571459dabd1953"
         }
       ],
-      "status": "validated",
+      "status": "draft",
       "build": {
         "iterations": 1,
         "proof": [
@@ -3372,7 +3512,7 @@
       "traces_up": [
         {
           "ref": "UC-mrr-009",
-          "hash": "sha256:6b07aff96e13b3b9410d7477a76dcb6ec5dd0356449a827d1caeb208cf92d9e2"
+          "hash": "sha256:8f789f1ab0cacb5fc5c3e09b74f182aa30ee3ee2d1d05f16f83fc6c6088cf981"
         },
         {
           "ref": "AC-mrr-028",
@@ -3416,7 +3556,7 @@
         },
         {
           "ref": "AC-mrr-141",
-          "hash": "sha256:0c01e9c63b7c577492833f4a4cfb3ce788bd9589eeac27d74d29eddd9884c873"
+          "hash": "sha256:bef08f408d16493af9304ce0336ca57b2b3a47cede6219c904361ca7ebae927a"
         },
         {
           "ref": "AC-mrr-145",
@@ -3620,12 +3760,13 @@
       "depends_on": [],
       "acceptance_refs": [
         "AC-mrr-041",
-        "AC-mrr-132"
+        "AC-mrr-132",
+        "AC-mrr-164"
       ],
       "traces_up": [
         {
           "ref": "UC-mrr-010",
-          "hash": "sha256:2f7fdf1a28fac5681c69075d4da9a6757ea13fe0548252faef909a832bda052b"
+          "hash": "sha256:0a363ed037823b9512a2c64c54f0584a80e584d4a45ef451af106e119e4093ec"
         },
         {
           "ref": "AC-mrr-041",
@@ -3637,18 +3778,22 @@
         },
         {
           "ref": "API-014",
-          "hash": "sha256:c6d4e333228dc23281511c9d2d57ab4eae8d129967e1424626f147eb3eea88b7"
+          "hash": "sha256:c8d021dbadf4f91c5df3786cc057aa3c38f35771739979a0f24214bc4e12ca1d"
         },
         {
           "ref": "ENT-007",
-          "hash": "sha256:4a4a0deb2688ad8c9c39cf68c97b6863ddf1d94ee699b32e3e008eb72db0c4b2"
+          "hash": "sha256:352871355ea927642d3c2e29e20a2384326027c2ea577bf67f6f3010c929d5ec"
         },
         {
           "ref": "ENT-011",
           "hash": "sha256:f4f7461f1560c969a8d444010e6a9e2ab99be0b7c5e25a43bbf9f18934e717f4"
+        },
+        {
+          "ref": "AC-mrr-164",
+          "hash": "sha256:3c9f0dec1beeb64b6984937cc98c6926bc600fab3266dc0a1b375b871d71e05b"
         }
       ],
-      "status": "validated",
+      "status": "draft",
       "build": {
         "iterations": 1,
         "proof": [
@@ -3741,12 +3886,13 @@
       ],
       "acceptance_refs": [
         "AC-mrr-041",
-        "AC-mrr-132"
+        "AC-mrr-132",
+        "AC-mrr-164"
       ],
       "traces_up": [
         {
           "ref": "UC-mrr-010",
-          "hash": "sha256:2f7fdf1a28fac5681c69075d4da9a6757ea13fe0548252faef909a832bda052b"
+          "hash": "sha256:0a363ed037823b9512a2c64c54f0584a80e584d4a45ef451af106e119e4093ec"
         },
         {
           "ref": "AC-mrr-041",
@@ -3759,9 +3905,13 @@
         {
           "ref": "UI-mrr-010",
           "hash": "sha256:5b8247cfc668ae8b94235f1ac30b9e6a1e28134765c25ad40b9672d89aa859a0"
+        },
+        {
+          "ref": "AC-mrr-164",
+          "hash": "sha256:3c9f0dec1beeb64b6984937cc98c6926bc600fab3266dc0a1b375b871d71e05b"
         }
       ],
-      "status": "validated",
+      "status": "draft",
       "build": {
         "iterations": 1,
         "proof": [
@@ -3901,12 +4051,13 @@
         "AC-mrr-133",
         "AC-mrr-134",
         "AC-mrr-143",
-        "AC-mrr-148"
+        "AC-mrr-148",
+        "AC-mrr-161"
       ],
       "traces_up": [
         {
           "ref": "UC-mrr-011",
-          "hash": "sha256:eef776fb25c9b039be7759af05a52910139d5a1370d4feb381084ad140d97a8f"
+          "hash": "sha256:27cb49d41ab43a7ae6de993cdf5f29f42c14b695fa0027a18a939a94ec3484ed"
         },
         {
           "ref": "AC-mrr-043",
@@ -3930,7 +4081,7 @@
         },
         {
           "ref": "API-018",
-          "hash": "sha256:755a52c5013e2a3725022313744e2c40b210167bbaa75c3501483145faf0916b"
+          "hash": "sha256:904fa4d3a0400afdbc41268a8cded12f4935298982751c1a73d921fdad5a1623"
         },
         {
           "ref": "API-019",
@@ -3938,11 +4089,11 @@
         },
         {
           "ref": "ENT-007",
-          "hash": "sha256:4a4a0deb2688ad8c9c39cf68c97b6863ddf1d94ee699b32e3e008eb72db0c4b2"
+          "hash": "sha256:352871355ea927642d3c2e29e20a2384326027c2ea577bf67f6f3010c929d5ec"
         },
         {
           "ref": "ENT-010",
-          "hash": "sha256:76108a416fae838b45a9f78414d63831a1719afff7ca9b35121ce0bf5a43a90a"
+          "hash": "sha256:3557d7a36e3f2d09783a9b28a439b337cc7a44a1493b58220c06040b3561cec3"
         },
         {
           "ref": "ENT-011",
@@ -3950,14 +4101,18 @@
         },
         {
           "ref": "AC-mrr-143",
-          "hash": "sha256:001a929414503284f618dc71ebb37699570523756f592d0c7a8bd9102d36bd84"
+          "hash": "sha256:2ed9083fc31fb69b77fbf85c8649c4610670115cfbcbcfb63245d743196caa13"
         },
         {
           "ref": "AC-mrr-148",
           "hash": "sha256:cb85ac2749ab9422d287c701d350ab6c9ab102d846932f5d9b05a4b91a2383d0"
+        },
+        {
+          "ref": "AC-mrr-161",
+          "hash": "sha256:86394f6552e232a11c42aa0791fddf2bf0d6867cfbab2ba151d84550eacf63f7"
         }
       ],
-      "status": "validated",
+      "status": "draft",
       "build": {
         "iterations": 1,
         "proof": [
@@ -4073,12 +4228,13 @@
         "AC-mrr-133",
         "AC-mrr-134",
         "AC-mrr-143",
-        "AC-mrr-148"
+        "AC-mrr-148",
+        "AC-mrr-161"
       ],
       "traces_up": [
         {
           "ref": "UC-mrr-011",
-          "hash": "sha256:eef776fb25c9b039be7759af05a52910139d5a1370d4feb381084ad140d97a8f"
+          "hash": "sha256:27cb49d41ab43a7ae6de993cdf5f29f42c14b695fa0027a18a939a94ec3484ed"
         },
         {
           "ref": "AC-mrr-043",
@@ -4102,14 +4258,18 @@
         },
         {
           "ref": "AC-mrr-143",
-          "hash": "sha256:001a929414503284f618dc71ebb37699570523756f592d0c7a8bd9102d36bd84"
+          "hash": "sha256:2ed9083fc31fb69b77fbf85c8649c4610670115cfbcbcfb63245d743196caa13"
         },
         {
           "ref": "AC-mrr-148",
           "hash": "sha256:cb85ac2749ab9422d287c701d350ab6c9ab102d846932f5d9b05a4b91a2383d0"
+        },
+        {
+          "ref": "AC-mrr-161",
+          "hash": "sha256:86394f6552e232a11c42aa0791fddf2bf0d6867cfbab2ba151d84550eacf63f7"
         }
       ],
-      "status": "validated",
+      "status": "draft",
       "build": {
         "iterations": 1,
         "proof": [
@@ -4341,7 +4501,7 @@
         },
         {
           "ref": "ENT-010",
-          "hash": "sha256:76108a416fae838b45a9f78414d63831a1719afff7ca9b35121ce0bf5a43a90a"
+          "hash": "sha256:3557d7a36e3f2d09783a9b28a439b337cc7a44a1493b58220c06040b3561cec3"
         }
       ],
       "status": "validated",
@@ -4700,24 +4860,28 @@
         "AC-mrr-077",
         "AC-mrr-078",
         "AC-mrr-104",
-        "AC-mrr-105"
+        "AC-mrr-105",
+        "AC-mrr-163",
+        "AC-mrr-165",
+        "AC-mrr-166",
+        "AC-mrr-170"
       ],
       "traces_up": [
         {
           "ref": "UC-mrr-013",
-          "hash": "sha256:649fbe47f864795783f2f3f8a494ea4ca41b64f55da33eaab0770379e6b53140"
+          "hash": "sha256:d2859e685554d7adba150e878169961b1e0c8d9c044894a0d8cbbf7e7c15e618"
         },
         {
           "ref": "AC-mrr-015",
-          "hash": "sha256:4806db868a80aef80f4ec3c9e86d83332b7d7b892cf1d769f89f5f6e081b62dc"
+          "hash": "sha256:cd48969bfa8059dd8a052a48d318d3ab67aee57d48d9b90d5b4d6e61cb8b958a"
         },
         {
           "ref": "AC-mrr-017",
-          "hash": "sha256:7b1c783ed66e299c6d3c42f7d9d5d897be38b190f5eb5090671d8188f4c959b9"
+          "hash": "sha256:d9b85e48363e779c0ab15176efa4cc9696ea5c8071b975db5204fefad1e1b4f7"
         },
         {
           "ref": "AC-mrr-018",
-          "hash": "sha256:209717cfe60eec361f4496c55a0a5e05730ade4e89319059f85aed089dbe9c57"
+          "hash": "sha256:a2b3a61a6b852d7e4628110dfef399c9a8c3179ad7a4c406ff263f60f97595d5"
         },
         {
           "ref": "AC-mrr-030",
@@ -4757,7 +4921,7 @@
         },
         {
           "ref": "API-023",
-          "hash": "sha256:deb94500fdbfb82a091559e0cb6da642c4e6f6bf28ba7428fdd95b7df8096a3b"
+          "hash": "sha256:147d59ec0c1f318848dd09b560763ad58b2f08d04bda1ae8b3f357e0e04ffb1f"
         },
         {
           "ref": "API-026",
@@ -4769,19 +4933,19 @@
         },
         {
           "ref": "ENT-002",
-          "hash": "sha256:7bd4462781c97371ae4393e3e2e3e2f6ac05850bb65f59920cc4b7eed84ee2e9"
+          "hash": "sha256:5418fa3dfe3e4e26c01176645444f2de2a6bdc4e98e3e7ab160ec8029206c36a"
         },
         {
           "ref": "ENT-003",
-          "hash": "sha256:e73cb8fdebdffb7d079d4e8dbdef24368ef76e8041578a3e0ddecbe5d14463ae"
+          "hash": "sha256:f3703837f4ee167d331a07667b058eec4364c254f5884ced662b9e0eee7353fe"
         },
         {
           "ref": "ENT-004",
-          "hash": "sha256:0eac36bbf591d9d84b2c675d58be50e87435001d0f065522e69b65bb702f650b"
+          "hash": "sha256:ecc65b8712d319240f3e3bae70a507cffea862ab595d67e62bb07def169f5af8"
         },
         {
           "ref": "ENT-005",
-          "hash": "sha256:bdd11dfcd6ceeb71d80ea8e2c7226407e15250eb36a4fd7bb2cbf72284523470"
+          "hash": "sha256:e1d693f610ee53f317f1bba7727727d1fa22604b53a75448049d63819d568f62"
         },
         {
           "ref": "AC-mrr-104",
@@ -4793,10 +4957,26 @@
         },
         {
           "ref": "API-036",
-          "hash": "sha256:8279d3395320e545ba3952401358693035ae033f1e92ab8d7b4fe92e6605d56f"
+          "hash": "sha256:5fffa0f0aa322f882d07f53eedcfd8bc3cdaca14282e908eb456780ef741ec72"
+        },
+        {
+          "ref": "AC-mrr-163",
+          "hash": "sha256:c2230e877d2ae785f0e4fa684ba998b7f48d57021d02a55a94b35ab3f1549b6c"
+        },
+        {
+          "ref": "AC-mrr-165",
+          "hash": "sha256:1b0ac226da0de4aebd337f8ee53a572c6828b8a19eb1beda3dcf5d66db20922b"
+        },
+        {
+          "ref": "AC-mrr-166",
+          "hash": "sha256:631bdb45d84ee065644c250f0c386a262e94003456eb066c54b450a43494a591"
+        },
+        {
+          "ref": "AC-mrr-170",
+          "hash": "sha256:7f512a89001461ee77124fd9cb04aa4d4565d023b5988d9e9b83697d91b6a087"
         }
       ],
-      "status": "validated",
+      "status": "draft",
       "build": {
         "iterations": 0,
         "proof": [
@@ -4926,24 +5106,28 @@
         "AC-mrr-078",
         "AC-mrr-088",
         "AC-mrr-104",
-        "AC-mrr-105"
+        "AC-mrr-105",
+        "AC-mrr-163",
+        "AC-mrr-165",
+        "AC-mrr-166",
+        "AC-mrr-170"
       ],
       "traces_up": [
         {
           "ref": "UC-mrr-013",
-          "hash": "sha256:649fbe47f864795783f2f3f8a494ea4ca41b64f55da33eaab0770379e6b53140"
+          "hash": "sha256:d2859e685554d7adba150e878169961b1e0c8d9c044894a0d8cbbf7e7c15e618"
         },
         {
           "ref": "AC-mrr-015",
-          "hash": "sha256:4806db868a80aef80f4ec3c9e86d83332b7d7b892cf1d769f89f5f6e081b62dc"
+          "hash": "sha256:cd48969bfa8059dd8a052a48d318d3ab67aee57d48d9b90d5b4d6e61cb8b958a"
         },
         {
           "ref": "AC-mrr-017",
-          "hash": "sha256:7b1c783ed66e299c6d3c42f7d9d5d897be38b190f5eb5090671d8188f4c959b9"
+          "hash": "sha256:d9b85e48363e779c0ab15176efa4cc9696ea5c8071b975db5204fefad1e1b4f7"
         },
         {
           "ref": "AC-mrr-018",
-          "hash": "sha256:209717cfe60eec361f4496c55a0a5e05730ade4e89319059f85aed089dbe9c57"
+          "hash": "sha256:a2b3a61a6b852d7e4628110dfef399c9a8c3179ad7a4c406ff263f60f97595d5"
         },
         {
           "ref": "AC-mrr-030",
@@ -4987,7 +5171,7 @@
         },
         {
           "ref": "AC-mrr-088",
-          "hash": "sha256:3632fa6ee698b86cf7be33a14f1bff61ef6765f6cde4e3c0a8dbadb0abe477fd"
+          "hash": "sha256:315432ec90d29d53f09022d7294a13144334e77cc1fbac808e641308935abfe5"
         },
         {
           "ref": "AC-mrr-104",
@@ -4999,10 +5183,26 @@
         },
         {
           "ref": "API-036",
-          "hash": "sha256:8279d3395320e545ba3952401358693035ae033f1e92ab8d7b4fe92e6605d56f"
+          "hash": "sha256:5fffa0f0aa322f882d07f53eedcfd8bc3cdaca14282e908eb456780ef741ec72"
+        },
+        {
+          "ref": "AC-mrr-163",
+          "hash": "sha256:c2230e877d2ae785f0e4fa684ba998b7f48d57021d02a55a94b35ab3f1549b6c"
+        },
+        {
+          "ref": "AC-mrr-165",
+          "hash": "sha256:1b0ac226da0de4aebd337f8ee53a572c6828b8a19eb1beda3dcf5d66db20922b"
+        },
+        {
+          "ref": "AC-mrr-166",
+          "hash": "sha256:631bdb45d84ee065644c250f0c386a262e94003456eb066c54b450a43494a591"
+        },
+        {
+          "ref": "AC-mrr-170",
+          "hash": "sha256:7f512a89001461ee77124fd9cb04aa4d4565d023b5988d9e9b83697d91b6a087"
         }
       ],
-      "status": "validated",
+      "status": "draft",
       "build": {
         "iterations": 0,
         "proof": [
@@ -5309,7 +5509,7 @@
         },
         {
           "ref": "AC-mrr-016",
-          "hash": "sha256:218310da7b2e25525e75c6ac7badabcf57fdbfca20f73005789e8f59e735610e"
+          "hash": "sha256:474f7ba190f7a46b491f1fb08c5b687b389d4c0424b1682294e2d0d902066bb5"
         },
         {
           "ref": "AC-mrr-081",
@@ -5321,15 +5521,15 @@
         },
         {
           "ref": "ENT-002",
-          "hash": "sha256:7bd4462781c97371ae4393e3e2e3e2f6ac05850bb65f59920cc4b7eed84ee2e9"
+          "hash": "sha256:5418fa3dfe3e4e26c01176645444f2de2a6bdc4e98e3e7ab160ec8029206c36a"
         },
         {
           "ref": "ENT-006",
-          "hash": "sha256:c5a47563cd962b54972ee05d36f6bdd954fde0c348a63403af5b814439e3d2be"
+          "hash": "sha256:dfba16b6afac2e2e7cbbeb243dc17783592490558df190248ba533768e3ec1b8"
         },
         {
           "ref": "ENT-007",
-          "hash": "sha256:4a4a0deb2688ad8c9c39cf68c97b6863ddf1d94ee699b32e3e008eb72db0c4b2"
+          "hash": "sha256:352871355ea927642d3c2e29e20a2384326027c2ea577bf67f6f3010c929d5ec"
         }
       ],
       "status": "validated",
@@ -5431,7 +5631,7 @@
         },
         {
           "ref": "AC-mrr-016",
-          "hash": "sha256:218310da7b2e25525e75c6ac7badabcf57fdbfca20f73005789e8f59e735610e"
+          "hash": "sha256:474f7ba190f7a46b491f1fb08c5b687b389d4c0424b1682294e2d0d902066bb5"
         },
         {
           "ref": "AC-mrr-081",
@@ -5596,15 +5796,15 @@
         },
         {
           "ref": "ENT-002",
-          "hash": "sha256:7bd4462781c97371ae4393e3e2e3e2f6ac05850bb65f59920cc4b7eed84ee2e9"
+          "hash": "sha256:5418fa3dfe3e4e26c01176645444f2de2a6bdc4e98e3e7ab160ec8029206c36a"
         },
         {
           "ref": "ENT-006",
-          "hash": "sha256:c5a47563cd962b54972ee05d36f6bdd954fde0c348a63403af5b814439e3d2be"
+          "hash": "sha256:dfba16b6afac2e2e7cbbeb243dc17783592490558df190248ba533768e3ec1b8"
         },
         {
           "ref": "ENT-007",
-          "hash": "sha256:4a4a0deb2688ad8c9c39cf68c97b6863ddf1d94ee699b32e3e008eb72db0c4b2"
+          "hash": "sha256:352871355ea927642d3c2e29e20a2384326027c2ea577bf67f6f3010c929d5ec"
         },
         {
           "ref": "ENT-012",
@@ -6082,11 +6282,11 @@
         },
         {
           "ref": "ENT-007",
-          "hash": "sha256:4a4a0deb2688ad8c9c39cf68c97b6863ddf1d94ee699b32e3e008eb72db0c4b2"
+          "hash": "sha256:352871355ea927642d3c2e29e20a2384326027c2ea577bf67f6f3010c929d5ec"
         },
         {
           "ref": "ENT-008",
-          "hash": "sha256:73d93b1489c92d589d70dbcde56495d6a26bdc3535f40784a3384c4738f1b9af"
+          "hash": "sha256:4b65942e17c508af5b2ba5eebe42855745e834951cd44b21d8af10306d3c64b8"
         },
         {
           "ref": "AC-mrr-135",
@@ -6278,11 +6478,11 @@
         },
         {
           "ref": "ENT-007",
-          "hash": "sha256:4a4a0deb2688ad8c9c39cf68c97b6863ddf1d94ee699b32e3e008eb72db0c4b2"
+          "hash": "sha256:352871355ea927642d3c2e29e20a2384326027c2ea577bf67f6f3010c929d5ec"
         },
         {
           "ref": "ENT-008",
-          "hash": "sha256:73d93b1489c92d589d70dbcde56495d6a26bdc3535f40784a3384c4738f1b9af"
+          "hash": "sha256:4b65942e17c508af5b2ba5eebe42855745e834951cd44b21d8af10306d3c64b8"
         },
         {
           "ref": "AC-mrr-136",
@@ -6378,23 +6578,23 @@
       "traces_up": [
         {
           "ref": "UC-mrr-019",
-          "hash": "sha256:5eb06a5cf4827ef26c2ddb92ae69bce0edd9f74b6a9a4e0cab6be85bda8aad3a"
+          "hash": "sha256:704367c177c9ef28d3e93c78db1a0393f438edad632dd6dba8944d82f743911d"
         },
         {
           "ref": "AC-mrr-048",
-          "hash": "sha256:346569e78a5423060b664429c549c03c560245a9d827db4753f0b8384ad97e55"
+          "hash": "sha256:5b4f8425cb0258c801859dd9228964bdc071e41f3ba6f4dc71c102769a0af035"
         },
         {
           "ref": "AC-mrr-049",
-          "hash": "sha256:bc28b9c3affe629412d1cffc739082938dc0e48416553c6565a418cc11acfdcb"
+          "hash": "sha256:71fc58105ea6974ddb4377186c00b935aa071adfc63d89f27d26f492162899aa"
         },
         {
           "ref": "AC-mrr-050",
-          "hash": "sha256:fef7628fd4402d018e8e7c64844f466ae507e73eb3c67c69f195aca0b74e2531"
+          "hash": "sha256:0b9cf3e2f25138720101000c075e1ea7c45dd5a927d42cbf7fc31310c186c4bf"
         },
         {
           "ref": "ENT-007",
-          "hash": "sha256:4a4a0deb2688ad8c9c39cf68c97b6863ddf1d94ee699b32e3e008eb72db0c4b2"
+          "hash": "sha256:352871355ea927642d3c2e29e20a2384326027c2ea577bf67f6f3010c929d5ec"
         }
       ],
       "status": "validated",
@@ -6461,11 +6661,11 @@
       "traces_up": [
         {
           "ref": "UC-mrr-003",
-          "hash": "sha256:203d58ad3e1cad8cbb63d9506407770cc48965ea3577fd2e51e4b818183a17c5"
+          "hash": "sha256:a3d940c31e46ee6072bf7fd6af3d56b541331fbf5a944864563dd09fd5a3a748"
         },
         {
           "ref": "AC-mrr-005",
-          "hash": "sha256:33126d6ba8c7648d3fd2a6928c9c698ea572e7e79b9e8f108b8729577f9f37e8"
+          "hash": "sha256:c0228ae8dc2962525b9a2e18733e72a8563c47264b4f9450a5cea5a90f4420b6"
         },
         {
           "ref": "AC-mrr-032",
@@ -6481,15 +6681,15 @@
         },
         {
           "ref": "ENT-002",
-          "hash": "sha256:7bd4462781c97371ae4393e3e2e3e2f6ac05850bb65f59920cc4b7eed84ee2e9"
+          "hash": "sha256:5418fa3dfe3e4e26c01176645444f2de2a6bdc4e98e3e7ab160ec8029206c36a"
         },
         {
           "ref": "ENT-003",
-          "hash": "sha256:e73cb8fdebdffb7d079d4e8dbdef24368ef76e8041578a3e0ddecbe5d14463ae"
+          "hash": "sha256:f3703837f4ee167d331a07667b058eec4364c254f5884ced662b9e0eee7353fe"
         },
         {
           "ref": "ENT-004",
-          "hash": "sha256:0eac36bbf591d9d84b2c675d58be50e87435001d0f065522e69b65bb702f650b"
+          "hash": "sha256:ecc65b8712d319240f3e3bae70a507cffea862ab595d67e62bb07def169f5af8"
         }
       ],
       "status": "validated",
@@ -6579,11 +6779,11 @@
         },
         {
           "ref": "AC-mrr-087",
-          "hash": "sha256:3333432659f54346e15e6eee76bf3e0ea342cefc96cc4e3a3151b9fd4a76e66e"
+          "hash": "sha256:dde3567851417d8031ef6c550f86a4cf0cd056937d9a6c30680b8eac051b1823"
         },
         {
           "ref": "AC-mrr-088",
-          "hash": "sha256:3632fa6ee698b86cf7be33a14f1bff61ef6765f6cde4e3c0a8dbadb0abe477fd"
+          "hash": "sha256:315432ec90d29d53f09022d7294a13144334e77cc1fbac808e641308935abfe5"
         }
       ],
       "status": "validated",
@@ -7063,7 +7263,10 @@
       "acceptance_refs": [
         "AC-mrr-106",
         "AC-mrr-107",
-        "AC-mrr-108"
+        "AC-mrr-108",
+        "AC-mrr-151",
+        "AC-mrr-155",
+        "AC-mrr-156"
       ],
       "traces_up": [
         {
@@ -7072,38 +7275,50 @@
         },
         {
           "ref": "AC-mrr-106",
-          "hash": "sha256:edb14bbd693470a8771ef1f7190cdeb91caa823446e0ef4ca42b0a0169e5755e"
+          "hash": "sha256:a9667958c608cbdcbb439dfc77f9c58880823df37953237f2b9246fd93283efb"
         },
         {
           "ref": "AC-mrr-107",
-          "hash": "sha256:f470452a4bf43fe070a84b9f76826e1fb843f292f9b19e19ff6bc9cfda04ea6a"
+          "hash": "sha256:003871c8040c32d54298f220f2d617b9a7528c9215091123aa1fea46b62cf240"
         },
         {
           "ref": "AC-mrr-108",
-          "hash": "sha256:1344f64ddef1a2b70b2e988c59925ba5ef29bd6ffd1c2e6a7e87c72c2ab59206"
+          "hash": "sha256:2f9c8137e38ae24c34b9ec5425fe7c789808abe8978a69dbe169c17566b6f782"
         },
         {
           "ref": "API-001",
-          "hash": "sha256:071f4e9d0fe59b778643b226a32022cc13560cde0cce7397c01ee787e57325c7"
+          "hash": "sha256:c600497120272761db7915dc1b687e16df5a8b27515f09784f1ad1b8455800d1"
         },
         {
           "ref": "ENT-002",
-          "hash": "sha256:7bd4462781c97371ae4393e3e2e3e2f6ac05850bb65f59920cc4b7eed84ee2e9"
+          "hash": "sha256:5418fa3dfe3e4e26c01176645444f2de2a6bdc4e98e3e7ab160ec8029206c36a"
         },
         {
           "ref": "ENT-004",
-          "hash": "sha256:0eac36bbf591d9d84b2c675d58be50e87435001d0f065522e69b65bb702f650b"
+          "hash": "sha256:ecc65b8712d319240f3e3bae70a507cffea862ab595d67e62bb07def169f5af8"
         },
         {
           "ref": "ENT-006",
-          "hash": "sha256:c5a47563cd962b54972ee05d36f6bdd954fde0c348a63403af5b814439e3d2be"
+          "hash": "sha256:dfba16b6afac2e2e7cbbeb243dc17783592490558df190248ba533768e3ec1b8"
         },
         {
           "ref": "ENT-007",
-          "hash": "sha256:4a4a0deb2688ad8c9c39cf68c97b6863ddf1d94ee699b32e3e008eb72db0c4b2"
+          "hash": "sha256:352871355ea927642d3c2e29e20a2384326027c2ea577bf67f6f3010c929d5ec"
+        },
+        {
+          "ref": "AC-mrr-151",
+          "hash": "sha256:f1685945f5429fd85345e32616ff924416d9f3d12dd5adc40489beffbfe714ab"
+        },
+        {
+          "ref": "AC-mrr-155",
+          "hash": "sha256:0dbf999890570b51bae1e04bfb3509b0c280f2824217ab449def62584977344d"
+        },
+        {
+          "ref": "AC-mrr-156",
+          "hash": "sha256:3cd92386ed81d6fd2a7c1a7d0acda60853b6a94ef5ad0679c768b6b3fdf885a1"
         }
       ],
-      "status": "validated",
+      "status": "draft",
       "build": {
         "iterations": 0,
         "proof": [
@@ -7175,7 +7390,7 @@
       "title_th": "ค้นหาห้องว่าง — หน้าจอ",
       "app_ref": "frontend-web",
       "type": "command",
-      "origin": "new",
+      "origin": "change",
       "files_planned": [],
       "depends_on": [
         "FE-mrr-022",
@@ -7184,7 +7399,10 @@
       "acceptance_refs": [
         "AC-mrr-106",
         "AC-mrr-107",
-        "AC-mrr-108"
+        "AC-mrr-108",
+        "AC-mrr-151",
+        "AC-mrr-155",
+        "AC-mrr-156"
       ],
       "traces_up": [
         {
@@ -7193,15 +7411,15 @@
         },
         {
           "ref": "AC-mrr-106",
-          "hash": "sha256:edb14bbd693470a8771ef1f7190cdeb91caa823446e0ef4ca42b0a0169e5755e"
+          "hash": "sha256:a9667958c608cbdcbb439dfc77f9c58880823df37953237f2b9246fd93283efb"
         },
         {
           "ref": "AC-mrr-107",
-          "hash": "sha256:f470452a4bf43fe070a84b9f76826e1fb843f292f9b19e19ff6bc9cfda04ea6a"
+          "hash": "sha256:003871c8040c32d54298f220f2d617b9a7528c9215091123aa1fea46b62cf240"
         },
         {
           "ref": "AC-mrr-108",
-          "hash": "sha256:1344f64ddef1a2b70b2e988c59925ba5ef29bd6ffd1c2e6a7e87c72c2ab59206"
+          "hash": "sha256:2f9c8137e38ae24c34b9ec5425fe7c789808abe8978a69dbe169c17566b6f782"
         },
         {
           "ref": "UI-mrr-004",
@@ -7209,10 +7427,22 @@
         },
         {
           "ref": "API-001",
-          "hash": "sha256:071f4e9d0fe59b778643b226a32022cc13560cde0cce7397c01ee787e57325c7"
+          "hash": "sha256:c600497120272761db7915dc1b687e16df5a8b27515f09784f1ad1b8455800d1"
+        },
+        {
+          "ref": "AC-mrr-151",
+          "hash": "sha256:f1685945f5429fd85345e32616ff924416d9f3d12dd5adc40489beffbfe714ab"
+        },
+        {
+          "ref": "AC-mrr-155",
+          "hash": "sha256:0dbf999890570b51bae1e04bfb3509b0c280f2824217ab449def62584977344d"
+        },
+        {
+          "ref": "AC-mrr-156",
+          "hash": "sha256:3cd92386ed81d6fd2a7c1a7d0acda60853b6a94ef5ad0679c768b6b3fdf885a1"
         }
       ],
-      "status": "validated",
+      "status": "draft",
       "build": {
         "iterations": 1,
         "proof": [
@@ -7426,35 +7656,50 @@
       ],
       "acceptance_refs": [
         "AC-mrr-109",
-        "AC-mrr-110"
+        "AC-mrr-110",
+        "AC-mrr-167",
+        "AC-mrr-168",
+        "AC-mrr-171"
       ],
       "traces_up": [
         {
           "ref": "UC-mrr-015",
-          "hash": "sha256:d4c86e79048f3b8f425c8baea8e3a5fd78c467f9fcae38a113d7b4298d2a1828"
+          "hash": "sha256:ed951641ecb8d4d9e066b1d528f98e8ac7b49721c26da8e8ab4fabf3c9ba83d9"
         },
         {
           "ref": "AC-mrr-109",
-          "hash": "sha256:2d18ddd71cd8e97051a34725b952f28898701b66aa37be405fcf3c5ec0a232d0"
+          "hash": "sha256:4dde858dd6832a0bbe9f97f3916e7eb4c30f6d80f3950d7d405e361670b0c462"
         },
         {
           "ref": "AC-mrr-110",
-          "hash": "sha256:6d774bbb4145fd19e9ad307d2ab42d80ee15a2b24f840626d5a21622010ee62a"
+          "hash": "sha256:f91486ea910f464c0ffca7d14d2d9785be6222a4610337f3b7cc88c064d80104"
         },
         {
           "ref": "API-025",
-          "hash": "sha256:e2e0397b028a28eaaffcb450fc7c9cf3550e1240e486a3b7bbdb9d8ceee10dae"
+          "hash": "sha256:d6313b28d5fa93217b3aeafa9881e9bd5f467a3b46ca2fcd4b58390e11f52d18"
         },
         {
           "ref": "ENT-002",
-          "hash": "sha256:7bd4462781c97371ae4393e3e2e3e2f6ac05850bb65f59920cc4b7eed84ee2e9"
+          "hash": "sha256:5418fa3dfe3e4e26c01176645444f2de2a6bdc4e98e3e7ab160ec8029206c36a"
         },
         {
           "ref": "ENT-007",
-          "hash": "sha256:4a4a0deb2688ad8c9c39cf68c97b6863ddf1d94ee699b32e3e008eb72db0c4b2"
+          "hash": "sha256:352871355ea927642d3c2e29e20a2384326027c2ea577bf67f6f3010c929d5ec"
+        },
+        {
+          "ref": "AC-mrr-167",
+          "hash": "sha256:6654840a9510711188d936abaabb165dcb5954e9e9415165063c7db0dbe578d7"
+        },
+        {
+          "ref": "AC-mrr-168",
+          "hash": "sha256:72cb900f37adb2cf18bccd11d2d00fb0f66989899b8ae7bf43aafbd52c7a736f"
+        },
+        {
+          "ref": "AC-mrr-171",
+          "hash": "sha256:2410beace2a7dfc980ed48bd16736acb26a106367b448cdac17435502b8732e8"
         }
       ],
-      "status": "validated",
+      "status": "draft",
       "build": {
         "iterations": 1,
         "proof": [
@@ -7518,20 +7763,23 @@
       ],
       "acceptance_refs": [
         "AC-mrr-109",
-        "AC-mrr-110"
+        "AC-mrr-110",
+        "AC-mrr-167",
+        "AC-mrr-168",
+        "AC-mrr-171"
       ],
       "traces_up": [
         {
           "ref": "UC-mrr-015",
-          "hash": "sha256:d4c86e79048f3b8f425c8baea8e3a5fd78c467f9fcae38a113d7b4298d2a1828"
+          "hash": "sha256:ed951641ecb8d4d9e066b1d528f98e8ac7b49721c26da8e8ab4fabf3c9ba83d9"
         },
         {
           "ref": "AC-mrr-109",
-          "hash": "sha256:2d18ddd71cd8e97051a34725b952f28898701b66aa37be405fcf3c5ec0a232d0"
+          "hash": "sha256:4dde858dd6832a0bbe9f97f3916e7eb4c30f6d80f3950d7d405e361670b0c462"
         },
         {
           "ref": "AC-mrr-110",
-          "hash": "sha256:6d774bbb4145fd19e9ad307d2ab42d80ee15a2b24f840626d5a21622010ee62a"
+          "hash": "sha256:f91486ea910f464c0ffca7d14d2d9785be6222a4610337f3b7cc88c064d80104"
         },
         {
           "ref": "UI-mrr-012",
@@ -7539,10 +7787,22 @@
         },
         {
           "ref": "API-025",
-          "hash": "sha256:e2e0397b028a28eaaffcb450fc7c9cf3550e1240e486a3b7bbdb9d8ceee10dae"
+          "hash": "sha256:d6313b28d5fa93217b3aeafa9881e9bd5f467a3b46ca2fcd4b58390e11f52d18"
+        },
+        {
+          "ref": "AC-mrr-167",
+          "hash": "sha256:6654840a9510711188d936abaabb165dcb5954e9e9415165063c7db0dbe578d7"
+        },
+        {
+          "ref": "AC-mrr-168",
+          "hash": "sha256:72cb900f37adb2cf18bccd11d2d00fb0f66989899b8ae7bf43aafbd52c7a736f"
+        },
+        {
+          "ref": "AC-mrr-171",
+          "hash": "sha256:2410beace2a7dfc980ed48bd16736acb26a106367b448cdac17435502b8732e8"
         }
       ],
-      "status": "validated",
+      "status": "draft",
       "build": {
         "iterations": 1,
         "proof": [
@@ -8183,23 +8443,39 @@
         "FE-mrr-030",
         "FE-mrr-036"
       ]
+    },
+    {
+      "id": "GAP-mrr-027",
+      "to": "req",
+      "about": "UC-mrr-009",
+      "question_th": "BR-mrr-002@v4 กำหนดกติกาอุปกรณ์เสริมเมื่อแก้การจอง แต่ตัวอย่างของ CHG-mrr-009 / CHG-mrr-010 ไม่มีข้อไหนเป็นกรณี Room Administrator แก้แทนผู้จองระหว่างประชุม (UC-mrr-009) จึงไม่มีเกณฑ์รับ · ขอตัวอย่าง 2 กรณี: (1) การจองมีอุปกรณ์เดิมที่ถูกปิดใช้แล้ว Room Administrator แก้แทนโดยคงอุปกรณ์นั้นไว้ บันทึกได้หรือไม่ และแสดงข้อความอะไร (2) Room Administrator เพิ่มอุปกรณ์ที่ปิดใช้ซึ่งไม่อยู่ในรายการเดิม (รวมการเพิ่มกลับหลังเอาออกแล้ว) ระบบตอบอย่างไร และแสดงข้อความอะไร",
+      "found_at": "2026-11-30",
+      "found_by": "/dev:plan",
+      "status": "open",
+      "answer_th": null,
+      "answered_in": null,
+      "closed_by": null,
+      "blocks": [
+        "FE-mrr-030"
+      ]
     }
   ],
   "rollup": {
     "features_total": 42,
     "by_status": {
-      "validated": 42
+      "validated": 23,
+      "draft": 19
     },
     "by_origin": {
-      "new": 13,
-      "change": 29
+      "new": 12,
+      "change": 30
     },
     "by_app": {
       "frontend-web": 19,
       "api": 23
     },
-    "gaps_open": 0,
-    "ready_for_phase5": true
+    "gaps_open": 1,
+    "ready_for_phase5": false
   },
   "deploy": {
     "env": "dev",
