@@ -203,6 +203,52 @@ describe('FE-mrr-025 BookingEditService (UC-mrr-004)', () => {
     });
   });
 
+  // BR-mrr-002@v4 (CHG-mrr-009): equipment already on the booking may stay when it is taken out of
+  // use; only equipment ADDED by this edit has to be in use.
+  describe('BR-mrr-002@v4 · equipment taken out of use that is already on the booking', () => {
+    const addFacility = async (name: string) =>
+      (await db.insertInto('facilities').values({ name }).returning('id').executeTakeFirstOrThrow()).id;
+    const retire = (id: string) => db.updateTable('facilities').set({ active: false }).where('id', '=', id).execute();
+    const equipmentNames = async () => (await service.get({ userId: u1 }, booking)).equipment.map((e) => e.name);
+    /** U1's booking holds โปรเจกเตอร์, which is taken out of use afterwards. */
+    const bookedWithRetiredProjector = async () => {
+      const projector = await addFacility('โปรเจกเตอร์');
+      await db.insertInto('booking_equipment_requests').values({ booking_id: booking, facility_id: projector }).execute();
+      await retire(projector);
+      return projector;
+    };
+
+    it('AC-mrr-159 adding ไมโครโฟน while keeping the retired โปรเจกเตอร์ saves both', async () => {
+      const projector = await bookedWithRetiredProjector();
+      const mic = await addFacility('ไมโครโฟน');
+
+      const res = await edit({ equipmentIds: [projector, mic] });
+
+      expect(res).toEqual({ message: 'บันทึกการแก้ไขสำเร็จ' });
+      expect(await equipmentNames()).toEqual(['โปรเจกเตอร์', 'ไมโครโฟน']);
+    });
+
+    it('AC-mrr-160 the retired โปรเจกเตอร์ taken off and saved cannot be added back', async () => {
+      const projector = await bookedWithRetiredProjector();
+      await edit({ equipmentIds: [] });
+
+      await expect(edit({ equipmentIds: [projector] })).rejects.toThrow(new BookingInvalid('equipment', 'ไม่พบอุปกรณ์เสริมบางรายการ'));
+      expect(await equipmentNames()).toEqual([]);
+    });
+
+    // The admin's edit shares apply(). UC-mrr-009 and API-014 declare this; req has given no example yet
+    // (GAP-mrr-027), so this cites no AC and does not finish FE-mrr-030.
+    it('UC-mrr-009 a Room Administrator editing for the booker may keep the retired equipment', async () => {
+      const projector = await bookedWithRetiredProjector();
+      now = at(17, '10:30');
+
+      const res = await service.adminEdit({ userId: admin }, booking, { title: 'ประชุมวางแผน', equipmentIds: [projector] }, 'แก้หัวข้อ');
+
+      expect(res).toEqual({ message: 'บันทึกการแก้ไขสำเร็จ' });
+      expect(await equipmentNames()).toEqual(['โปรเจกเตอร์']);
+    });
+  });
+
   describe('a new time counts as a new booking', () => {
     it('AC-mrr-080 a room under maintenance refuses the new time, and the old booking stays', async () => {
       await db.updateTable('meeting_rooms').set({ status: 'UNDER_MAINTENANCE' }).where('id', '=', roomA.roomId).execute();

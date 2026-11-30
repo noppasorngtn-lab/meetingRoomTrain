@@ -107,6 +107,20 @@ export async function checkEquipment(tx: Kysely<Database>, ids: string[]): Promi
   if (found.length !== ids.length) throw new BookingInvalid('equipment', 'ไม่พบอุปกรณ์เสริมบางรายการ');
 }
 
+/**
+ * BR-mrr-002@v4 — on an edit, only equipment ADDED to the booking has to be in use. What is already on
+ * it stays even after it is taken out of use. "Already on" means on the list as saved now, so retired
+ * equipment taken off by an earlier edit counts as added if asked for again (AC-mrr-160). Returns the
+ * saved list.
+ */
+export async function checkEquipmentForEdit(tx: Kysely<Database>, bookingId: string, equipmentIds: string[]): Promise<string[]> {
+  const saved = await tx.selectFrom('booking_equipment_requests').select('facility_id').where('booking_id', '=', bookingId).execute();
+  const was = saved.map((e) => e.facility_id);
+  const onList = new Set(was);
+  await checkEquipment(tx, equipmentIds.filter((id) => !onList.has(id)));
+  return was;
+}
+
 @Injectable()
 export class BookingService {
   constructor(
