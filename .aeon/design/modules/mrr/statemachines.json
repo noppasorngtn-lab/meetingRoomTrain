@@ -46,28 +46,31 @@
           "trigger": "บันทึกการจองของห้องที่ไม่ต้องอนุมัติ — ยืนยันในคำสั่งจองเดียวกัน · หรือ Room Administrator แก้ห้องเป็นไม่ต้องอนุมัติ ก่อนเวลาเริ่มประชุม",
           "rules": [
             "BR-mrr-004@v1",
-            "BR-mrr-001@v1",
+            "BR-mrr-001@v2",
             "BR-mrr-010@v2"
           ]
         },
         {
           "from": "PENDING_APPROVAL",
           "to": "APPROVED",
-          "trigger": "Room Administrator (ผู้อนุมัติประจำห้อง หรือคนใดก็ได้ถ้าห้องไม่กำหนด) กดอนุมัติ และส่ง Email แจ้งผู้จองสำเร็จ",
+          "trigger": "Room Administrator (ผู้อนุมัติประจำห้อง หรือคนใดก็ได้ถ้าห้องไม่กำหนด) กดอนุมัติ และส่ง Email แจ้งผู้จองสำเร็จ · ทำได้เฉพาะเมื่อห้องของการจองยังไม่ถูกลบ (ไม่ใช่ ARCHIVED)",
           "rules": [
             "BR-mrr-004@v1",
             "BR-mrr-013@v1",
             "BR-mrr-017@v3",
-            "BR-mrr-019@v1"
+            "BR-mrr-019@v1",
+            "BR-mrr-005@v3",
+            "BR-mrr-016@v2"
           ]
         },
         {
           "from": "PENDING_APPROVAL",
           "to": "REJECTED",
-          "trigger": "Room Administrator กดปฏิเสธ",
+          "trigger": "Room Administrator กดปฏิเสธ — ทำได้แม้ห้องถูกลบแล้ว",
           "rules": [
             "BR-mrr-004@v1",
-            "BR-mrr-017@v3"
+            "BR-mrr-017@v3",
+            "BR-mrr-005@v3"
           ]
         },
         {
@@ -78,7 +81,7 @@
             "BR-mrr-003@v1",
             "BR-mrr-009@v1",
             "BR-mrr-019@v1",
-            "BR-mrr-016@v1"
+            "BR-mrr-016@v2"
           ]
         },
         {
@@ -103,10 +106,11 @@
         {
           "from": "APPROVED",
           "to": "REJECTED",
-          "trigger": "Room Administrator เปลี่ยนผลเป็นปฏิเสธพร้อมเหตุผล ก่อนเวลาเริ่มประชุม",
+          "trigger": "Room Administrator เปลี่ยนผลเป็นปฏิเสธพร้อมเหตุผล ก่อนเวลาเริ่มประชุม — ทำได้แม้ห้องถูกลบแล้ว",
           "rules": [
-            "BR-mrr-011@v1",
-            "BR-mrr-017@v3"
+            "BR-mrr-011@v2",
+            "BR-mrr-017@v3",
+            "BR-mrr-005@v3"
           ]
         },
         {
@@ -123,11 +127,12 @@
         {
           "from": "REJECTED",
           "to": "APPROVED",
-          "trigger": "Room Administrator เปลี่ยนผลเป็นอนุมัติพร้อมเหตุผล ก่อนเวลาเริ่มประชุม และช่วงเวลายังไม่ถูกจอง",
+          "trigger": "Room Administrator เปลี่ยนผลเป็นอนุมัติพร้อมเหตุผล ก่อนเวลาเริ่มประชุม และช่วงเวลายังไม่ถูกจอง และห้องของการจองยังไม่ถูกลบ (ไม่ใช่ ARCHIVED)",
           "rules": [
-            "BR-mrr-011@v1",
-            "BR-mrr-001@v1",
-            "BR-mrr-017@v3"
+            "BR-mrr-011@v2",
+            "BR-mrr-001@v2",
+            "BR-mrr-017@v3",
+            "BR-mrr-005@v3"
           ]
         }
       ]
@@ -203,7 +208,7 @@
           "to": "UNDER_MAINTENANCE",
           "trigger": "Room Administrator ตั้งห้องเป็นปิดปรับปรุง — การจองที่มีอยู่คงไว้",
           "rules": [
-            "BR-mrr-005@v1",
+            "BR-mrr-005@v3",
             "BR-mrr-012@v1"
           ]
         },
@@ -212,16 +217,16 @@
           "to": "ACTIVE",
           "trigger": "Room Administrator เปิดห้องกลับมาใช้งาน",
           "rules": [
-            "BR-mrr-005@v1",
+            "BR-mrr-005@v3",
             "BR-mrr-012@v1"
           ]
         },
         {
           "from": "ACTIVE",
           "to": "ARCHIVED",
-          "trigger": "Room Administrator ลบห้อง — ห้องไม่แสดงให้ค้นหาหรือจอง ข้อมูลและการจองเดิมคงไว้ (DQ-mrr-003)",
+          "trigger": "Room Administrator ลบห้อง — ห้องไม่แสดงให้ค้นหาหรือจอง ข้อมูลและการจองเดิมคงไว้ (DQ-mrr-003) · เกิดหลังยืนยันเท่านั้น การจองเดิมคงสถานะ และการลบไม่ส่ง Email",
           "rules": [
-            "BR-mrr-005@v1"
+            "BR-mrr-005@v3"
           ]
         },
         {
@@ -229,7 +234,7 @@
           "to": "ARCHIVED",
           "trigger": "Room Administrator ลบห้องที่ปิดปรับปรุงอยู่ (DQ-mrr-003)",
           "rules": [
-            "BR-mrr-005@v1"
+            "BR-mrr-005@v3"
           ]
         }
       ]

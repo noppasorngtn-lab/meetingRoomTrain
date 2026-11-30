@@ -89,7 +89,7 @@
           "valuesFrom": "STM-mrr-003",
           "rules": [
             "BR-mrr-012@v1",
-            "BR-mrr-005@v1"
+            "BR-mrr-005@v3"
           ]
         },
         {
@@ -175,7 +175,7 @@
           "validation": "Room Administrator ที่บันทึกเวอร์ชันนี้",
           "references": "ENT-001",
           "rules": [
-            "BR-mrr-005@v1"
+            "BR-mrr-005@v3"
           ]
         },
         {
@@ -210,7 +210,11 @@
           "name": "active",
           "type": "boolean",
           "required": true,
-          "validation": "false = ไม่แสดงเป็นตัวกรองหรือตัวเลือกใหม่ แต่ข้อมูลเดิมที่อ้างถึงยังอยู่"
+          "validation": "false = ไม่แสดงเป็นตัวกรองหรือตัวเลือกใหม่ แต่ข้อมูลเดิมที่อ้างถึงยังอยู่ · รายการที่ปิดใช้แล้ว เฉพาะ Room Administrator เห็นได้ (ดูรายการทั้งหมด)",
+          "rules": [
+            "BR-mrr-005@v3",
+            "BR-mrr-002@v4"
+          ]
         }
       ],
       "key": [
@@ -238,8 +242,11 @@
           "name": "facility",
           "type": "reference",
           "required": true,
-          "validation": "สิ่งอำนวยความสะดวกที่ห้องมี · คู่ (roomVersion, facility) ไม่ซ้ำ",
-          "references": "ENT-004"
+          "validation": "สิ่งอำนวยความสะดวกที่ห้องมี · คู่ (roomVersion, facility) ไม่ซ้ำ · รายการที่ถูกปิดใช้ภายหลังยังอยู่กับเวอร์ชันเดิม ส่วนเวอร์ชันใหม่ไม่มีรายการที่ปิดใช้",
+          "references": "ENT-004",
+          "rules": [
+            "BR-mrr-002@v4"
+          ]
         }
       ],
       "key": [
@@ -289,7 +296,7 @@
           "validation": "Room Administrator ที่ตั้งปิดปรับปรุง",
           "references": "ENT-001",
           "rules": [
-            "BR-mrr-005@v1"
+            "BR-mrr-005@v3"
           ]
         }
       ]
@@ -305,7 +312,7 @@
       ],
       "stateful": true,
       "invariants": [
-        "BR-mrr-001@v1",
+        "BR-mrr-001@v2",
         "BR-mrr-023@v1"
       ],
       "attributes": [
@@ -343,25 +350,25 @@
           "required": true,
           "validation": "หัวข้อการประชุม ห้ามว่าง ไม่เกิน 200 ตัวอักษร",
           "rules": [
-            "BR-mrr-002@v2"
+            "BR-mrr-002@v4"
           ]
         },
         {
           "name": "startAt",
           "type": "datetime",
           "required": true,
-          "validation": "เวลาเริ่ม · ช่วง [startAt, endAt) ของห้องเดียวกันห้ามทับการจองที่สถานะ PENDING_APPROVAL · CONFIRMED · APPROVED — บังคับด้วย exclusion constraint บน (room, ช่วงเวลา) (DQ-mrr-006)",
+          "validation": "เวลาเริ่ม · ช่วง [startAt, endAt) ของห้องเดียวกันห้ามทับการจองที่สถานะ PENDING_APPROVAL · CONFIRMED · APPROVED — บังคับด้วย exclusion constraint บน (room, ช่วงเวลา) (DQ-mrr-006) · การจองใหม่ต้องมีเวลาเริ่มหลังเวลาปัจจุบัน (เท่ากันไม่ได้)",
           "rules": [
-            "BR-mrr-001@v1"
+            "BR-mrr-001@v2"
           ]
         },
         {
           "name": "endAt",
           "type": "datetime",
           "required": true,
-          "validation": "เวลาจบ ต้องหลัง startAt",
+          "validation": "เวลาจบ ต้องหลัง startAt (เท่ากันไม่ได้)",
           "rules": [
-            "BR-mrr-001@v1"
+            "BR-mrr-001@v2"
           ]
         },
         {
@@ -373,8 +380,9 @@
           "rules": [
             "BR-mrr-004@v1",
             "BR-mrr-010@v2",
-            "BR-mrr-011@v1",
-            "BR-mrr-016@v1"
+            "BR-mrr-011@v2",
+            "BR-mrr-016@v2",
+            "BR-mrr-005@v3"
           ]
         },
         {
@@ -435,7 +443,7 @@
           "validation": "การจองที่ผู้ใช้เข้าร่วม · ทุกการจองต้องมีผู้เข้าร่วมอย่างน้อย 1 คน และผู้จองไม่ถูกนับอัตโนมัติ",
           "references": "ENT-007",
           "rules": [
-            "BR-mrr-002@v2"
+            "BR-mrr-002@v4"
           ]
         },
         {
@@ -446,7 +454,7 @@
           "references": "ENT-001",
           "rules": [
             "BR-mrr-021@v1",
-            "BR-mrr-002@v2"
+            "BR-mrr-002@v4"
           ]
         }
       ],
@@ -472,16 +480,18 @@
           "validation": "การจองที่ขอ · ไม่บังคับให้มี (อุปกรณ์เสริมเลือกหรือไม่เลือกก็ได้)",
           "references": "ENT-007",
           "rules": [
-            "BR-mrr-002@v2"
+            "BR-mrr-002@v4"
           ]
         },
         {
           "name": "facility",
           "type": "reference",
           "required": true,
-          "validation": "อุปกรณ์ที่ขอใช้ · คู่ (booking, facility) ไม่ซ้ำ",
+          "validation": "อุปกรณ์ที่ขอใช้ · คู่ (booking, facility) ไม่ซ้ำ · ตอนจองใหม่ และตอนเพิ่มรายการที่ไม่อยู่ในรายการเดิม (รวมตอนอนุมัติคำขอแก้ไข) ต้องเป็นรายการที่มีอยู่และใช้งานอยู่ · รายการเดิมที่ถูกปิดใช้แล้วคงไว้ได้",
           "references": "ENT-004",
-          "rules": []
+          "rules": [
+            "BR-mrr-002@v4"
+          ]
         }
       ],
       "key": [
@@ -536,7 +546,7 @@
           "validation": "เหตุผล · บังคับสำหรับ REJECT · CHANGE_DECISION · EDIT_ON_BEHALF · CANCEL_ON_BEHALF · CREATE_ADJUSTMENT · ไม่มีเหตุผลสำหรับ REJECT ระบบไม่รับคำสั่ง (DEF-04 · ADR-010)",
           "rules": [
             "BR-mrr-009@v1",
-            "BR-mrr-011@v1",
+            "BR-mrr-011@v2",
             "BR-mrr-014@v1",
             "BR-mrr-017@v3"
           ]

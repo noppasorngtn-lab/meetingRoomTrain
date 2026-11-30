@@ -39,13 +39,12 @@
         "trace.design.json"
       ],
       "attempts": 1,
-      "updatedAt": "2026-11-30T08:13:14Z",
-      "staleBecause": "CHG-mrr-010"
+      "updatedAt": "2026-11-30T08:13:14Z"
     },
     {
       "id": "datamodel",
       "command": "/design:datamodel",
-      "status": "stale",
+      "status": "done",
       "requires": [
         "function"
       ],
@@ -53,9 +52,8 @@
         "datamodel.json",
         "modules/<module>/statemachines.json"
       ],
-      "attempts": 0,
-      "updatedAt": "2026-11-30T08:06:52Z",
-      "staleBecause": "CHG-mrr-010"
+      "attempts": 1,
+      "updatedAt": "2026-11-30T08:19:34Z"
     },
     {
       "id": "scenario",
@@ -101,7 +99,7 @@
     {
       "id": "sitemap",
       "command": "/design:sitemap",
-      "status": "stale",
+      "status": "done",
       "requires": [
         "function",
         "rbac"
@@ -110,9 +108,8 @@
         "sitemap.json",
         "modules/<module>/screens.json"
       ],
-      "attempts": 0,
-      "updatedAt": "2026-11-30T08:06:52Z",
-      "staleBecause": "CHG-mrr-010"
+      "attempts": 1,
+      "updatedAt": "2026-11-30T08:22:05Z"
     },
     {
       "id": "interface",

@@ -14,6 +14,8 @@
 
 เคยทำแล้วครั้งหนึ่ง (commit `3f388f9`) ตามที่ผู้ใช้อนุญาตเป็นรายครั้ง
 
+**พบเพิ่ม 2026-11-30:** รอจนรันครบทุกขั้นไม่ได้เสมอไป — เมื่อ `function` เป็น `done` แต่ยังมี `staleBecause` ขณะขั้นอื่นยัง `stale` อยู่ `status.mjs` ได้ **exit 2** และบอกให้ซ่อมไฟล์สถานะก่อนทำต่อ (`state.mjs --start` ยังยอมให้จองขั้น) · วันเดียวกันผู้ใช้อนุญาต (ตัวเลือก ก) ให้ลบ `staleBecause` ของขั้นที่ `done` หลังรันซ้ำสำเร็จ **ตลอดรอบ CHG-mrr-009 / CHG-mrr-010 / ADR-024 นี้เท่านั้น** ไม่แตะขั้นที่ยัง `stale` และรายงานทุกครั้ง
+
 ## 2. S2 ชนกับ `--because CHG-…` — แก้ใน plugin แล้ว (เฉพาะเครื่องนี้)
 
 **อาการ:** `state.mjs --stale <step> --because CHG-mrr-003` เขียน id ของ req ลง `staleBecause` แต่ gate **S2** ปฏิเสธว่า "CHG- belongs to req — reference it, never mint it" เพราะตำแหน่งนี้ไม่อยู่ใน `REFERENCE_POSITIONS`

@@ -4758,6 +4758,11 @@
       "from": "AC-mrr-176",
       "rel": "governedBy",
       "to": "BR-mrr-005@v3"
+    },
+    {
+      "from": "FUN-mrr-005",
+      "rel": "operatesOn",
+      "to": "ENT-002"
     }
   ]
 }
