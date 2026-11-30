@@ -7,10 +7,10 @@ tags: [mrr, example, exception]
 id: EX-mrr-036
 status: validated
 kind: exception
-proves: [BR-mrr-011@v1]
+proves: [BR-mrr-011@v1, BR-mrr-011@v2]
 has_ui: true
-timestamp: 2026-11-30T14:22:00+07:00
-spec_hash: sha256:d00aef90b733007bd27e764082dc478943fc5cbb16586c60ca242464c8788144
+timestamp: 2026-11-30T14:45:00+07:00
+spec_hash: sha256:47e162b41e5c9b9fffb7718377c4c55a2a6a94e1084c401b2e8aa1e1340d3ff4
 ---
 
 # EX-mrr-036
@@ -26,4 +26,5 @@ Room Administrator เปลี่ยนผลเป็นปฏิเสธ โ
 
 ## พิสูจน์กฎ
 
-- [BR-mrr-011@v1](../rules/BR-mrr-011@v1.md) ✅ ปัจจุบัน — Room Administrator เปลี่ยนผลการอนุมัติหรือปฏิเสธการจองได้ โดยต้องระบุเหตุผลทุกครั้ง และทำได้เฉพาะก่อนถึงเวลาเริ่มประชุม
+- [BR-mrr-011@v1](../rules/BR-mrr-011@v1.md) ❄️ — Room Administrator เปลี่ยนผลการอนุมัติหรือปฏิเสธการจองได้ โดยต้องระบุเหตุผลทุกครั้ง และทำได้เฉพาะก่อนถึงเวลาเริ่มประชุม
+- [BR-mrr-011@v2](../rules/BR-mrr-011@v2.md) ✅ ปัจจุบัน — Room Administrator เปลี่ยนผลการอนุมัติหรือปฏิเสธการจองได้ โดยต้องระบุเหตุผลทุกครั้ง และทำได้เฉพาะก่อนถึงเวลาเริ่มประชุม · ยกเว้นการเปลี่ยนผลเป็นอนุมัติสำหรับการจองของห้องที่ถูกลบแล้ว ซึ่งทำไม่ได้ (BR-mrr-005)

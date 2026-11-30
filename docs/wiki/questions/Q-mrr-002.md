@@ -7,8 +7,8 @@ tags: [mrr, question]
 id: Q-mrr-002
 state: answered
 raised_by: BR-mrr-005@v1
-timestamp: 2026-11-30T14:22:00+07:00
-spec_hash: sha256:586718d60292267786b13160cf9a7c7059109686b8f7c8dd66552e4a919f16f7
+timestamp: 2026-11-30T14:45:00+07:00
+spec_hash: sha256:179a7fbaa8fe7193d9fb7852ca1c00bc406ee8ec4efe2f53d07dd695ff1b43fb
 ---
 
 # Q-mrr-002

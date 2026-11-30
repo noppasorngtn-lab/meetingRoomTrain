@@ -9,7 +9,7 @@ status: draft
 term_th: ชั่วโมงทำการของห้อง
 term_en: RoomOperatingHours
 not_to_confuse_with: []
-timestamp: 2026-11-30T14:22:00+07:00
+timestamp: 2026-11-30T14:45:00+07:00
 spec_hash: sha256:13e0d683bc426806e379b89848d97ec7fea03aee44d92c566ddc265048983ecc
 ---
 

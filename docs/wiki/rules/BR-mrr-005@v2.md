@@ -5,18 +5,19 @@ description: การเพิ่ม แก้ไข ปิดปรับป�
 resource: ../requirements/REQ-mrr-003.md
 tags: [mrr, policy]
 id: BR-mrr-005@v2
-status: validated
+status: superseded
 belongs_to: REQ-mrr-003
 kind: policy
-is_current: true
+is_current: false
 effective_from: 2026-11-30
 test_design: [decision_table]
 proven_by: [EX-mrr-015, EX-mrr-016, EX-mrr-017, EX-mrr-018, EX-mrr-090, EX-mrr-109, EX-mrr-110, EX-mrr-165, EX-mrr-166, EX-mrr-167, EX-mrr-168, EX-mrr-169, EX-mrr-170, EX-mrr-171]
 golden: []
 supersedes: BR-mrr-005@v1
+superseded_by: BR-mrr-005@v3
 provenance: [SRC-001, SRC-001, SRC-048, SRC-048, SRC-048, SRC-048]
-timestamp: 2026-11-30T14:22:00+07:00
-spec_hash: sha256:d863cc3722efd9c665965fc941d23bc95d2a1d26c1d356afe41cfc8348862917
+timestamp: 2026-11-30T14:45:00+07:00
+spec_hash: sha256:b7db4ea002e80bc420f6a5576051844fe0d4b4b812b46ea9e9ebca0b97d993d8
 ---
 
 # BR-mrr-005@v2
@@ -71,4 +72,5 @@ spec_hash: sha256:d863cc3722efd9c665965fc941d23bc95d2a1d26c1d356afe41cfc83488629
 | เวอร์ชัน | มีผลตั้งแต่ | เหตุผล | change set |
 |---|---|---|---|
 | [BR-mrr-005@v1](BR-mrr-005@v1.md) ❄️ | — | ตั้งต้น | — |
-| **BR-mrr-005@v2** (หน้านี้) ✅ | 2026-11-30 | เคสและโค้ดมีพฤติกรรมเรื่องลำดับเวลา เวลาเริ่มในอนาคต สิทธิ์ดูรายการสิ่งอำนวยความสะดวก การลบห้อง และอุปกรณ์เสริม ที่ข้อความกฎเดิมไม่ครอบ · เจ้าของตอบ R1–R8, Q-A และ Q-B เมื่อ 2026-11-30 · การแก้การจองที่มีอุปกรณ์ปิดใช้ตัดสินให้ต่างจากโค้ดปัจจุบัน | [CHG-mrr-009](../changes/CHG-mrr-009.md) |
+| **BR-mrr-005@v2** (หน้านี้) ❄️ | 2026-11-30 | เคสและโค้ดมีพฤติกรรมเรื่องลำดับเวลา เวลาเริ่มในอนาคต สิทธิ์ดูรายการสิ่งอำนวยความสะดวก การลบห้อง และอุปกรณ์เสริม ที่ข้อความกฎเดิมไม่ครอบ · เจ้าของตอบ R1–R8, Q-A และ Q-B เมื่อ 2026-11-30 · การแก้การจองที่มีอุปกรณ์ปิดใช้ตัดสินให้ต่างจากโค้ดปัจจุบัน | [CHG-mrr-009](../changes/CHG-mrr-009.md) |
+| [BR-mrr-005@v3](BR-mrr-005@v3.md) ✅ | 2026-11-30 | ตอนเขียน EX พบว่าข้อความกฎไม่ได้บอกว่าอุปกรณ์ที่ปิดใช้อยู่ในห้องถึงเมื่อไร (Q-C) และไม่ได้ตัดสินการอนุมัติการจองของห้องที่ถูกลบ (Q-D) · เจ้าของตอบ 2026-11-30 · เติมข้อยกเว้นใน BR-mrr-011 กับ BR-mrr-016 ไม่ให้กฎขัดกัน (Q-E) | [CHG-mrr-010](../changes/CHG-mrr-010.md) |

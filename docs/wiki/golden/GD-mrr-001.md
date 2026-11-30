@@ -9,7 +9,7 @@ status: validated
 proves: [BR-mrr-006@v1, BR-mrr-006@v2, CALC-mrr-001@v1, CALC-mrr-001@v2]
 verified_by: Noppasorn
 verified_at: 2026-11-24T14:40+07:00
-timestamp: 2026-11-30T14:22:00+07:00
+timestamp: 2026-11-30T14:45:00+07:00
 spec_hash: sha256:bc68029e12e77baf5d83cbb25b7500bbc86b10760f5d9c86daeb1286114fd653
 ---
 

@@ -5,16 +5,17 @@ description: Room Administrator เปลี่ยนผลการอนุม
 resource: ../requirements/REQ-mrr-002.md
 tags: [mrr, policy]
 id: BR-mrr-011@v1
-status: validated
+status: superseded
 belongs_to: REQ-mrr-002
 kind: policy
-is_current: true
+is_current: false
 test_design: [state_transition, BVA]
 proven_by: [EX-mrr-035, EX-mrr-036, EX-mrr-037, EX-mrr-038, EX-mrr-089]
 golden: []
+superseded_by: BR-mrr-011@v2
 provenance: [SRC-006, SRC-006]
-timestamp: 2026-11-30T14:22:00+07:00
-spec_hash: sha256:52b22f39034159a594272805b97f73b6728dc8632fc0bfb9d848fa6551af0d76
+timestamp: 2026-11-30T14:45:00+07:00
+spec_hash: sha256:2b6af54bf156b99025ba5b11918f6d68206ba07b8d13500227aabc5ae58a7061
 ---
 
 # BR-mrr-011@v1
@@ -42,4 +43,5 @@ Room Administrator เปลี่ยนผลการอนุมัติห�
 
 | เวอร์ชัน | มีผลตั้งแต่ | เหตุผล | change set |
 |---|---|---|---|
-| **BR-mrr-011@v1** (หน้านี้) ✅ | — | ตั้งต้น | — |
+| **BR-mrr-011@v1** (หน้านี้) ❄️ | — | ตั้งต้น | — |
+| [BR-mrr-011@v2](BR-mrr-011@v2.md) ✅ | 2026-11-30 | ตอนเขียน EX พบว่าข้อความกฎไม่ได้บอกว่าอุปกรณ์ที่ปิดใช้อยู่ในห้องถึงเมื่อไร (Q-C) และไม่ได้ตัดสินการอนุมัติการจองของห้องที่ถูกลบ (Q-D) · เจ้าของตอบ 2026-11-30 · เติมข้อยกเว้นใน BR-mrr-011 กับ BR-mrr-016 ไม่ให้กฎขัดกัน (Q-E) | [CHG-mrr-010](../changes/CHG-mrr-010.md) |

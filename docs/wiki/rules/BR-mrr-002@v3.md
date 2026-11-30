@@ -5,18 +5,19 @@ description: การจองต้องระบุหัวข้อกา�
 resource: ../requirements/REQ-mrr-001.md
 tags: [mrr, constraint]
 id: BR-mrr-002@v3
-status: validated
+status: superseded
 belongs_to: REQ-mrr-001
 kind: constraint
-is_current: true
+is_current: false
 effective_from: 2026-11-30
 test_design: [EP]
 proven_by: [EX-mrr-005, EX-mrr-006, EX-mrr-007, EX-mrr-119, EX-mrr-136, EX-mrr-137, EX-mrr-138, EX-mrr-139, EX-mrr-140, EX-mrr-158, EX-mrr-159, EX-mrr-160, EX-mrr-161, EX-mrr-162, EX-mrr-163, EX-mrr-164]
 golden: []
 supersedes: BR-mrr-002@v2
+superseded_by: BR-mrr-002@v4
 provenance: [SRC-001, SRC-016, SRC-044, SRC-048, SRC-048, SRC-048, SRC-048]
-timestamp: 2026-11-30T14:22:00+07:00
-spec_hash: sha256:80cece3b5299b528d7cc6ff0162816eb3bfb329c625fd5bee388d762cb63605b
+timestamp: 2026-11-30T14:45:00+07:00
+spec_hash: sha256:2698fead57d3d5ae8684aa1f3d3a5f11a070731b37051d52ab24f09fc9c91134
 ---
 
 # BR-mrr-002@v3
@@ -77,4 +78,5 @@ spec_hash: sha256:80cece3b5299b528d7cc6ff0162816eb3bfb329c625fd5bee388d762cb6360
 |---|---|---|---|
 | [BR-mrr-002@v1](BR-mrr-002@v1.md) ❄️ | — | ตั้งต้น | — |
 | [BR-mrr-002@v2](BR-mrr-002@v2.md) ❄️ | 2026-11-26 | DEF-07: ผู้จองบันทึกการแก้ไขไม่ได้เมื่อมีผู้เข้าร่วมที่ไม่ active และ BR เดิมไม่ได้กำหนดกรณีนี้ (SRC-044) | [CHG-mrr-008](../changes/CHG-mrr-008.md) |
-| **BR-mrr-002@v3** (หน้านี้) ✅ | 2026-11-30 | เคสและโค้ดมีพฤติกรรมเรื่องลำดับเวลา เวลาเริ่มในอนาคต สิทธิ์ดูรายการสิ่งอำนวยความสะดวก การลบห้อง และอุปกรณ์เสริม ที่ข้อความกฎเดิมไม่ครอบ · เจ้าของตอบ R1–R8, Q-A และ Q-B เมื่อ 2026-11-30 · การแก้การจองที่มีอุปกรณ์ปิดใช้ตัดสินให้ต่างจากโค้ดปัจจุบัน | [CHG-mrr-009](../changes/CHG-mrr-009.md) |
+| **BR-mrr-002@v3** (หน้านี้) ❄️ | 2026-11-30 | เคสและโค้ดมีพฤติกรรมเรื่องลำดับเวลา เวลาเริ่มในอนาคต สิทธิ์ดูรายการสิ่งอำนวยความสะดวก การลบห้อง และอุปกรณ์เสริม ที่ข้อความกฎเดิมไม่ครอบ · เจ้าของตอบ R1–R8, Q-A และ Q-B เมื่อ 2026-11-30 · การแก้การจองที่มีอุปกรณ์ปิดใช้ตัดสินให้ต่างจากโค้ดปัจจุบัน | [CHG-mrr-009](../changes/CHG-mrr-009.md) |
+| [BR-mrr-002@v4](BR-mrr-002@v4.md) ✅ | 2026-11-30 | ตอนเขียน EX พบว่าข้อความกฎไม่ได้บอกว่าอุปกรณ์ที่ปิดใช้อยู่ในห้องถึงเมื่อไร (Q-C) และไม่ได้ตัดสินการอนุมัติการจองของห้องที่ถูกลบ (Q-D) · เจ้าของตอบ 2026-11-30 · เติมข้อยกเว้นใน BR-mrr-011 กับ BR-mrr-016 ไม่ให้กฎขัดกัน (Q-E) | [CHG-mrr-010](../changes/CHG-mrr-010.md) |

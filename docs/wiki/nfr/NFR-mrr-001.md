@@ -8,7 +8,7 @@ id: NFR-mrr-001
 kind: security
 belongs_to: REQ-mrr-001
 verified_by: e2e_test
-timestamp: 2026-11-30T14:22:00+07:00
+timestamp: 2026-11-30T14:45:00+07:00
 spec_hash: sha256:bd4be5306a0d1af9fde208f3e369c8e716eb32d064593e14d7c5cd9c417cc9e6
 ---
 

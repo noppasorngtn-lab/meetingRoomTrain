@@ -8,7 +8,7 @@ id: NFR-mrr-005
 kind: usability
 belongs_to: REQ-mrr-001
 verified_by: e2e_test
-timestamp: 2026-11-30T14:22:00+07:00
+timestamp: 2026-11-30T14:45:00+07:00
 spec_hash: sha256:5da717aa15bc65ba14bb60ff866bca655bf299b54d1bffbebdedaa4d86c95c4c
 ---
 

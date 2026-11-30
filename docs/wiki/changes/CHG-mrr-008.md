@@ -11,7 +11,7 @@ effective_from: 2026-11-26
 affects: [BR-mrr-002@v2]
 invalidates: []
 triggered_by: [SRC-044]
-timestamp: 2026-11-30T14:22:00+07:00
+timestamp: 2026-11-30T14:45:00+07:00
 spec_hash: sha256:55c6810852af561b7a89944087b51ebecabc7e86a5b41dbb8ba350b77304ab38
 ---
 

@@ -7,10 +7,10 @@ tags: [mrr, example, boundary]
 id: EX-mrr-037
 status: validated
 kind: boundary
-proves: [BR-mrr-011@v1]
+proves: [BR-mrr-011@v1, BR-mrr-011@v2]
 has_ui: true
-timestamp: 2026-11-30T14:22:00+07:00
-spec_hash: sha256:ced5cde8f2157f666e9ba7be2528171cdc8b98e46207d38e59398cf02e366d10
+timestamp: 2026-11-30T14:45:00+07:00
+spec_hash: sha256:382c17bcb49230fc7908bd330f1ceff691fb5052c41da90a54908b2b579bbd7a
 ---
 
 # EX-mrr-037
@@ -26,4 +26,5 @@ Room Administrator เปลี่ยนผลเป็นอนุมัติ 
 
 ## พิสูจน์กฎ
 
-- [BR-mrr-011@v1](../rules/BR-mrr-011@v1.md) ✅ ปัจจุบัน — Room Administrator เปลี่ยนผลการอนุมัติหรือปฏิเสธการจองได้ โดยต้องระบุเหตุผลทุกครั้ง และทำได้เฉพาะก่อนถึงเวลาเริ่มประชุม
+- [BR-mrr-011@v1](../rules/BR-mrr-011@v1.md) ❄️ — Room Administrator เปลี่ยนผลการอนุมัติหรือปฏิเสธการจองได้ โดยต้องระบุเหตุผลทุกครั้ง และทำได้เฉพาะก่อนถึงเวลาเริ่มประชุม
+- [BR-mrr-011@v2](../rules/BR-mrr-011@v2.md) ✅ ปัจจุบัน — Room Administrator เปลี่ยนผลการอนุมัติหรือปฏิเสธการจองได้ โดยต้องระบุเหตุผลทุกครั้ง และทำได้เฉพาะก่อนถึงเวลาเริ่มประชุม · ยกเว้นการเปลี่ยนผลเป็นอนุมัติสำหรับการจองของห้องที่ถูกลบแล้ว ซึ่งทำไม่ได้ (BR-mrr-005)
