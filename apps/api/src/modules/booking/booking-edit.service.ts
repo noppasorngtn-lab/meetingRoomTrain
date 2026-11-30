@@ -7,7 +7,7 @@ import { KYSELY } from '../../common/database/database.module';
 import { Database } from '../../common/database/schema';
 import { BookingNotifier, BookingSnapshot } from '../notification/booking-notifier';
 import {
-  BookingInvalid, checkAttendeesForEdit, BookingRoomNotFound, checkAttendeeIds, checkEquipment, checkEquipmentForEdit, checkTimes,
+  BookingInvalid, checkAttendeesForEdit, BookingRoomNotFound, checkAttendeeIds, checkEquipmentForEdit, checkTimes,
   checkTitle, EXCLUSION_VIOLATION, RoomUnderMaintenance, SlotTaken,
 } from './booking.service';
 import { assertRoomAdministrator, recordAudit } from './room-admin';
@@ -158,9 +158,8 @@ export class BookingEditService {
     }
     if (input.equipmentIds !== undefined) {
       const equipmentIds = [...new Set(input.equipmentIds)];
-      await checkEquipment(tx, equipmentIds);
-      const was = await tx.selectFrom('booking_equipment_requests').select('facility_id').where('booking_id', '=', current.id).execute();
-      changed('equipmentIds', was.map((e) => e.facility_id).sort(), [...equipmentIds].sort());
+      const was = await checkEquipmentForEdit(tx, current.id, equipmentIds);
+      changed('equipmentIds', [...was].sort(), [...equipmentIds].sort());
     }
     // ENT-011 proposedChanges — at least one field.
     if (!Object.keys(after).length) throw new BookingInvalid('changes', 'ไม่มีค่าที่ขอแก้ไข');

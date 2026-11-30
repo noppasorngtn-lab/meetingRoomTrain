@@ -181,4 +181,41 @@ describe('FE-mrr-031 an edit after the meeting ends becomes a request (UC-mrr-01
     expect(await title()).toBe('ประชุมวางแผน');
     expect(await requests()).toEqual([]);
   });
+
+  describe('BR-mrr-002@v4 · equipment taken out of use that is already on the booking (CHG-mrr-009)', () => {
+    const addFacility = async (name: string) =>
+      (await db.insertInto('facilities').values({ name }).returning('id').executeTakeFirstOrThrow()).id;
+    const onBooking = async () =>
+      (await db.selectFrom('booking_equipment_requests').select('facility_id').where('booking_id', '=', booking).execute()).map((e) => e.facility_id);
+    /** U1's booking holds โปรเจกเตอร์, which is taken out of use afterwards. */
+    const bookedWithRetiredProjector = async () => {
+      const projector = await addFacility('โปรเจกเตอร์');
+      await db.insertInto('booking_equipment_requests').values({ booking_id: booking, facility_id: projector }).execute();
+      await db.updateTable('facilities').set({ active: false }).where('id', '=', projector).execute();
+      return projector;
+    };
+
+    it('AC-mrr-164 adding ไมโครโฟน while keeping the retired โปรเจกเตอร์ is accepted as a request', async () => {
+      const projector = await bookedWithRetiredProjector();
+      const mic = await addFacility('ไมโครโฟน');
+
+      const res = await edit({ equipmentIds: [projector, mic] }, 'บันทึกอุปกรณ์ที่ใช้จริง');
+
+      expect(res).toEqual({ message: 'ส่งคำขอแก้ไขแล้ว รอผู้ดูแลห้องคนอื่นอนุมัติ' });
+      expect((await requests()).map((r) => [r.status, r.proposed_changes])).toEqual([
+        ['PENDING', { equipmentIds: [projector, mic].sort() }],
+      ]);
+      expect(await onBooking()).toEqual([projector]);
+    });
+
+    // UC-mrr-010 exception flow — no acceptance criterion of its own.
+    it('UC-mrr-010 asking to add retired equipment that is not on the booking is refused, nothing is asked', async () => {
+      const retired = await addFacility('โปรเจกเตอร์');
+      await db.updateTable('facilities').set({ active: false }).where('id', '=', retired).execute();
+
+      await expect(edit({ equipmentIds: [retired] })).rejects.toThrow(new BookingInvalid('equipment', 'ไม่พบอุปกรณ์เสริมบางรายการ'));
+      expect(await requests()).toEqual([]);
+      expect(await onBooking()).toEqual([]);
+    });
+  });
 });
