@@ -200,6 +200,7 @@ test.describe('F5 ผู้จองที่ถูกปิดบังถู�
     await settle();
     expect(await mailsFor(t)).toHaveLength(0);
     expect(psql(`select reminder_status from bookings where id = ${lit(b.id)}`)).toBe('SENT');
+    expect(await statusOf(b.id), 'การจองยังใช้ได้ตามเดิม (EX-mrr-135)').toBe('CONFIRMED');
   });
 
   test('[real] TC-NTF-JOB-113 ยกเลิกอัตโนมัติของการจองรออนุมัติที่ผู้จองถูกปิดบัง → ยกเลิกสำเร็จ ไม่มีเมล (ไม่เหลือผู้รับ → ข้าม)', async () => {

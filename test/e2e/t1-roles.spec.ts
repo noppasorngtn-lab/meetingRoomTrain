@@ -425,8 +425,9 @@ test.describe.serial('ห้องปิดปรับปรุง (BR-mrr-012)
     });
     expect(res.status()).toBeGreaterThanOrEqual(400);
     expect(await msgOf(res)).toBe('ห้องนี้ปิดปรับปรุง ไม่สามารถจองได้');
-    const mine = await (await clients.u2.get('/me/bookings?page=1')).json();
-    expect(mine.items.some((x: { title: string }) => x.title === title('จองห้องปิดซ่อม'))).toBe(false);
+    // "ไม่สร้างการจอง": นับในฐานข้อมูล ไม่ดูแค่หน้าแรกของ "การจองของฉัน" · SQL เป็น ASCII ล้วน (ภาษาไทยผ่าน docker exec บน Windows กลายเป็น ????)
+    const created = dbValue(`select count(*) from bookings where room_id = '${room()}' and booked_by = '${world.users.u2.id}' and start_at = '${s.startAt}' and title like 'E2E%${RUN}'`);
+    expect(created).toBe('0');
   });
 
   test('[real] TC-BKG-UI008-101 แก้เวลาการจองเดิมในห้องปิดปรับปรุง → ไม่บันทึก เวลาเดิมคงอยู่ (EX-mrr-082 · BR-mrr-012)', async () => {

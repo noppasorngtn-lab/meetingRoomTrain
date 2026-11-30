@@ -199,15 +199,19 @@ test.describe('BR-mrr-007@v3 T1 §B15 — บัญชีไม่ active (ไ�
     const att = makeUser(`att.${t}`);
     const b = await book(clients.u1, 'open', slot, title(t), [world.users.u2.id, att.id]);
     deactivate(att);
+    const moved = { startAt: slot.startAt.replace('T10:', 'T14:'), endAt: slot.endAt.replace('T11:', 'T15:') };
     const res = await clients.u1.patch(`/bookings/${b.id}`, {
-      data: { startAt: slot.startAt.replace('T10:', 'T14:'), endAt: slot.endAt.replace('T11:', 'T15:'), title: title(t) },
+      data: { ...moved, title: title(t) },
     });
     // ไม่ส่ง attendeeIds (ผู้เข้าร่วมเดิมคงอยู่): ถ้าส่งรายชื่อที่มีบัญชีไม่ active กลับมา api ตอบ 400 'ไม่พบผู้เข้าร่วมบางคนในรายชื่อผู้ใช้' — ข้อสังเกตใน t1-test-cases.md §B15.1
     expect(res.status(), await res.text()).toBeLessThan(300);
+    // "บันทึกเวลาใหม่": อ่านการจองกลับมา — หัวเรื่อง Email อย่างเดียวไม่พิสูจน์ว่าบันทึกแล้ว
+    const saved = (await (await clients.ra1.get(`/bookings/${b.id}`)).json()) as { startAt: string; endAt: string };
+    expect([Date.parse(saved.startAt), Date.parse(saved.endAt)]).toEqual([Date.parse(moved.startAt), Date.parse(moved.endAt)]);
 
     const got = await mailsAfter(t, 'เปลี่ยนเวลา:', 1);
     expect(got).toHaveLength(1);
-    expect(got[0].Subject).toBe(await fullSubject(clients.ra1, 'เปลี่ยนเวลา', title(t), world.rooms.open, { startAt: slot.startAt.replace('T10:', 'T14:'), endAt: slot.endAt.replace('T11:', 'T15:') }));
+    expect(got[0].Subject).toBe(await fullSubject(clients.ra1, 'เปลี่ยนเวลา', title(t), world.rooms.open, moved));
     expect(recipients(got)).toEqual([U('u1'), U('u2')].sort());
   });
 
