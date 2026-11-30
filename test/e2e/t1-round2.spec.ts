@@ -185,6 +185,7 @@ test('[real] TC-NTF-UI009-103 RA ปฏิเสธ → ปฏิเสธแล
   const trail = await trailOf(b.id);
   expect(trail).toHaveLength(1);
   expect(trail[0].actor.id).toBe(world.users.ra1.id);
+  expect(trail[0].action).toBe('REJECT'); // การกระทำ 'ปฏิเสธการจอง' ของ EX-mrr-118 (ป้ายบนหน้าจอตรวจใน vitest audit-trail)
   expect(trail[0].reason).toBe(REJECT_REASON);
   expect(Math.abs(Date.parse(trail[0].at) - now.getTime())).toBeLessThan(120_000);
 });

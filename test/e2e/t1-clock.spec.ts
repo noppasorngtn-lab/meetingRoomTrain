@@ -206,6 +206,10 @@ test.describe('แจ้งเตือนทาง Email', () => {
     expect(m).toBeDefined();
     expect(m!.Subject).toBe(await fullSubject(clients.ra1, 'จองสำเร็จ', t, world.rooms.open, slot));
     expect(addressesOf(m!)).toEqual([world.users.u1.email]);
+    // "U2 และ U3 ไม่ได้รับ Email": ดูเมลของเคสนี้ทุกฉบับ ไม่ใช่ฉบับแรกที่พบ
+    await new Promise((r) => setTimeout(r, 2500));
+    const about = ((await (await fetch('http://localhost:8025/api/v1/messages?limit=200')).json()).messages ?? []) as { Subject: string; To: { Address: string }[] }[];
+    expect(about.filter((x) => x.Subject.includes(t)).map((x) => x.To.map((a) => a.Address))).toEqual([[world.users.u1.email]]);
   });
 
   test('[real] TC-NTF-UI008-101 เปลี่ยนเวลา → Email ถึงผู้จองและผู้เข้าร่วมทุกคน (EX-mrr-021 · BR-mrr-007)', async () => {

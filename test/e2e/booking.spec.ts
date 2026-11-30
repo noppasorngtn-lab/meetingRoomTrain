@@ -248,7 +248,14 @@ test.describe('Email ยืนยันการจอง (BR-mrr-007 ข้อ 
   test('[real] TC-BKG-UI006-026 จองสำเร็จ → มี Email ถึงผู้จอง หัวเรื่อง [จองห้องประชุม] จองสำเร็จ: <หัวข้อ>', async ({ page }) => {
     const title = `E2E อีเมลยืนยัน ${RUN}`;
     const s = freeSlot(17);
-    const res = await bookOnForm(page, open.id, s.start, s.end, title);
+    // EX-mrr-019: ผู้เข้าร่วมสองคน (fillForm เลือกให้คนแรก)
+    await openForm(page, open.id);
+    await fillForm(page, s, title);
+    await pickAttendee(page, 'e2e.u2');
+    const created = page.waitForResponse(isCreate);
+    await page.getByTestId(T.confirm).click();
+    const res = await created;
+    expect(res.request().postDataJSON().attendeeIds).toHaveLength(2);
     expect(res.status()).toBe(201);
 
     let found: { Subject: string; To: { Address: string }[] } | undefined;
@@ -260,6 +267,10 @@ test.describe('Email ยืนยันการจอง (BR-mrr-007 ข้อ 
     expect(found, 'ไม่พบ Email ใน mailpit').toBeDefined();
     expect(found!.Subject).toBe(await fullSubject(page.request, 'จองสำเร็จ', title, open.id, { startAt: s.start, endAt: s.end }));
     expect(found!.To.map((t) => t.Address)).toEqual(['tester@mrr.local']);
+    // "U2 และ U3 ไม่ได้รับ Email": ดูเมลของเคสนี้ทุกฉบับ ไม่ใช่ฉบับแรกที่พบ
+    await new Promise((r) => setTimeout(r, 2500));
+    const about = ((await (await fetch('http://localhost:8025/api/v1/messages?limit=200')).json()).messages ?? []) as { Subject: string; To: { Address: string }[] }[];
+    expect(about.filter((m) => m.Subject.includes(title)).map((m) => m.To.map((t) => t.Address))).toEqual([['tester@mrr.local']]);
   });
 });
 

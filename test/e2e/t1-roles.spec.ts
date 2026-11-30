@@ -439,7 +439,8 @@ test.describe.serial('ห้องปิดปรับปรุง (BR-mrr-012)
     expect(res.status()).toBeGreaterThanOrEqual(400);
     expect(await msgOf(res)).toBe('ห้องนี้ปิดปรับปรุง ไม่สามารถจองได้');
     const after = await (await clients.u1.get(`/bookings/${existing}`)).json();
-    expect(after.startAt).toBe(before.startAt);
+    // "ยังเป็น 10:00–11:00": ทั้งเวลาเริ่มและเวลาสิ้นสุดต้องเท่าเดิม
+    expect([after.startAt, after.endAt]).toEqual([before.startAt, before.endAt]);
     expect(after.status).toBe('CONFIRMED');
   });
 
