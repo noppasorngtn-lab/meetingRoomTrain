@@ -178,6 +178,51 @@ describe('FE-mrr-024 BookingService.create (UC-mrr-003)', () => {
     });
   });
 
+  describe('CHG-mrr-009 · BR-mrr-001@v2 · BR-mrr-002@v4 criteria on creating a booking', () => {
+    const addFacility = async (name: string) =>
+      (await db.insertInto('facilities').values({ name }).returning('id').executeTakeFirstOrThrow()).id;
+
+    /** "ระบบไม่รับการจอง และแสดงข้อความ …" — the words, and nothing saved or mailed. */
+    const expectRefused = async (attempt: Promise<unknown>, message: string) => {
+      await expect(attempt).rejects.toThrow(message);
+      expect(await countBookings()).toBe(0);
+      expect(mail.sent).toEqual([]);
+    };
+
+    it('AC-mrr-152 an end before the start (14:00–13:00) is refused', async () => {
+      await expectRefused(book(U1(), { startAt: at(18, '14:00'), endAt: at(18, '13:00') }), 'เวลาสิ้นสุดต้องหลังเวลาเริ่ม');
+    });
+
+    it('AC-mrr-153 a start equal to now (17/10 10:00) is refused', async () => {
+      now = at(17, '10:00');
+
+      await expectRefused(book(U1(), { startAt: at(17, '10:00'), endAt: at(17, '11:00') }), 'เวลาเริ่มต้องเป็นเวลาในอนาคต');
+    });
+
+    it('AC-mrr-154 a start one minute after now (10:01–11:00) is accepted', async () => {
+      now = at(17, '10:00');
+
+      const res = await book(U1(), { startAt: at(17, '10:01'), endAt: at(17, '11:00') });
+
+      expect(res).toMatchObject({ message: 'จองห้องสำเร็จ' });
+    });
+
+    it('AC-mrr-157 an end equal to the start (14:00–14:00) is refused', async () => {
+      await expectRefused(book(U1(), { startAt: at(18, '14:00'), endAt: at(18, '14:00') }), 'เวลาสิ้นสุดต้องหลังเวลาเริ่ม');
+    });
+
+    it('AC-mrr-158 equipment taken out of use after it was picked is refused', async () => {
+      const projector = await addFacility('โปรเจกเตอร์');
+      await db.updateTable('facilities').set({ active: false }).where('id', '=', projector).execute();
+
+      await expectRefused(book(U1(), { equipmentIds: [projector] }), 'ไม่พบอุปกรณ์เสริมบางรายการ');
+    });
+
+    it('AC-mrr-162 an equipment id that does not exist is refused', async () => {
+      await expectRefused(book(U1(), { equipmentIds: ['00000000-0000-4000-8000-000000000000'] }), 'ไม่พบอุปกรณ์เสริมบางรายการ');
+    });
+  });
+
   describe('BR-mrr-004 · rooms that need approval', () => {
     it('AC-mrr-012 saves as waiting for approval, and sends no mail', async () => {
       now = at(16, '11:00');

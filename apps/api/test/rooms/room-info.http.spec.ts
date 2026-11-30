@@ -142,4 +142,20 @@ describe('FE-mrr-037 GET /rooms/:id · GET /facilities', () => {
       await get('/facilities?active=true').expect(401);
     });
   });
+
+  describe('FE-mrr-024 · the choices the booking form is given (BR-mrr-005@v3)', () => {
+    it('AC-mrr-169 a general user is offered ไมโครโฟน and not the taken-out โปรเจกเตอร์', async () => {
+      await db
+        .insertInto('facilities')
+        .values([{ name: 'โปรเจกเตอร์', active: false }, { name: 'ไมโครโฟน', active: true }])
+        .onConflict((c) => c.column('name').doNothing())
+        .execute();
+
+      const res = await get('/facilities?active=true', u1).expect(200);
+
+      const names = res.body.map((f: { name: string }) => f.name);
+      expect(names).toContain('ไมโครโฟน');
+      expect(names).not.toContain('โปรเจกเตอร์');
+    });
+  });
 });
