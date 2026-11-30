@@ -8,8 +8,8 @@ status: draft
 actor: Room Administrator
 rules: [BR-mrr-004, BR-mrr-011, BR-mrr-013, BR-mrr-016, BR-mrr-017, BR-mrr-018]
 domain_concepts: [UL-mrr-001, UL-mrr-002, UL-mrr-006, UL-mrr-010, UL-mrr-009]
-timestamp: 2026-11-18T12:30:00+07:00
-spec_hash: sha256:01ca33427afa56d283cd58b7b8860c2b84dcb4b9e854b67682ac6db48bf05ab8
+timestamp: 2026-11-30T14:22:00+07:00
+spec_hash: sha256:706b8bc6e470b3f900a6981f6706e2600bad4c8d6d5c12bb5842c90386318ccf
 ---
 
 # REQ-mrr-002
@@ -121,7 +121,7 @@ spec_hash: sha256:01ca33427afa56d283cd58b7b8860c2b84dcb4b9e854b67682ac6db48bf05a
 
 | id | พิสูจน์ | ชนิด | เมื่อ | ต้องได้ |
 |---|---|---|---|---|
-| [EX-mrr-001](../examples/EX-mrr-001.md) | [BR-mrr-001@v1](../rules/BR-mrr-001@v1.md) · [BR-mrr-004@v1](../rules/BR-mrr-004@v1.md) | happy | ผู้ใช้จองห้อง A เวลา 10:00–11:00 | ระบบรับการจอง และแสดงข้อความ 'จองห้องสำเร็จ' — จบ 10:00 กับเริ่ม 10:00 ไม่นับว่าทับ |
+| [EX-mrr-001](../examples/EX-mrr-001.md) | [BR-mrr-001@v1](../rules/BR-mrr-001@v1.md) · [BR-mrr-004@v1](../rules/BR-mrr-004@v1.md) · [BR-mrr-001@v2](../rules/BR-mrr-001@v2.md) | happy | ผู้ใช้จองห้อง A เวลา 10:00–11:00 | ระบบรับการจอง และแสดงข้อความ 'จองห้องสำเร็จ' — จบ 10:00 กับเริ่ม 10:00 ไม่นับว่าทับ |
 | [EX-mrr-012](../examples/EX-mrr-012.md) | [BR-mrr-004@v1](../rules/BR-mrr-004@v1.md) | happy | U1 จองห้อง B พรุ่งนี้ 10:00–11:00 หัวข้อ 'ประชุมลูกค้า' ผู้เข้าร่วม 2 คน | การจองมีสถานะ 'รออนุมัติ' ยังใช้ห้องไม่ได้ และแสดงข้อความ 'ส่งคำขอจองแล้ว รอการอนุมัติ' |
 | [EX-mrr-013](../examples/EX-mrr-013.md) | [BR-mrr-004@v1](../rules/BR-mrr-004@v1.md) | happy | Room Administrator กดอนุมัติการจองนี้ | การจองเปลี่ยนเป็นสถานะ 'อนุมัติแล้ว' ใช้ห้องได้ และ Room Administrator เห็นข้อความ 'อนุมัติการจองสำเร็จ' |
 | [EX-mrr-014](../examples/EX-mrr-014.md) | [BR-mrr-004@v1](../rules/BR-mrr-004@v1.md) | exception | U1 ส่งคำสั่งอนุมัติการจองของตัวเอง | สถานะยังเป็น 'รออนุมัติ' และแสดงข้อความ 'เฉพาะผู้ดูแลห้องเท่านั้นที่อนุมัติได้' |

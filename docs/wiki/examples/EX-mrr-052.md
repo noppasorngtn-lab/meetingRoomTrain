@@ -9,7 +9,7 @@ status: validated
 kind: exception
 proves: [BR-mrr-016@v1]
 has_ui: false
-timestamp: 2026-11-18T12:30:00+07:00
+timestamp: 2026-11-30T14:22:00+07:00
 spec_hash: sha256:f338bbb47f5d1422b3f26cd2126ad66413f09c724f28e80deebf2f50f420c3bc
 ---
 

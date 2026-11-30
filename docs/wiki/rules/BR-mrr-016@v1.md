@@ -13,7 +13,7 @@ test_design: [state_transition, BVA]
 proven_by: [EX-mrr-050, EX-mrr-051, EX-mrr-052, EX-mrr-053]
 golden: []
 provenance: [SRC-008, SRC-011, SRC-011]
-timestamp: 2026-11-18T12:30:00+07:00
+timestamp: 2026-11-30T14:22:00+07:00
 spec_hash: sha256:4046f1edeb47ab5d62396562feb817f269a31fe625694db2c1c26a9c216bebae
 ---
 

@@ -14,7 +14,7 @@ proven_by: [EX-mrr-066, EX-mrr-067]
 golden: []
 superseded_by: BR-mrr-020@v2
 provenance: [SRC-011]
-timestamp: 2026-11-18T12:30:00+07:00
+timestamp: 2026-11-30T14:22:00+07:00
 spec_hash: sha256:d6ee4fb35dc7540a40659fbb1474fcba95e45da85a09bee6cdb494c1ec39ea19
 ---
 

@@ -5,16 +5,17 @@ description: การเพิ่ม แก้ไข ปิดปรับป�
 resource: ../requirements/REQ-mrr-003.md
 tags: [mrr, policy]
 id: BR-mrr-005@v1
-status: validated
+status: superseded
 belongs_to: REQ-mrr-003
 kind: policy
-is_current: true
+is_current: false
 test_design: [decision_table]
 proven_by: [EX-mrr-015, EX-mrr-016, EX-mrr-017, EX-mrr-018, EX-mrr-090, EX-mrr-109, EX-mrr-110]
 golden: []
+superseded_by: BR-mrr-005@v2
 provenance: [SRC-001, SRC-001]
-timestamp: 2026-11-18T12:30:00+07:00
-spec_hash: sha256:8676081ccacecae7449c11a2ee12947915959abaec39b2cfb7dc7730a1545784
+timestamp: 2026-11-30T14:22:00+07:00
+spec_hash: sha256:cce803c3b391e3c5d6abc720a95be4a733eb76d3ba72b60f347b08f981fdd624
 ---
 
 # BR-mrr-005@v1
@@ -44,4 +45,5 @@ spec_hash: sha256:8676081ccacecae7449c11a2ee12947915959abaec39b2cfb7dc7730a15457
 
 | เวอร์ชัน | มีผลตั้งแต่ | เหตุผล | change set |
 |---|---|---|---|
-| **BR-mrr-005@v1** (หน้านี้) ✅ | — | ตั้งต้น | — |
+| **BR-mrr-005@v1** (หน้านี้) ❄️ | — | ตั้งต้น | — |
+| [BR-mrr-005@v2](BR-mrr-005@v2.md) ✅ | 2026-11-30 | เคสและโค้ดมีพฤติกรรมเรื่องลำดับเวลา เวลาเริ่มในอนาคต สิทธิ์ดูรายการสิ่งอำนวยความสะดวก การลบห้อง และอุปกรณ์เสริม ที่ข้อความกฎเดิมไม่ครอบ · เจ้าของตอบ R1–R8, Q-A และ Q-B เมื่อ 2026-11-30 · การแก้การจองที่มีอุปกรณ์ปิดใช้ตัดสินให้ต่างจากโค้ดปัจจุบัน | [CHG-mrr-009](../changes/CHG-mrr-009.md) |

@@ -5,18 +5,19 @@ description: การจองต้องระบุหัวข้อกา�
 resource: ../requirements/REQ-mrr-001.md
 tags: [mrr, constraint]
 id: BR-mrr-002@v2
-status: validated
+status: superseded
 belongs_to: REQ-mrr-001
 kind: constraint
-is_current: true
+is_current: false
 effective_from: 2026-11-26
 test_design: [EP]
 proven_by: [EX-mrr-005, EX-mrr-006, EX-mrr-007, EX-mrr-119, EX-mrr-136, EX-mrr-137, EX-mrr-138, EX-mrr-139, EX-mrr-140]
 golden: []
 supersedes: BR-mrr-002@v1
+superseded_by: BR-mrr-002@v3
 provenance: [SRC-001, SRC-016, SRC-044]
-timestamp: 2026-11-18T12:30:00+07:00
-spec_hash: sha256:039c990de209f2c4796cef3d51ab8b9975ae66c301206d21bd458048a98d031a
+timestamp: 2026-11-30T14:22:00+07:00
+spec_hash: sha256:937f44f9372b2dbbe87ea5203561525111c8e5104b2a5e5e2c4ede004d3463a7
 ---
 
 # BR-mrr-002@v2
@@ -57,4 +58,5 @@ spec_hash: sha256:039c990de209f2c4796cef3d51ab8b9975ae66c301206d21bd458048a98d03
 | เวอร์ชัน | มีผลตั้งแต่ | เหตุผล | change set |
 |---|---|---|---|
 | [BR-mrr-002@v1](BR-mrr-002@v1.md) ❄️ | — | ตั้งต้น | — |
-| **BR-mrr-002@v2** (หน้านี้) ✅ | 2026-11-26 | DEF-07: ผู้จองบันทึกการแก้ไขไม่ได้เมื่อมีผู้เข้าร่วมที่ไม่ active และ BR เดิมไม่ได้กำหนดกรณีนี้ (SRC-044) | [CHG-mrr-008](../changes/CHG-mrr-008.md) |
+| **BR-mrr-002@v2** (หน้านี้) ❄️ | 2026-11-26 | DEF-07: ผู้จองบันทึกการแก้ไขไม่ได้เมื่อมีผู้เข้าร่วมที่ไม่ active และ BR เดิมไม่ได้กำหนดกรณีนี้ (SRC-044) | [CHG-mrr-008](../changes/CHG-mrr-008.md) |
+| [BR-mrr-002@v3](BR-mrr-002@v3.md) ✅ | 2026-11-30 | เคสและโค้ดมีพฤติกรรมเรื่องลำดับเวลา เวลาเริ่มในอนาคต สิทธิ์ดูรายการสิ่งอำนวยความสะดวก การลบห้อง และอุปกรณ์เสริม ที่ข้อความกฎเดิมไม่ครอบ · เจ้าของตอบ R1–R8, Q-A และ Q-B เมื่อ 2026-11-30 · การแก้การจองที่มีอุปกรณ์ปิดใช้ตัดสินให้ต่างจากโค้ดปัจจุบัน | [CHG-mrr-009](../changes/CHG-mrr-009.md) |

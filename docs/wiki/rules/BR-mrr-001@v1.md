@@ -5,16 +5,17 @@ description: ห้องเดียวกันห้ามมีการจ�
 resource: ../requirements/REQ-mrr-001.md
 tags: [mrr, invariant]
 id: BR-mrr-001@v1
-status: validated
+status: superseded
 belongs_to: REQ-mrr-001
 kind: invariant
-is_current: true
+is_current: false
 test_design: [BVA]
 proven_by: [EX-mrr-001, EX-mrr-002, EX-mrr-003, EX-mrr-004, EX-mrr-106, EX-mrr-107, EX-mrr-108]
 golden: []
+superseded_by: BR-mrr-001@v2
 provenance: [SRC-001, SRC-001, SRC-005, SRC-007, SRC-011]
-timestamp: 2026-11-18T12:30:00+07:00
-spec_hash: sha256:8b8cc277b74e93530d66bb08a009ff7ce059fb93a520d3f299fac1aa8a06b553
+timestamp: 2026-11-30T14:22:00+07:00
+spec_hash: sha256:52985444200fb13db5e285ffe3629313b4a948f7ec96ac36841e21b4e26a33a5
 ---
 
 # BR-mrr-001@v1
@@ -53,4 +54,5 @@ spec_hash: sha256:8b8cc277b74e93530d66bb08a009ff7ce059fb93a520d3f299fac1aa8a06b5
 
 | เวอร์ชัน | มีผลตั้งแต่ | เหตุผล | change set |
 |---|---|---|---|
-| **BR-mrr-001@v1** (หน้านี้) ✅ | — | ตั้งต้น | — |
+| **BR-mrr-001@v1** (หน้านี้) ❄️ | — | ตั้งต้น | — |
+| [BR-mrr-001@v2](BR-mrr-001@v2.md) ✅ | 2026-11-30 | เคสและโค้ดมีพฤติกรรมเรื่องลำดับเวลา เวลาเริ่มในอนาคต สิทธิ์ดูรายการสิ่งอำนวยความสะดวก การลบห้อง และอุปกรณ์เสริม ที่ข้อความกฎเดิมไม่ครอบ · เจ้าของตอบ R1–R8, Q-A และ Q-B เมื่อ 2026-11-30 · การแก้การจองที่มีอุปกรณ์ปิดใช้ตัดสินให้ต่างจากโค้ดปัจจุบัน | [CHG-mrr-009](../changes/CHG-mrr-009.md) |

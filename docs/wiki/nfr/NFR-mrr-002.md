@@ -8,7 +8,7 @@ id: NFR-mrr-002
 kind: performance
 belongs_to: REQ-mrr-001
 verified_by: load_test
-timestamp: 2026-11-18T12:30:00+07:00
+timestamp: 2026-11-30T14:22:00+07:00
 spec_hash: sha256:62fc2a54a9fd27dc92568409303b208ec2bc21a47cc8dc72a66a6f9a9e4994ab
 ---
 

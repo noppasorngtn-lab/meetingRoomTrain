@@ -13,8 +13,8 @@ test_design: [state_transition, decision_table]
 proven_by: [EX-mrr-012, EX-mrr-013, EX-mrr-014, EX-mrr-001]
 golden: []
 provenance: [SRC-001, SRC-004]
-timestamp: 2026-11-18T12:30:00+07:00
-spec_hash: sha256:c6126a3200ffcd8f498dcc1518b06b4c0fcc114b1dc20b51a922af8d7752b10d
+timestamp: 2026-11-30T14:22:00+07:00
+spec_hash: sha256:c7170ddd444a4b30bfc0ba49fd23fa992aab31b2cc37d18b3fc7fc9785f9ef33
 ---
 
 # BR-mrr-004@v1
