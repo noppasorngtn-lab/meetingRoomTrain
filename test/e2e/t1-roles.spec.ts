@@ -287,6 +287,10 @@ test.describe('System Administrator ไม่มีสิทธิ์ของ R
     const page = await ctx.newPage();
     await page.goto(`/UI-mrr-010?booking=${b.id}`);
     await expect(page.getByTestId('ui-mrr-010-ent-007-status')).toHaveText('อนุมัติแล้ว');
+    // EX-mrr-089: เห็นข้อมูลการจองและร่องรอย (รอให้แสดงก่อน แล้วค่อยยืนยันว่าไม่มีช่องเหตุผล) · ไม่เห็นช่องเหตุผล
+    await expect(page.getByTestId('ui-mrr-010-ent-007-title')).toHaveText(title('SA ดูหน้าเปลี่ยนผล'));
+    await expect(page.getByTestId('ui-mrr-010-ent-010-action')).toHaveText('อนุมัติ');
+    await expect(page.getByTestId('ui-mrr-010-ent-010-reason')).toHaveCount(0);
     await expect(page.getByTestId('ui-mrr-010-change-decision')).toHaveCount(0);
     await ctx.close();
     const res = await clients.sa.post(`/bookings/${b.id}/decision`, { data: { decision: 'REJECTED', reason: 'ลองเปลี่ยน' } });

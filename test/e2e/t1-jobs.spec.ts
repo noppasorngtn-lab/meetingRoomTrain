@@ -3,6 +3,7 @@ import { expect, request, test, type APIRequestContext } from '@playwright/test'
 import { resetClock, runJobs, setClock } from './support/clock';
 import { ensureMailUp, mailDown, mailUp } from './support/mail';
 import { as, book, nearSlot, world } from './support/world';
+import { fullSubject } from './support/subject';
 
 /**
  * เคสงานตามเวลา (เตือน 15 นาที · ยกเลิกอัตโนมัติ) และอีเมลล่มจริง — OQ-T1-02 · OQ-T1-03 · docs/qa/t1-test-cases.md.
@@ -74,7 +75,7 @@ test.describe('เตือนก่อนเริ่มประชุม', ()
     await runJobs(t);
     const got = await mailsArrived(REMINDER, t);
     expect(got).toHaveLength(1);
-    expect(got[0].Subject.startsWith(`${REMINDER} ${title} · `)).toBe(true);
+    expect(got[0].Subject).toBe(await fullSubject(clients.ra1, 'ใกล้ถึงเวลาประชุม', title, world.rooms.open, slot));
     expect(addresses(got[0])).toEqual([...everyone].sort());
   });
 
@@ -108,6 +109,7 @@ test.describe('เตือนก่อนเริ่มประชุม', ()
       await runJobs(ctx.t);
       const got = await mailsArrived(REMINDER, ctx.t);
       expect(got).toHaveLength(1);
+      expect(got[0].Subject).toBe(await fullSubject(clients.ra1, 'ใกล้ถึงเวลาประชุม', ctx.title, world.rooms.open, ctx.slot));
       expect(addresses(got[0])).toEqual([...everyone].sort());
       expect(reminderOf(ctx.b.id)).toBe('SENT');
     });
@@ -161,7 +163,7 @@ test.describe('ยกเลิกอัตโนมัติเมื่อถ�
     expect(await statusOf(b.id)).toBe('CANCELLED');
     const got = await mailsArrived(AUTO_CANCEL, t);
     expect(got).toHaveLength(1);
-    expect(got[0].Subject.startsWith(`${AUTO_CANCEL} ${title} · `)).toBe(true);
+    expect(got[0].Subject).toBe(await fullSubject(clients.ra1, 'ยกเลิกอัตโนมัติ', title, world.rooms.appr, slot));
     expect(addresses(got[0])).toEqual([world.users.u1.email]);
     // ช่วงเวลาถูกปล่อย: จองซ้ำช่วงเดิมได้ (หลังคืนนาฬิกา)
     await resetClock();
@@ -173,7 +175,13 @@ test.describe('ยกเลิกอัตโนมัติเมื่อถ�
 
   test('[real] TC-APR-UI009-106 RA อนุมัติก่อนงานรอบถัดไป → อนุมัติแล้ว งานไม่ยกเลิก (EX-mrr-053 · BR-mrr-016)', async () => {
     const { t, slot, b } = await pending('อนุมัติก่อนงานรัน');
-    await setClock(startOf(slot)); // ถึงเวลาเริ่มแล้ว แต่งานยังไม่รัน
+    // given ของ EX-mrr-053: งานรอบเวลาเริ่มส่ง Email ไม่สำเร็จ การจองจึงยังค้าง · อนุมัติตอน +3 นาทีก่อนรอบถัดไป
+    await setClock(startOf(slot));
+    await mailDown();
+    await runJobs(t);
+    expect(await statusOf(b.id)).toBe('PENDING_APPROVAL');
+    await mailUp();
+    await setClock(new Date(startOf(slot).getTime() + 3 * 60_000));
     const approved = await clients.ra1.post(`/bookings/${b.id}/approve`);
     expect(approved.status(), await approved.text()).toBeLessThan(300);
     expect(await msgOf(approved)).toBe('อนุมัติการจองสำเร็จ');

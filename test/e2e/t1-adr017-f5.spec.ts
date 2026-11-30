@@ -3,6 +3,7 @@ import { randomUUID } from 'node:crypto';
 import { expect, request, test, type APIRequestContext } from '@playwright/test';
 import { resetClock, runJobs, setClock } from './support/clock';
 import { as, book, nearSlot, world } from './support/world';
+import { fullSubject } from './support/subject';
 
 /**
  * T5 F5 — ผู้จองที่ถูกปิดบัง (ADR-017 · DQ-mrr-017) ถูกตัดออกจากอีเมลทุกเส้น · fix 35bc4e0
@@ -182,7 +183,8 @@ test.describe('F5 ผู้จองที่ถูกปิดบังถู�
     await runJobs(t);
 
     const mails = await mailsAfter(t, 1);
-    expect(mails.every((m) => m.Subject.includes('ใกล้ถึงเวลาประชุม'))).toBe(true);
+    const subject = await fullSubject(clients.ra1, 'ใกล้ถึงเวลาประชุม', title('rem', t), world.rooms.open, slot);
+    for (const m of mails) expect(m.Subject).toBe(subject);
     expect(recipients(mails)).toEqual([U2]);
     expect(psql(`select reminder_status from bookings where id = ${lit(b.id)}`)).toBe('SENT');
   });

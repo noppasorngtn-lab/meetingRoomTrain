@@ -2,6 +2,7 @@ import { execFileSync } from 'node:child_process';
 import { expect, request, test, type APIRequestContext } from '@playwright/test';
 import { resetClock, runJobs, setClock } from './support/clock';
 import { as, book, nearSlot, world } from './support/world';
+import { fullSubject } from './support/subject';
 
 /**
  * BR-mrr-007@v3 (CHG-mrr-007 · SRC-043) — ผู้รับที่บัญชีไม่ active ถูกตัดออกจาก Email · ไม่เหลือผู้รับ → ไม่ส่ง การกระทำสำเร็จ.
@@ -92,7 +93,8 @@ test.describe('BR-mrr-007@v3 ผู้รับที่บัญชีไม่
   test('[real] TC-MYB-UI007-107 ผู้จองยกเลิก ผู้เข้าร่วมคนหนึ่งไม่ active → "ยกเลิกการจองสำเร็จ" · เมล "ยกเลิกการจอง" ถึงผู้จองและผู้เข้าร่วมที่ active เท่านั้น (EX-mrr-132 · BR-mrr-007@v3)', async () => {
     const t = token();
     const u3 = makeUser(`att.${t}`);
-    const b = await book(clients.u1, 'open', nearSlot(), title(t), [world.users.u2.id, u3.id]);
+    const slot = nearSlot();
+    const b = await book(clients.u1, 'open', slot, title(t), [world.users.u2.id, u3.id]);
     deactivate(u3);
     const res = await clients.u1.post(`/bookings/${b.id}/cancel`);
     expect(res.status(), await res.text()).toBeLessThan(300);
@@ -101,7 +103,7 @@ test.describe('BR-mrr-007@v3 ผู้รับที่บัญชีไม่
 
     const got = await mailsAfter(t, 'ยกเลิกการจอง:', 1);
     expect(got).toHaveLength(1);
-    expect(got[0].Subject.startsWith(`${P} ยกเลิกการจอง: ${title(t)} · `)).toBe(true);
+    expect(got[0].Subject).toBe(await fullSubject(clients.ra1, 'ยกเลิกการจอง', title(t), world.rooms.open, slot));
     expect(recipients(got), 'ผู้รับ = ผู้จองและผู้เข้าร่วมที่ active · ไม่มี email ของบัญชีที่ไม่ active').toEqual([U('u1'), U('u2')].sort());
   });
 
@@ -118,7 +120,8 @@ test.describe('BR-mrr-007@v3 ผู้รับที่บัญชีไม่
 
     const got = await mailsAfter(t, 'ใกล้ถึงเวลาประชุม:', 1);
     expect(got.length).toBeGreaterThan(0);
-    for (const m of got) expect(m.Subject.startsWith(`${P} ใกล้ถึงเวลาประชุม: ${title(t)} · `)).toBe(true);
+    const subject = await fullSubject(clients.ra1, 'ใกล้ถึงเวลาประชุม', title(t), world.rooms.open, slot);
+    for (const m of got) expect(m.Subject).toBe(subject);
     expect(recipients(got)).toEqual([U('u2'), U('u3')].sort());
     expect(psql(`select reminder_status from bookings where id = ${lit(b.id)}`)).toBe('SENT');
   });
@@ -172,7 +175,8 @@ test.describe('BR-mrr-007@v3 T1 §B15 — บัญชีไม่ active (ไ�
     const t = token();
     const booker = makeUser(`bk.${t}`);
     const api = await signInAs(booker);
-    const b = await book(api, 'appr', nearSlot(), title(t), [world.users.u2.id]);
+    const slot = nearSlot();
+    const b = await book(api, 'appr', slot, title(t), [world.users.u2.id]);
     await api.dispose();
     deactivate(booker);
     await clearMail();
@@ -183,7 +187,7 @@ test.describe('BR-mrr-007@v3 T1 §B15 — บัญชีไม่ active (ไ�
     expect(await statusOf(b.id)).toBe('REJECTED');
     const got = await mailsAfter(t, 'ปฏิเสธการจอง:', 1);
     expect(got).toHaveLength(1);
-    expect(got[0].Subject.startsWith(`${P} ปฏิเสธการจอง: ${title(t)} · `)).toBe(true);
+    expect(got[0].Subject).toBe(await fullSubject(clients.ra1, 'ปฏิเสธการจอง', title(t), world.rooms.appr, slot));
     expect(recipients(got), 'ไม่มี email ผู้จองที่ไม่ active').toEqual([U('u2')]);
     // ร่องรอย 1 รายการพร้อมเหตุผล — ตรวจผ่านฐานข้อมูล (ไม่ได้ตรวจหน้าจอ)
     expect(psql(`select count(*) from booking_audit_entries where booking_id = ${lit(b.id)} and action = 'REJECT' and reason = ${uni('E2E inactive เหตุผล')}`)).toBe('1');
@@ -203,7 +207,7 @@ test.describe('BR-mrr-007@v3 T1 §B15 — บัญชีไม่ active (ไ�
 
     const got = await mailsAfter(t, 'เปลี่ยนเวลา:', 1);
     expect(got).toHaveLength(1);
-    expect(got[0].Subject.startsWith(`${P} เปลี่ยนเวลา: ${title(t)} · `)).toBe(true);
+    expect(got[0].Subject).toBe(await fullSubject(clients.ra1, 'เปลี่ยนเวลา', title(t), world.rooms.open, { startAt: slot.startAt.replace('T10:', 'T14:'), endAt: slot.endAt.replace('T11:', 'T15:') }));
     expect(recipients(got)).toEqual([U('u1'), U('u2')].sort());
   });
 
@@ -322,6 +326,7 @@ test.describe('DEF-07 แก้การจองเมื่อมีผู้�
     expect(res.status(), await res.text()).toBeLessThan(300);
     const got = await mailsAfter(t, 'เปลี่ยนเวลา:', 1);
     expect(got).toHaveLength(1);
+    expect(got[0].Subject).toBe(await fullSubject(clients.ra1, 'เปลี่ยนเวลา', title(t), world.rooms.open, { startAt: slot.startAt.replace('T10:', 'T14:'), endAt: slot.endAt.replace('T11:', 'T15:') }));
     expect(recipients(got)).toEqual([U('u1'), U('u2')].sort());
   });
 

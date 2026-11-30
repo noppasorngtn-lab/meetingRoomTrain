@@ -3,6 +3,7 @@ import { expect, request, test, type APIRequestContext } from '@playwright/test'
 import { resetClock, setClock } from './support/clock';
 import { as, book, nearSlot, stateOf, world } from './support/world';
 import { uiDateTime } from './support/ui-format';
+import { fullSubject } from './support/subject';
 
 /**
  * เคสจาก T1 ที่ต้องควบคุมเวลา (OQ-T1-01) — ใช้ /__test/clock ของ api (เปิดเฉพาะ dev stack · support/clock.ts).
@@ -191,6 +192,8 @@ test.describe('แจ้งเตือนทาง Email', () => {
     const reminder = await waitMail((m) => m.Subject.startsWith(`[จองห้องประชุม] ใกล้ถึงเวลาประชุม: ${t}`));
     expect(confirmed, 'ไม่พบอีเมลจองสำเร็จ').toBeDefined();
     expect(reminder, 'ไม่พบอีเมลเตือนทันที').toBeDefined();
+    expect(confirmed!.Subject).toBe(await fullSubject(clients.ra1, 'จองสำเร็จ', t, world.rooms.open, slot));
+    expect(reminder!.Subject).toBe(await fullSubject(clients.ra1, 'ใกล้ถึงเวลาประชุม', t, world.rooms.open, slot));
     expect(addressesOf(confirmed!)).toEqual([world.users.u1.email]);
     expect(addressesOf(reminder!)).toEqual([world.users.u1.email, world.users.u2.email].sort());
   });
@@ -252,7 +255,8 @@ test.describe.serial('แก้ค่าตั้งห้อง E2E-FLIP (BR-mr
   test('[real] TC-RMM-UI013-106 แก้ห้องเป็นไม่ต้องอนุมัติ → การจองที่รออนุมัติใช้ได้ทันที (ไม่ขึ้น "อนุมัติแล้ว") และได้ Email (EX-mrr-079)', async () => {
     await settings({ requiresApproval: true });
     const t = title('ใช้ได้ทันที');
-    const b = await book(clients.u1, 'flip', nearSlot(), t);
+    const slot = nearSlot();
+    const b = await book(clients.u1, 'flip', slot, t);
     expect(b.status).toBe('PENDING_APPROVAL');
     await fetch(MAIL, { method: 'DELETE' });
     expect(await settings({ requiresApproval: false })).toBe('บันทึกข้อมูลห้องสำเร็จ');
@@ -260,6 +264,7 @@ test.describe.serial('แก้ค่าตั้งห้อง E2E-FLIP (BR-mr
     expect(await pendingIds()).not.toContain(b.id);
     const m = await waitMail((x) => x.Subject.startsWith(`[จองห้องประชุม] จองสำเร็จ: ${t}`));
     expect(m, 'ผู้จองต้องได้อีเมลจองสำเร็จ').toBeDefined();
+    expect(m!.Subject).toBe(await fullSubject(clients.ra1, 'จองสำเร็จ', t, room(), slot));
     expect(addressesOf(m!)).toEqual([world.users.u1.email]);
   });
 
