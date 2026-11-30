@@ -5180,7 +5180,7 @@
           "hash": "sha256:7f512a89001461ee77124fd9cb04aa4d4565d023b5988d9e9b83697d91b6a087"
         }
       ],
-      "status": "draft",
+      "status": "validated",
       "build": {
         "iterations": 0,
         "proof": [
@@ -5218,11 +5218,36 @@
             "cmd": "npx playwright test e2e/t1-adr007.spec.ts --project=chromium  (test)",
             "result": "6 passed",
             "at": "2026-11-17"
+          },
+          {
+            "cmd": "powershell -NoProfile -File scripts/dev-test.ps1 -App api -Filter AC-mrr-163 (then AC-mrr-165, AC-mrr-166, AC-mrr-170, one run each as each test was added)",
+            "result": "1 passed in each of the four runs, on the unchanged source, so no application code changed. AC-mrr-163 and 165 at RoomAdminService (room-admin.spec.ts); AC-mrr-166 and 170 over HTTP GET /facilities?active=all (room-admin.http.spec.ts). AC-mrr-163 also checks that a version saved without the taken-out facility does not have it (API-023). API side only: the warning text of AC-mrr-163 and the ใช้งาน checkboxes of AC-mrr-165 are the screen unit FE-mrr-013",
+            "at": "2026-11-30"
+          },
+          {
+            "cmd": "negative checks: one temporary edit per run in room-admin.service.ts, then powershell -NoProfile -File scripts/dev-test.ps1 -App api -Filter FE-mrr-034, source restored with git checkout after each run",
+            "result": "failed as expected: room() lists active facilities only -> AC-mrr-163 (1 of 42 run failed) · saveVersion carries the previous facilities over -> AC-mrr-163 (1) · listAllFacilities hides taken-out ones -> AC-mrr-165 and the API-036 test (2) · listAllFacilities lets a General User through -> AC-mrr-166 and the API-036 test (2) · listAllFacilities lets a System Administrator through -> AC-mrr-170 only (1). The two AC-mrr-163 edits were rerun with -Filter AC-mrr-163: the first failed at the version 1 assertion (room-admin.spec.ts:298), the second at the version 2 assertion (room-admin.spec.ts:302). git status then showed only the two spec files",
+            "at": "2026-11-30"
+          },
+          {
+            "cmd": "powershell -NoProfile -File scripts/dev-build.ps1 -App api",
+            "result": "tsc -p tsconfig.build.json · exit 0",
+            "at": "2026-11-30"
+          },
+          {
+            "cmd": "powershell -NoProfile -File scripts/dev-test.ps1 -App api -Filter FE-mrr-034",
+            "result": "Test Suites: 38 skipped, 2 passed, 2 of 40 total · Tests: 540 skipped, 42 passed, 582 total · exit 0",
+            "at": "2026-11-30"
+          },
+          {
+            "cmd": "powershell -NoProfile -File scripts/dev-test.ps1",
+            "result": "api: Test Suites: 40 passed, 40 total · Tests: 582 passed, 582 total · web: Test Files 21 passed (21) · Tests 333 passed (333) · exit 0. e2e (Playwright) not run",
+            "at": "2026-11-30"
           }
         ],
         "last_error": null,
-        "recorded_by": "Noppasorn Y",
-        "recorded_at": "2026-11-17"
+        "recorded_by": "Noppasorn",
+        "recorded_at": "2026-11-30"
       },
       "manifest": {
         "files": [
@@ -8667,8 +8692,8 @@
   "rollup": {
     "features_total": 42,
     "by_status": {
-      "validated": 29,
-      "draft": 13
+      "validated": 30,
+      "draft": 12
     },
     "by_origin": {
       "new": 12,

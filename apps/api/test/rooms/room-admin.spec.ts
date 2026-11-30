@@ -290,6 +290,29 @@ describe('FE-mrr-034 a Room Administrator adds or edits a room and its facilitie
   });
 
   describe('API-026 · API-027 facilities', () => {
+    it('AC-mrr-163 โปรเจกเตอร์ taken out of use: ห้อง A opened and not saved still has it in its current version; the version saved without it does not (API-023)', async () => {
+      const { facility } = await service.createFacility({ userId: ra1 }, { name: 'โปรเจกเตอร์' });
+      await db.insertInto('room_version_facilities').values({ room_version_id: roomA.versionId, facility_id: facility.id }).execute();
+      await service.updateFacility({ userId: ra1 }, facility.id, { active: false });
+
+      expect(await service.room({ userId: ra1 }, roomA.roomId)).toMatchObject({ versionNo: 1, facilityIds: [facility.id] });
+
+      await service.saveVersion({ userId: ra1 }, roomA.roomId, versionOf({ facilityIds: [] }));
+
+      expect(await service.room({ userId: ra1 }, roomA.roomId)).toMatchObject({ versionNo: 2, facilityIds: [] });
+    });
+
+    it('AC-mrr-165 a Room Administrator reads every facility: โปรเจกเตอร์ (taken out of use) is not ใช้งาน, ไมโครโฟน is', async () => {
+      const projector = (await service.createFacility({ userId: ra1 }, { name: 'โปรเจกเตอร์' })).facility.id;
+      await service.createFacility({ userId: ra1 }, { name: 'ไมโครโฟน' });
+      await service.updateFacility({ userId: ra1 }, projector, { active: false });
+
+      const all = await service.listAllFacilities({ userId: ra1 });
+
+      expect(all).toHaveLength(2);
+      expect(Object.fromEntries(all.map((f) => [f.name, f.active]))).toEqual({ โปรเจกเตอร์: false, ไมโครโฟน: true });
+    });
+
     it('adds โปรเจคเตอร์, renames it, takes it out of use, and refuses a name another one has', async () => {
       const { facility } = await service.createFacility({ userId: ra1 }, { name: 'โปรเจคเตอร์' });
       expect(facility).toEqual({ id: expect.any(String), name: 'โปรเจคเตอร์', active: true });

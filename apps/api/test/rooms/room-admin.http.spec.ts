@@ -192,6 +192,19 @@ describe('FE-mrr-034 /rooms · /facilities (API-020 · API-021 · API-023 · API
     expect((await http().patch('/facilities/00000000-0000-0000-0000-000000000000').set('x-test-user', ra1).send({ active: true })).status).toBe(404);
   });
 
+  it.each([
+    ['AC-mrr-166 a General User', 'GENERAL_USER'],
+    ['AC-mrr-170 a System Administrator', 'SYSTEM_ADMINISTRATOR'],
+  ] as const)('%s asking GET /facilities?active=all gets 403 เฉพาะผู้ดูแลห้องเท่านั้นที่จัดการข้อมูลห้องได้ and no list', async (_, role) => {
+    await db.insertInto('facilities').values([{ name: 'โปรเจกเตอร์', active: false }, { name: 'ไมโครโฟน', active: true }]).execute();
+    const who = await seedUser(db, 'X', role);
+
+    const res = await http().get('/facilities?active=all').set('x-test-user', who);
+
+    expect(res.status).toBe(403);
+    expect(res.body).toEqual({ statusCode: 403, error: 'Forbidden', message: REFUSAL });
+  });
+
   it('API-036 GET /facilities?active=all lists every facility by name, the taken-out ones too, for a Room Administrator only — and one taken out can be brought back (GAP-mrr-018)', async () => {
     const a = (await http().post('/facilities').set('x-test-user', ra1).send({ name: 'บอร์ด' })).body.facility;
     const b = (await http().post('/facilities').set('x-test-user', ra1).send({ name: 'กล้อง' })).body.facility;
