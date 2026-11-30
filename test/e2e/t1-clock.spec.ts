@@ -200,9 +200,11 @@ test.describe('แจ้งเตือนทาง Email', () => {
 
   test('[real] TC-BKG-UI006-108 จองสำเร็จ → Email ถึงผู้จองคนเดียว ผู้เข้าร่วมไม่ได้รับ (EX-mrr-019 · BR-mrr-007)', async () => {
     const t = title('จองสำเร็จถึงผู้จองเท่านั้น');
-    await book(clients.u1, 'open', nearSlot(), t, [world.users.u2.id, world.users.u3.id]);
+    const slot = nearSlot();
+    await book(clients.u1, 'open', slot, t, [world.users.u2.id, world.users.u3.id]);
     const m = await waitMail((x) => x.Subject.startsWith(`[จองห้องประชุม] จองสำเร็จ: ${t}`));
     expect(m).toBeDefined();
+    expect(m!.Subject).toBe(await fullSubject(clients.ra1, 'จองสำเร็จ', t, world.rooms.open, slot));
     expect(addressesOf(m!)).toEqual([world.users.u1.email]);
   });
 
@@ -218,6 +220,7 @@ test.describe('แจ้งเตือนทาง Email', () => {
     expect(res.status(), await res.text()).toBeLessThan(300);
     const m = await waitMail((x) => x.Subject.startsWith(`[จองห้องประชุม] เปลี่ยนเวลา: ${t}`));
     expect(m, 'ไม่พบอีเมลเปลี่ยนเวลา').toBeDefined();
+    expect(m!.Subject).toBe(await fullSubject(clients.ra1, 'เปลี่ยนเวลา', t, world.rooms.open, { startAt: slot.startAt.replace('T10:', 'T14:'), endAt: slot.endAt.replace('T11:', 'T15:') }));
     expect(addressesOf(m!)).toEqual([world.users.u1.email, world.users.u2.email, world.users.u3.email].sort());
   });
 });

@@ -225,7 +225,8 @@ test.describe('BR-mrr-007@v3 T1 §B15 — บัญชีไม่ active (ไ�
 
     const got = await mailsAfter(t, 'ใกล้ถึงเวลาประชุม:', 1);
     expect(got.length).toBeGreaterThan(0);
-    for (const m of got) expect(m.Subject.startsWith(`${P} ใกล้ถึงเวลาประชุม: ${title(t)} · `)).toBe(true);
+    const subject = await fullSubject(clients.ra1, 'ใกล้ถึงเวลาประชุม', title(t), world.rooms.open, slot);
+    for (const m of got) expect(m.Subject).toBe(subject);
     expect(recipients(got)).toEqual([booker.email]);
     expect(psql(`select reminder_status from bookings where id = ${lit(b.id)}`)).toBe('SENT');
   });
@@ -277,7 +278,8 @@ test.describe('BR-mrr-007@v3 T1 §B15 — บัญชีไม่ active (ไ�
   test('[real] TC-MYB-UI007-108 ผู้เข้าร่วมที่เคยไม่ active ถูกเปิดกลับ แล้วผู้จองยกเลิก → ได้เมล "ยกเลิกการจอง" ตามปกติ (OQ-3 · BR-mrr-007@v3)', async () => {
     const t = token();
     const back = makeUser(`back.${t}`);
-    const b = await book(clients.u1, 'open', nearSlot(), title(t), [world.users.u2.id, back.id]);
+    const slot = nearSlot();
+    const b = await book(clients.u1, 'open', slot, title(t), [world.users.u2.id, back.id]);
     deactivate(back);
     reactivate(back);
     const res = await clients.u1.post(`/bookings/${b.id}/cancel`);
@@ -287,7 +289,7 @@ test.describe('BR-mrr-007@v3 T1 §B15 — บัญชีไม่ active (ไ�
 
     const got = await mailsAfter(t, 'ยกเลิกการจอง:', 1);
     expect(got).toHaveLength(1);
-    expect(got[0].Subject.startsWith(`${P} ยกเลิกการจอง: ${title(t)} · `)).toBe(true);
+    expect(got[0].Subject).toBe(await fullSubject(clients.ra1, 'ยกเลิกการจอง', title(t), world.rooms.open, slot));
     expect(recipients(got)).toEqual([U('u1'), U('u2'), back.email].sort());
   });
 });

@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
 import { myBookingsPageOf } from './support/my-bookings';
 import { uiDateTime } from './support/ui-format';
+import { fullSubject } from './support/subject';
 
 /**
  * UI-mrr-006 (create a booking · API-004). Titles carry the design's state or the rule they check.
@@ -257,7 +258,7 @@ test.describe('Email ยืนยันการจอง (BR-mrr-007 ข้อ 
       if (!found) await new Promise((r) => setTimeout(r, 500));
     }
     expect(found, 'ไม่พบ Email ใน mailpit').toBeDefined();
-    expect(found!.Subject.startsWith(`[จองห้องประชุม] จองสำเร็จ: ${title} · `)).toBe(true);
+    expect(found!.Subject).toBe(await fullSubject(page.request, 'จองสำเร็จ', title, open.id, { startAt: s.start, endAt: s.end }));
     expect(found!.To.map((t) => t.Address)).toEqual(['tester@mrr.local']);
   });
 });

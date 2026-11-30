@@ -4,6 +4,7 @@ import { resetClock, runJobs, setClock } from './support/clock';
 import { ensureMailUp } from './support/mail';
 import { deliveredByFixture, rejectedByFixture, startPartialRejectMail, stopPartialRejectMail } from './support/partial-reject-mail';
 import { as, book, nearSlot, stateOf, world } from './support/world';
+import { fullSubject } from './support/subject';
 
 /**
  * T1 รอบ 2 (CHG-mrr-003 · EX-mrr-111–122) — BR-mrr-007@v2 · 017@v2 · 019 · 020@v2.
@@ -69,7 +70,7 @@ test('[real] TC-NTF-JOB-109 งานเตือนส่งสำเร็จ 
   await runJobs(t);
   const got = await mailsArrived(`${P} ใกล้ถึงเวลาประชุม:`, t);
   expect(got).toHaveLength(1);
-  expect(got[0].Subject.startsWith(`${P} ใกล้ถึงเวลาประชุม: ${title('ประชุมทีม', t)} · `)).toBe(true);
+  expect(got[0].Subject).toBe(await fullSubject(clients.ra1, 'ใกล้ถึงเวลาประชุม', title('ประชุมทีม', t), world.rooms.open, slot));
   expect(addresses(got[0])).toEqual(emails('u1', 'u2', 'u3'));
   expect(reminderOf(b.id)).toBe('SENT'); // OQ-T1-14: "บันทึก" = คอลัมน์ bookings.reminder_status
 });
@@ -98,8 +99,9 @@ test('[real] TC-NTF-JOB-110 ผู้รับ U3 ส่งไม่สำเร
 // ------------------------------------------------------------------ BR-mrr-019 / BR-mrr-007@v2 Email ตามเหตุการณ์
 test('[real] TC-BKG-UI006-107 อีเมลปกติ → จองสำเร็จ ไม่มีข้อความ "ส่ง Email แจ้งเตือนไม่สำเร็จ" และ U1 ได้อีเมลจองสำเร็จ (EX-mrr-113 · BR-mrr-019)', async () => {
   const t = token();
+  const slot = nearSlot(13);
   const res = await clients.u1.post('/bookings', {
-    data: { roomId: world.rooms.open, ...(() => { const s = nearSlot(13); return { startAt: s.startAt, endAt: s.endAt }; })(), title: title('ประชุมทีม', t), attendeeIds: [world.users.u2.id], equipmentIds: [] },
+    data: { roomId: world.rooms.open, startAt: slot.startAt, endAt: slot.endAt, title: title('ประชุมทีม', t), attendeeIds: [world.users.u2.id], equipmentIds: [] },
   });
   expect(res.status(), await res.text()).toBe(201);
   const body = (await res.json()) as { status: string; message: string };
@@ -108,7 +110,7 @@ test('[real] TC-BKG-UI006-107 อีเมลปกติ → จองสำเ
   expect(body.status).toBe('CONFIRMED');
   const got = await mailsArrived(`${P} จองสำเร็จ:`, t);
   expect(got).toHaveLength(1);
-  expect(got[0].Subject.startsWith(`${P} จองสำเร็จ: ${title('ประชุมทีม', t)} · `)).toBe(true);
+  expect(got[0].Subject).toBe(await fullSubject(clients.ra1, 'จองสำเร็จ', title('ประชุมทีม', t), world.rooms.open, slot));
   expect(addresses(got[0])).toContain(world.users.u1.email);
 });
 
@@ -122,27 +124,29 @@ test('[real] TC-NTF-UI006-102 ห้องต้องอนุมัติ → 
 
 test('[real] TC-NTF-UI009-102 RA อนุมัติ → อนุมัติแล้ว · อีเมล "อนุมัติแล้ว" ถึง U1 เท่านั้น U2 ไม่ได้รับ (EX-mrr-115 · BR-mrr-007@v2)', async () => {
   const t = token();
-  const b = await book(clients.u1, 'appr', nearSlot(10), title('ประชุมลูกค้า', t), [world.users.u2.id]);
+  const slot = nearSlot(10);
+  const b = await book(clients.u1, 'appr', slot, title('ประชุมลูกค้า', t), [world.users.u2.id]);
   const res = await clients.ra1.post(`/bookings/${b.id}/approve`);
   expect(res.status(), await res.text()).toBeLessThan(300);
   expect(await msgOf(res)).toBe('อนุมัติการจองสำเร็จ');
   expect(await statusOf(b.id)).toBe('APPROVED');
   const got = await mailsArrived(`${P} อนุมัติแล้ว:`, t);
   expect(got).toHaveLength(1);
-  expect(got[0].Subject.startsWith(`${P} อนุมัติแล้ว: ${title('ประชุมลูกค้า', t)} · `)).toBe(true);
+  expect(got[0].Subject).toBe(await fullSubject(clients.ra1, 'อนุมัติแล้ว', title('ประชุมลูกค้า', t), world.rooms.appr, slot));
   expect(addresses(got[0])).toEqual(emails('u1'));
 });
 
 test('[real] TC-NTF-UI008-105 ผู้จองยกเลิกก่อนเริ่ม → ยกเลิก · อีเมล "ยกเลิกการจอง" ถึง U1 U2 U3 (EX-mrr-116 · BR-mrr-007@v2)', async () => {
   const t = token();
-  const b = await book(clients.u1, 'open', nearSlot(10), title('ประชุมทีม', t), both);
+  const slot = nearSlot(10);
+  const b = await book(clients.u1, 'open', slot, title('ประชุมทีม', t), both);
   const res = await clients.u1.post(`/bookings/${b.id}/cancel`);
   expect(res.status(), await res.text()).toBeLessThan(300);
   expect(await msgOf(res)).toBe('ยกเลิกการจองสำเร็จ');
   expect(await statusOf(b.id)).toBe('CANCELLED');
   const got = await mailsArrived(`${P} ยกเลิกการจอง:`, t);
   expect(got).toHaveLength(1);
-  expect(got[0].Subject.startsWith(`${P} ยกเลิกการจอง: ${title('ประชุมทีม', t)} · `)).toBe(true);
+  expect(got[0].Subject).toBe(await fullSubject(clients.ra1, 'ยกเลิกการจอง', title('ประชุมทีม', t), world.rooms.open, slot));
   expect(addresses(got[0])).toEqual(emails('u1', 'u2', 'u3'));
 });
 
@@ -157,6 +161,7 @@ test('[real] TC-NTF-UI010-101 RA ยกเลิกแทนตอน 10:30 (เ
   expect(await statusOf(b.id)).toBe('CANCELLED');
   const got = await mailsArrived(`${P} ยกเลิกการจอง:`, t);
   expect(got).toHaveLength(1);
+  expect(got[0].Subject).toBe(await fullSubject(clients.ra1, 'ยกเลิกการจอง', title('ประชุมทีม', t), world.rooms.open, slot));
   expect(addresses(got[0])).toEqual(emails('u1', 'u2', 'u3'));
 });
 
@@ -175,7 +180,7 @@ test('[real] TC-NTF-UI009-103 RA ปฏิเสธ → ปฏิเสธแล
   expect(await statusOf(b.id)).toBe('REJECTED');
   const got = await mailsArrived(`${P} ปฏิเสธการจอง:`, t);
   expect(got).toHaveLength(1);
-  expect(got[0].Subject.startsWith(`${P} ปฏิเสธการจอง: ${title('ประชุมลูกค้า', t)} · `)).toBe(true);
+  expect(got[0].Subject).toBe(await fullSubject(clients.ra1, 'ปฏิเสธการจอง', title('ประชุมลูกค้า', t), world.rooms.appr, slot));
   expect(addresses(got[0])).toEqual(emails('u1', 'u2'));
   const trail = await trailOf(b.id);
   expect(trail).toHaveLength(1);
@@ -197,7 +202,7 @@ test('[real] TC-NTF-UI010-102 RA เปลี่ยนผลอนุมัต�
   expect(await statusOf(b.id)).toBe('REJECTED');
   const got = await mailsArrived(`${P} ปฏิเสธการจอง:`, t);
   expect(got).toHaveLength(1);
-  expect(got[0].Subject.startsWith(`${P} ปฏิเสธการจอง: ${title('ประชุมลูกค้า', t)} · `)).toBe(true);
+  expect(got[0].Subject).toBe(await fullSubject(clients.ra1, 'ปฏิเสธการจอง', title('ประชุมลูกค้า', t), world.rooms.appr, slot));
   expect(addresses(got[0])).toEqual(emails('u1', 'u2'));
 });
 

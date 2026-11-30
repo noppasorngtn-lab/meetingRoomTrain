@@ -3,6 +3,7 @@ import { randomUUID } from 'node:crypto';
 import { expect, request, test, type APIRequestContext, type Page } from '@playwright/test';
 import { resetClock, setClock } from './support/clock';
 import { as, book, nearSlot, stateOf, world } from './support/world';
+import { fullSubject } from './support/subject';
 
 /**
  * ADR-017 / DQ-mrr-017 (PDPA) — T1 รอบ 2026-11-24 · docs/qa/t1-adr017-2026-11-24.md (QA review ผ่านทั้ง 8 เคส)
@@ -257,7 +258,8 @@ test('[real] TC-AUTH-UI001-110 ขอรหัสด้วย email เดิม
 // ใช้ "ผู้จองยกเลิก" เพราะส่งอีเมลถึงผู้จองและผู้เข้าร่วมทุกคน (อนุมัติคำขอแก้ไขไม่ส่งเมล จึงเป็นอีกเคสคือ TC-APR-UI011-103).
 test('[real] TC-MYB-UI007-106 ผู้จองยกเลิกการจองที่มีผู้เข้าร่วมถูกปิดบัง → ยกเลิกสำเร็จ อีเมลไม่ถึง address ที่ปิดบัง/เดิม ผู้เข้าร่วมคนอื่นยังได้ (Q-ADR017-3 · BR-mrr-007@v2)', async () => {
   const att = makeUser(`mail.${RUN}`, 'GENERAL_USER');
-  const b = await book(clients.u1, 'open', nearSlot(), `E2E ADR017 mail ${RUN}`, [att.id, world.users.u2.id]);
+  const slot = nearSlot();
+  const b = await book(clients.u1, 'open', slot, `E2E ADR017 mail ${RUN}`, [att.id, world.users.u2.id]);
   const masked = mask(att);
   await fetch(`${MAIL}/messages`, { method: 'DELETE' });
 
@@ -269,6 +271,8 @@ test('[real] TC-MYB-UI007-106 ผู้จองยกเลิกการจ�
   await new Promise((r) => setTimeout(r, 2500));
   expect((await mailsTo(world.users.u2.email)).length, 'ผู้เข้าร่วมคนอื่นต้องได้อีเมลยกเลิก').toBeGreaterThan(0);
   expect((await mailsTo(world.users.u1.email)).length, 'ผู้จองต้องได้อีเมลยกเลิก').toBeGreaterThan(0);
+  const subject = await fullSubject(clients.ra1, 'ยกเลิกการจอง', `E2E ADR017 mail ${RUN}`, world.rooms.open, slot);
+  for (const m of [...(await mailsTo(world.users.u1.email)), ...(await mailsTo(world.users.u2.email))]) expect(m.Subject).toBe(subject);
   expect(await mailsTo(masked), 'ห้ามส่งถึง email ที่ปิดบัง').toHaveLength(0);
   expect(await mailsTo(att.email), 'ห้ามส่งถึง email เดิม').toHaveLength(0);
   expect((await (await clients.ra1.get(`/bookings/${b.id}`)).json()).status).toBe('CANCELLED');
