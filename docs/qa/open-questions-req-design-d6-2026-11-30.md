@@ -107,4 +107,4 @@ R1–R8, S1–S3 และ Q-A ถึง Q-E ตอบแล้ว · ไม่�
 | เจ้าของ / BA / PO | ~~ตอบ R1–R8~~ ตอบแล้ว |
 | design | ~~ตอบ S1–S3~~ ตอบแล้ว · ยังต้องประกาศลง design ผ่าน `/design:change` |
 | PO | ~~ตัดสิน D6~~ ตอบแล้ว: ก. |
-| AI | ~~`/req:change`~~ ทำแล้ว (2 รอบ) · ต่อไป: `/req:example BR-mrr-005@v3` (ข้อยกเว้นของ Q-D) → `/req:approve` → `/mock:sync` → `/design:change` → `/dev:plan` (หยุดทุกคำสั่ง และถามก่อนเซ็นทุกครั้ง) |
+| AI | ~~`/req:change`~~ ทำแล้ว (2 รอบ) · ต่อไป: `/req:example BR-mrr-005@v3` (ข้อยกเว้นของ Q-D) → `/req:approve` → `/design:change` → `/mock:sync --write` (หลัง design ทำเครื่องหมาย stale และก่อน `changes.mjs --absorb`) → `/dev:plan` (หยุดทุกคำสั่ง และถามก่อนเซ็นทุกครั้ง) |
