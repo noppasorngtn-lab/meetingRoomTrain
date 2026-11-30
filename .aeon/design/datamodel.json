@@ -2,9 +2,9 @@
   "schemaVersion": "1.1",
   "producedBy": "design · scripts/datamodel.mjs",
   "project": "mrr",
-  "status": "draft",
-  "approvedAt": null,
-  "approvedBy": null,
+  "status": "approved",
+  "approvedAt": "2026-11-30T08:38:52Z",
+  "approvedBy": "Noppasorn",
   "entities": [
     {
       "id": "ENT-001",
