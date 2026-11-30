@@ -70,6 +70,15 @@ describe('FE-mrr-013 rooms page (UI-mrr-012)', () => {
     expect(calls).toEqual([{ method: 'GET', url: LIST }]);
   });
 
+  it('each room\'s row prints data-row-key, the room\'s code (ENT-002)', async () => {
+    replies[LIST] = pageOf([row(), row({ id: ROOM_B, code: 'B', name: 'ห้อง B' })]);
+    open('/UI-mrr-012');
+
+    const rows = (await screen.findAllByRole('row')).slice(1);
+
+    expect(rows.map((r) => r.getAttribute('data-row-key'))).toEqual(['A', 'B']);
+  });
+
   it('UIC-001 the row\'s actions sit in the first column, edit · delete · command: แก้ไขห้อง · ลบห้อง · ปิดปรับปรุง (FE-mrr-014 · FE-mrr-044)', async () => {
     open('/UI-mrr-012');
     const first = (await screen.findAllByRole('row'))[1].querySelector('td')!;
@@ -330,6 +339,34 @@ describe('FE-mrr-013 room form (UI-mrr-013)', () => {
     expect(sent()[0].body).toMatchObject({ facilityIds: [PROJECTOR.id] });
   });
 
+  it.each<[string, Reply | (() => Promise<Reply>)]>([
+    ['could not be read', { status: 500 }],
+    ['has not arrived yet', () => new Promise<Reply>(() => undefined)],
+  ])('when the list of facilities %s, saving keeps the room\'s facilities and nothing is said to be taken out of use', async (_when, answer) => {
+    replies[FACILITIES] = answer;
+    replies[`/rooms/${ROOM_A}`] = { status: 200, body: detail({ facilityIds: [PROJECTOR.id, MIC.id] }) };
+    replies[`POST /rooms/${ROOM_A}/versions`] = { status: 201, body: { message: SAVED } };
+    open(`/UI-mrr-013?room=${ROOM_A}`);
+    await waitFor(() => expect(screen.getByTestId('ui-mrr-013-ent-003-name')).toHaveValue('ห้อง A'));
+
+    expect(screen.queryByText(/จะไม่อยู่ในเวอร์ชันใหม่/)).not.toBeInTheDocument();
+    fireEvent.click(screen.getByTestId('ui-mrr-013-save'));
+
+    await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent(SAVED));
+    expect(sent()[0].body).toMatchObject({ facilityIds: [PROJECTOR.id, MIC.id] });
+  });
+
+  it('AC-mrr-163 โปรเจกเตอร์ taken out of use: opening ห้อง A without saving says 1 facility will not be in the new version, and nothing is sent', async () => {
+    replies[FACILITIES] = { status: 200, body: [MIC] };
+    replies[`/rooms/${ROOM_A}`] = { status: 200, body: detail({ facilityIds: ['f-projector'] }) };
+    open(`/UI-mrr-013?room=${ROOM_A}`);
+
+    expect(await screen.findByText('สิ่งอำนวยความสะดวกที่ปิดใช้แล้ว 1 รายการจะไม่อยู่ในเวอร์ชันใหม่')).toBeInTheDocument();
+    await waitFor(() => expect(screen.getByTestId('ui-mrr-013-ent-003-name')).toHaveValue('ห้อง A'));
+    expect(screen.queryByLabelText('โปรเจกเตอร์')).not.toBeInTheDocument();
+    expect(sent()).toEqual([]);
+  });
+
   it('กลับ goes back to the rooms without saving', async () => {
     open('/UI-mrr-013');
 
@@ -350,6 +387,16 @@ describe('FE-mrr-013 facilities page (UI-mrr-014)', () => {
     await screen.findAllByTestId('ui-mrr-014-ent-004-name');
     expect(names()).toEqual(['โปรเจคเตอร์', 'ไมโครโฟน']);
     expect(screen.getAllByTestId('ui-mrr-014-ent-004-active').every((c) => (c as HTMLInputElement).checked)).toBe(true);
+  });
+
+  it('AC-mrr-165 shows โปรเจกเตอร์ (taken out of use) and ไมโครโฟน, with ใช้งาน unchecked for the first and checked for the second', async () => {
+    replies[ALL_FACILITIES] = { status: 200, body: [{ id: 'f1', name: 'โปรเจกเตอร์', active: false }, { ...MIC, active: true }] };
+    open('/UI-mrr-014');
+    await screen.findAllByTestId('ui-mrr-014-ent-004-name');
+
+    const activeOf = (name: string) => within(screen.getByDisplayValue(name).closest('tr')!).getByTestId('ui-mrr-014-ent-004-active');
+    expect(activeOf('โปรเจกเตอร์')).not.toBeChecked();
+    expect(activeOf('ไมโครโฟน')).toBeChecked();
   });
 
   it('GAP-mrr-018 a facility taken out of use is still listed (unchecked) and can be brought back with API-027', async () => {

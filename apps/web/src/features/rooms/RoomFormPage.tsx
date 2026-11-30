@@ -65,7 +65,8 @@ export function RoomFormPage() {
   const roomId = params.get('room');
 
   const [load, setLoad] = useState<Load>(roomId ? { kind: 'loading' } : { kind: 'ready', room: null });
-  const [facilities, setFacilities] = useState<Option[]>([]);
+  /** null until API-002 has answered — not the same as an answer with nothing in it. */
+  const [facilities, setFacilities] = useState<Option[] | null>(null);
 
   const [code, setCode] = useState('');
   const [name, setName] = useState('');
@@ -104,8 +105,9 @@ export function RoomFormPage() {
       });
   }, [roomId]);
 
-  // A facility since taken out of use cannot be chosen for a new version, so saving leaves it out.
-  const offered = chosen.filter((id) => facilities.some((f) => f.id === id));
+  // A facility since taken out of use cannot be chosen for a new version, so saving leaves it out. Only the list
+  // says which one that is: without it the room's facilities go back as they were, and the api refuses a retired one.
+  const offered = facilities ? chosen.filter((id) => facilities.some((f) => f.id === id)) : chosen;
   const retired = chosen.length - offered.length;
 
   const save = async (e: FormEvent) => {
@@ -245,8 +247,8 @@ export function RoomFormPage() {
           </div>
           <fieldset className="checks" data-testid="ui-mrr-013-ent-005-facility">
             <legend>สิ่งอำนวยความสะดวก</legend>
-            {facilities.length === 0 && <span className="help">ไม่มีสิ่งอำนวยความสะดวกให้เลือก</span>}
-            {facilities.map((f) => (
+            {!facilities?.length && <span className="help">ไม่มีสิ่งอำนวยความสะดวกให้เลือก</span>}
+            {facilities?.map((f) => (
               <label key={f.id}>
                 <input
                   type="checkbox"

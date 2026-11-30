@@ -213,7 +213,7 @@ export function RoomsPage() {
               </thead>
               <tbody>
                 {load.data.items.map((r) => (
-                  <tr key={r.id}>
+                  <tr key={r.id} data-row-key={r.code}>
                     <td>
                       {/* UIC-001 — row actions in the first column, edit before command. An archived room is gone. */}
                       {r.status !== 'ARCHIVED' && (

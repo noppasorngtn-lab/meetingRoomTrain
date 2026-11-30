@@ -5432,7 +5432,7 @@
           "hash": "sha256:7f512a89001461ee77124fd9cb04aa4d4565d023b5988d9e9b83697d91b6a087"
         }
       ],
-      "status": "draft",
+      "status": "validated",
       "build": {
         "iterations": 0,
         "proof": [
@@ -5470,11 +5470,46 @@
             "cmd": "npx playwright test --project=chromium  (test)",
             "result": "140 passed · 1 skipped",
             "at": "2026-11-17"
+          },
+          {
+            "cmd": "powershell -NoProfile -File scripts/dev-test.ps1 -App frontend-web -Filter AC-mrr-163 (then -Filter AC-mrr-165, one run as each test was added)",
+            "result": "1 passed in each run, on the unchanged source. AC-mrr-163: opening the room form without saving shows the taken-out message for 1 facility and sends nothing. AC-mrr-165: UI-mrr-014 shows both facilities with ใช้งาน unchecked for the taken-out one. Both against a stubbed API. AC-mrr-166 and 170 are API requests, proved in FE-mrr-034; no web test added for them",
+            "at": "2026-11-30"
+          },
+          {
+            "cmd": "powershell -NoProfile -File scripts/dev-test.ps1 -App frontend-web -Filter data-row-key (before, then after adding data-row-key={r.code} in RoomsPage.tsx)",
+            "result": "red: expected [ null, null ] to deeply equal [ A, B ] · 1 failed · then green after the fix",
+            "at": "2026-11-30"
+          },
+          {
+            "cmd": "powershell -NoProfile -File scripts/dev-test.ps1 -App frontend-web -Filter \"saving keeps the room\" (before the fix in RoomFormPage.tsx)",
+            "result": "red: 2 failed, both at the assertion that no taken-out message is shown (list unreadable, list not yet arrived). The defect: without the list, every facility of the room counted as taken out, and saving made a version with none. After the fix the room's facilities are sent back as they were and the api refuses a retired one (checkReferences)",
+            "at": "2026-11-30"
+          },
+          {
+            "cmd": "negative checks: one temporary edit per run in RoomFormPage.tsx, FacilitiesPage.tsx or RoomsPage.tsx, then powershell -NoProfile -File scripts/dev-test.ps1 -App frontend-web -Filter FE-mrr-013, original bytes written back after each run",
+            "result": "failed as expected: taken-out message never shown -> AC-mrr-163 and the older retired-facility test (2) · rows taken out of use not listed -> AC-mrr-165 and GAP-mrr-018 (2) · every row shown in use -> AC-mrr-165 and GAP-mrr-018 (2) · data-row-key set to the id -> the row key test (1) · no list means none sent, still no message -> both new facility-list tests at the facilityIds assertion (2). The three source files were byte-identical afterwards",
+            "at": "2026-11-30"
+          },
+          {
+            "cmd": "powershell -NoProfile -File scripts/dev-build.ps1 -App frontend-web",
+            "result": "tsc --noEmit && vite build · built in 974ms · exit 0",
+            "at": "2026-11-30"
+          },
+          {
+            "cmd": "powershell -NoProfile -File scripts/dev-test.ps1 -App frontend-web -Filter FE-mrr-013",
+            "result": "Test Files 1 passed | 20 skipped (21) · Tests 43 passed | 295 skipped (338) · exit 0",
+            "at": "2026-11-30"
+          },
+          {
+            "cmd": "powershell -NoProfile -File scripts/dev-test.ps1",
+            "result": "api: Test Suites: 40 passed, 40 total · Tests: 582 passed, 582 total · web: Test Files 21 passed (21) · Tests 338 passed (338) · exit 0. e2e (Playwright) not run; containers not rebuilt",
+            "at": "2026-11-30"
           }
         ],
         "last_error": null,
-        "recorded_by": "Noppasorn Y",
-        "recorded_at": "2026-11-17"
+        "recorded_by": "Noppasorn",
+        "recorded_at": "2026-11-30"
       },
       "manifest": {
         "files": [
@@ -5503,7 +5538,11 @@
             "binding": null,
             "validation_refs": [],
             "depends_on": null,
-            "roles": []
+            "roles": [],
+            "row_key": {
+              "entity": "ENT-002",
+              "field": "code"
+            }
           },
           {
             "id": "name",
@@ -5513,7 +5552,11 @@
             "binding": null,
             "validation_refs": [],
             "depends_on": null,
-            "roles": []
+            "roles": [],
+            "row_key": {
+              "entity": "ENT-002",
+              "field": "code"
+            }
           },
           {
             "id": "capacity",
@@ -5523,7 +5566,11 @@
             "binding": null,
             "validation_refs": [],
             "depends_on": null,
-            "roles": []
+            "roles": [],
+            "row_key": {
+              "entity": "ENT-002",
+              "field": "code"
+            }
           },
           {
             "id": "status",
@@ -5533,7 +5580,11 @@
             "binding": null,
             "validation_refs": [],
             "depends_on": null,
-            "roles": []
+            "roles": [],
+            "row_key": {
+              "entity": "ENT-002",
+              "field": "code"
+            }
           },
           {
             "id": "addRoom",
@@ -8693,8 +8744,8 @@
   "rollup": {
     "features_total": 42,
     "by_status": {
-      "validated": 30,
-      "draft": 12
+      "validated": 31,
+      "draft": 11
     },
     "by_origin": {
       "new": 12,
