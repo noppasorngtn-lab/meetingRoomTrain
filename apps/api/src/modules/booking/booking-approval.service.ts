@@ -23,6 +23,20 @@ export class NotPending extends Error {
   }
 }
 
+/** BR-mrr-005@v3 — a booking of a deleted (ARCHIVED) room cannot be approved. */
+export class RoomArchived extends Error {
+  constructor() {
+    super('ห้องนี้เลิกใช้งานแล้ว อนุมัติการจองไม่ได้');
+    this.name = 'RoomArchived';
+  }
+}
+
+/** Read in the deciding transaction and share-locked, so a delete cannot slip in before the commit. */
+async function assertRoomNotArchived(tx: Kysely<Database>, roomId: string): Promise<void> {
+  const room = await tx.selectFrom('meeting_rooms').select('status').where('id', '=', roomId).forShare().executeTakeFirstOrThrow();
+  if (room.status === 'ARCHIVED') throw new RoomArchived();
+}
+
 export interface PendingBooking {
   id: string;
   roomId: string;
@@ -112,6 +126,8 @@ export class BookingApprovalService {
     return this.db.transaction().execute(async (tx) => {
       // No start-time check: a booking the auto-cancel could not mail stays approvable (BR-mrr-016).
       const current = await this.lockDecidable(tx, caller, id, 'อนุมัติ');
+      // Not in lockDecidable: a booking of a deleted room can still be rejected (AC-mrr-175).
+      await assertRoomNotArchived(tx, current.room_id);
       await tx.updateTable('bookings').set({ status: 'APPROVED' }).where('id', '=', id).execute();
       await recordAudit(tx, { bookingId: id, caller, action: 'APPROVE', at: now });
 

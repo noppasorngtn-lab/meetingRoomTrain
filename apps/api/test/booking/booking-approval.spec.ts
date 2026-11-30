@@ -1,6 +1,8 @@
 import { Kysely } from 'kysely';
 import { Clock } from '../../src/common/clock';
 import { Database } from '../../src/common/database/schema';
+import { AutoCancelJob } from '../../src/modules/auto-cancel/auto-cancel-job';
+import { PgAutoCancelStore } from '../../src/modules/auto-cancel/pg-auto-cancel-store';
 import {
   BookingApprovalService, NotPending, NotRoomAdministrator, NotTheApprover,
 } from '../../src/modules/booking/booking-approval.service';
@@ -399,5 +401,44 @@ describe('FE-mrr-028 approve or reject a booking (UC-mrr-007)', () => {
 
     await expect(service.approve({ userId: sa }, booking)).rejects.toThrow(NotRoomAdministrator);
     expect(await status()).toBe('PENDING_APPROVAL');
+  });
+
+  describe('BR-mrr-005@v3 · a booking of a deleted room (CHG-mrr-010)', () => {
+    const REFUSED = 'ห้องนี้เลิกใช้งานแล้ว อนุมัติการจองไม่ได้';
+    const deleteRoomB = () => db.updateTable('meeting_rooms').set({ status: 'ARCHIVED' }).where('id', '=', roomB.roomId).execute();
+
+    it('AC-mrr-172 cannot be approved — still รออนุมัติ, no mail', async () => {
+      await deleteRoomB();
+      now = at(16, '15:00');
+
+      await expect(service.approve({ userId: ra1 }, booking)).rejects.toThrow(REFUSED);
+      expect(await status()).toBe('PENDING_APPROVAL');
+      expect(mail.sent).toEqual([]);
+    });
+
+    it('AC-mrr-173 left pending by a failed auto-cancel, cannot be approved and the next pass still cancels it', async () => {
+      await deleteRoomB();
+      const job = new AutoCancelJob(new PgAutoCancelStore(db), new BookingNotifier(mail));
+      mail.down = true;
+      await job.run(at(18, '10:00'));
+      mail.down = false;
+      now = at(18, '10:03');
+
+      await expect(service.approve({ userId: ra1 }, booking)).rejects.toThrow(REFUSED);
+      expect(await status()).toBe('PENDING_APPROVAL');
+      expect(mail.sent).toEqual([]);
+
+      await job.run(at(18, '10:05'));
+      expect(await status()).toBe('CANCELLED');
+      expect(mail.sent.map((m) => m.to)).toEqual([['u1@example.test']]);
+    });
+
+    it('AC-mrr-175 can still be rejected — ปฏิเสธการจองสำเร็จ', async () => {
+      await deleteRoomB();
+      now = at(16, '15:00');
+
+      expect(await service.reject({ userId: ra1 }, booking, 'ห้องเลิกใช้งาน')).toEqual({ message: 'ปฏิเสธการจองสำเร็จ' });
+      expect(await status()).toBe('REJECTED');
+    });
   });
 });

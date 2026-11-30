@@ -5,7 +5,7 @@ import {
 import { Caller, CurrentUser, UUID } from '../../common/auth/current-user';
 import { EmailDeliveryFailed } from '../notification/booking-notifier';
 import {
-  BookingApprovalService, DecisionLocked, NotPending, NotRoomAdministrator, NotTheApprover, PendingPage,
+  BookingApprovalService, DecisionLocked, NotPending, NotRoomAdministrator, NotTheApprover, PendingPage, RoomArchived,
 } from './booking-approval.service';
 import { BookingNotFound } from './booking-edit.service';
 import { BookingInvalid, SlotTaken } from './booking.service';
@@ -15,7 +15,9 @@ function answer(err: unknown): never {
   if (err instanceof BookingInvalid) throw new BadRequestException({ statusCode: 400, field: err.field, message: err.message });
   if (err instanceof BookingNotFound) throw new NotFoundException(err.message);
   if (err instanceof NotRoomAdministrator || err instanceof NotTheApprover) throw new ForbiddenException(err.message);
-  if (err instanceof NotPending || err instanceof DecisionLocked || err instanceof SlotTaken) throw new ConflictException(err.message);
+  if (err instanceof NotPending || err instanceof DecisionLocked || err instanceof SlotTaken || err instanceof RoomArchived) {
+    throw new ConflictException(err.message);
+  }
   if (err instanceof EmailDeliveryFailed) throw new ServiceUnavailableException(err.message);
   throw err;
 }

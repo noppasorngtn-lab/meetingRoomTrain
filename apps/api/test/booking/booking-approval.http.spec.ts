@@ -83,6 +83,15 @@ describe('FE-mrr-028 GET /bookings?status=PENDING_APPROVAL · POST /bookings/:id
     expect(await status()).toBe('APPROVED');
   });
 
+  it('AC-mrr-172 409 ห้องนี้เลิกใช้งานแล้ว อนุมัติการจองไม่ได้ for a deleted room, still pending', async () => {
+    await db.updateTable('meeting_rooms').set({ status: 'ARCHIVED' }).where('id', '=', roomB.roomId).execute();
+
+    const res = await decide('approve', ra1);
+
+    expect([res.status, res.body.message]).toEqual([409, 'ห้องนี้เลิกใช้งานแล้ว อนุมัติการจองไม่ได้']);
+    expect(await status()).toBe('PENDING_APPROVAL');
+  });
+
   it('AC-mrr-014 403 เฉพาะผู้ดูแลห้องเท่านั้นที่อนุมัติได้ for a General User', async () => {
     const res = await decide('approve', u1);
 
