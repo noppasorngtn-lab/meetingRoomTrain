@@ -4714,7 +4714,7 @@
       ],
       "status": "validated",
       "build": {
-        "iterations": 2,
+        "iterations": 1,
         "proof": [
           {
             "cmd": "powershell -File scripts/dev-build.ps1 -App frontend-web",
@@ -4774,6 +4774,26 @@
           {
             "cmd": "powershell -NoProfile -File scripts/dev-test.ps1 -App frontend-web",
             "result": "Test Files 22 passed (22) · Tests 369 passed (369)",
+            "at": "2026-12-01"
+          },
+          {
+            "cmd": "powershell -NoProfile -File scripts/dev-test.ps1 -App frontend-web -Filter \"deciding the last request\" (before the fix)",
+            "result": "red: 1 failed, 369 skipped (370)",
+            "at": "2026-12-01"
+          },
+          {
+            "cmd": "powershell -NoProfile -File scripts/dev-build.ps1 -App frontend-web",
+            "result": "tsc --noEmit && vite build · built in 907ms · exit 0",
+            "at": "2026-12-01"
+          },
+          {
+            "cmd": "powershell -NoProfile -File scripts/dev-test.ps1 -App frontend-web -Filter FE-mrr-011",
+            "result": "Test Files 1 passed | 21 skipped (22) · Tests 23 passed | 347 skipped (370)",
+            "at": "2026-12-01"
+          },
+          {
+            "cmd": "powershell -NoProfile -File scripts/dev-test.ps1 -App frontend-web",
+            "result": "Test Files 22 passed (22) · Tests 370 passed (370)",
             "at": "2026-12-01"
           }
         ],

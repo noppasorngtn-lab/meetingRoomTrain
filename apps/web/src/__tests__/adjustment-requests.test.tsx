@@ -297,6 +297,25 @@ describe('FE-mrr-011 adjustment requests page (UI-mrr-011)', () => {
     expect(await screen.findByRole('heading', { level: 1, name: 'ขอรหัสเข้าสู่ระบบ' })).toBeInTheDocument();
   });
 
+  it('overflow state — deciding the last request on page 2 goes back to page 1, the notice kept', async () => {
+    const SECOND = '/adjustment-requests?status=PENDING&page=2';
+    replies[LIST] = pageOf([row({ id: 'p1', reason: 'หน้าแรก' })], 1, 21);
+    replies[SECOND] = pageOf([row({ reason: 'หน้าสอง' })], 2, 21);
+    replies[`POST /adjustment-requests/${REQUEST}/approve`] = () => {
+      replies[LIST] = pageOf([row({ id: 'p1', reason: 'หน้าแรก' })], 1, 20);
+      replies[SECOND] = pageOf([], 2, 20);
+      return { status: 200, body: { message: 'อนุมัติคำขอแก้ไขสำเร็จ' } };
+    };
+    open();
+    fireEvent.click(await screen.findByRole('button', { name: 'หน้าถัดไป' }));
+    await screen.findByText('หน้าสอง');
+
+    fireEvent.click(screen.getByTestId('ui-mrr-011-approve'));
+
+    expect(await screen.findByText('หน้าแรก')).toBeInTheDocument();
+    expect(screen.getByRole('status')).toHaveTextContent('อนุมัติคำขอแก้ไขสำเร็จ');
+  });
+
   it('overflow state — more than 20 pages through the api', async () => {
     replies[LIST] = pageOf([row({ reason: 'หน้าแรก' })], 1, 21);
     replies['/adjustment-requests?status=PENDING&page=2'] = pageOf([row({ id: 'p2', reason: 'หน้าสอง' })], 2, 21);

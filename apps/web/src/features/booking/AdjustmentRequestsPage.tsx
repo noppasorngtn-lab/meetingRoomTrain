@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Navigate, useNavigate, useSearchParams } from 'react-router-dom';
+import { Navigate, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { ApiError, getJson, postJson } from '../../shared/api';
 import { Pager } from '../../shared/Pager';
 import { routeOf } from '../../shared/sitemap';
@@ -101,6 +101,7 @@ function ProposedChanges({ request }: { request: AdjustmentRequest }) {
 export function AdjustmentRequestsPage() {
   const [params, setParams] = useSearchParams();
   const navigate = useNavigate();
+  const location = useLocation();
   const page = Number(params.get('page')) || 1;
   const [load, setLoad] = useState<Load>({ kind: 'loading' });
   const [deciding, setDeciding] = useState<string | null>(null);
@@ -119,6 +120,17 @@ export function AdjustmentRequestsPage() {
   }, [page]);
 
   useEffect(fetchPage, [fetchPage]);
+
+  // Deciding the last request on the last page leaves that page empty while others still wait:
+  // go to the page that is last now, keeping what the shell was told to say.
+  useEffect(() => {
+    if (load.kind !== 'ready') return;
+    const { items, total, pageSize, page: read } = load.data;
+    const last = Math.ceil(total / pageSize);
+    if (read === page && !items.length && total > 0 && last < page) {
+      setParams({ page: String(last) }, { replace: true, state: location.state });
+    }
+  }, [load, page, setParams, location.state]);
 
   const decide = async (verb: Verb, id: string) => {
     setDeciding(id);
