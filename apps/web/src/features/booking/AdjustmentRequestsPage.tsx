@@ -13,6 +13,8 @@ interface AdjustmentRequest {
   requestedBy: { id: string; fullName: string };
   /** Only the fields asked to change, in the api's names: title · startAt · endAt · attendeeIds · equipmentIds. */
   proposedChanges: Record<string, unknown>;
+  /** The names behind proposedChanges.equipmentIds; there whenever equipment is asked about. */
+  proposedEquipment?: { id: string; name: string }[];
   reason: string;
   status: AdjustmentStatus;
   createdAt: string;
@@ -63,9 +65,10 @@ function changeLines(r: AdjustmentRequest): string[] {
     const end = typeof c.endAt === 'string' ? c.endAt : r.booking.endAt;
     lines.push(`ช่วงเวลา: ${slotLabel(start, end)}`);
   }
-  // API-017 carries ids only, so these say how many rather than who or what.
+  // API-017 carries attendee ids only, so this says how many rather than who. Equipment comes named (ADR-027).
   if (Array.isArray(c.attendeeIds)) lines.push(`ผู้เข้าร่วม: ${c.attendeeIds.length} คน`);
-  if (Array.isArray(c.equipmentIds)) lines.push(c.equipmentIds.length ? `อุปกรณ์: ${c.equipmentIds.length} รายการ` : 'อุปกรณ์: ไม่ขออุปกรณ์');
+  const equipment = r.proposedEquipment;
+  if (equipment) lines.push(equipment.length ? `อุปกรณ์: ${equipment.map((e) => e.name).join(', ')}` : 'อุปกรณ์: ไม่ขออุปกรณ์');
   return lines;
 }
 

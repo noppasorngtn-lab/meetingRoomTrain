@@ -5,7 +5,7 @@ import { getMe, Role } from '../../shared/me';
 import { routeOf } from '../../shared/sitemap';
 import { slotLabel } from '../../shared/time';
 import { AuditTrail } from './AuditTrail';
-import { checkTitle, TitleField } from './fields';
+import { checkTitle, EquipmentChecks, Option, TitleField } from './fields';
 import { BookingStatus, STATUS_LABEL } from './status';
 
 interface Booking {
@@ -14,6 +14,7 @@ interface Booking {
   endAt: string;
   title: string;
   status: BookingStatus;
+  equipment: Option[];
 }
 
 type Load =
@@ -28,6 +29,12 @@ type Decision = 'APPROVED' | 'REJECTED';
 const SIGN_IN = 'UI-mrr-001';
 /** back's destination in screens.json. */
 const PENDING = 'UI-mrr-009';
+
+/** UI-mrr-010's words for the equipment choices (screens.json states · ADR-027). */
+const EQUIPMENT_LOADING = 'กำลังโหลดอุปกรณ์เสริม…';
+const EQUIPMENT_FAILED = 'โหลดอุปกรณ์เสริมไม่สำเร็จ แสดงเฉพาะรายการเดิมของการจอง';
+
+const sameIds = (a: string[], b: string[]) => [...a].sort().join() === [...b].sort().join();
 
 /** ACL-009 condition — a decision already made, changed before the meeting starts. */
 const changeTo = (b: Booking): Decision | null => {
@@ -49,7 +56,7 @@ const meetingUnderWay = (b: Booking): boolean =>
  * pending queue. The booking is read through API-007, which shows any booking to an administrator.
  * It carries the change of decision (API-013 · UC-mrr-008); while the meeting is under way, the edit
  * (API-014) and the cancellation (API-015) on behalf of the booker (UC-mrr-009); once it has ended,
- * the adjustment request (API-014 · UC-mrr-010) — the title only, both ways — and the booking's
+ * the adjustment request (API-014 · UC-mrr-010) — the title and the equipment, both ways — and the booking's
  * trail (API-016 · UC-mrr-012), read again after each action here.
  */
 export function ManageBookingPage() {
@@ -63,6 +70,8 @@ export function ManageBookingPage() {
   const [reasonError, setReasonError] = useState<string | null>(null);
   const [title, setTitle] = useState('');
   const [titleError, setTitleError] = useState<string | null>(null);
+  const [equipment, setEquipment] = useState<string[]>([]);
+  const [choices, setChoices] = useState<Option[] | 'loading' | 'failed'>('loading');
   const [failure, setFailure] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
   const [trailVersion, setTrailVersion] = useState(0);
@@ -72,6 +81,7 @@ export function ManageBookingPage() {
     getJson<Booking>(`/bookings/${bookingId}`)
       .then((booking) => {
         setTitle(booking.title);
+        setEquipment(booking.equipment.map((e) => e.id));
         setLoad({ kind: 'ready', booking });
       })
       .catch((err) => {
@@ -151,7 +161,13 @@ export function ManageBookingPage() {
     if (titleProblem || reasonProblem) return;
     setSaving(true);
     try {
-      const done = await postJson<{ message: string }>(`/bookings/${bookingId}/admin-edit`, { title: title.trim(), reason: reason.trim() });
+      const before = load.kind === 'ready' ? load.booking.equipment.map((x) => x.id) : [];
+      const done = await postJson<{ message: string }>(`/bookings/${bookingId}/admin-edit`, {
+        title: title.trim(),
+        reason: reason.trim(),
+        // Sent only when changed: equipment no longer offered stays on the booking untouched (BR-mrr-002@v4).
+        ...(sameIds(equipment, before) ? {} : { equipmentIds: equipment }),
+      });
       setReason('');
       navigate({ pathname: location.pathname, search: location.search }, { replace: true, state: { notice: done.message } });
       fetchBooking();
@@ -194,6 +210,19 @@ export function ManageBookingPage() {
       setSaving(false);
     }
   };
+
+  // The choices are read only for someone who may edit: the equipment field opens with the title.
+  const mayEdit = role === 'ROOM_ADMINISTRATOR' && load.kind === 'ready' &&
+    (meetingUnderWay(load.booking) || meetingEnded(load.booking));
+  useEffect(() => {
+    if (!mayEdit) return;
+    getJson<Option[]>('/facilities?active=true')
+      .then(setChoices)
+      .catch((err) => {
+        if (err instanceof ApiError && err.status === 401) return signedOut();
+        setChoices('failed');
+      });
+  }, [mayEdit, signedOut]);
 
   const back = (
     <button type="button" className="btn btn-secondary" data-testid="ui-mrr-010-back" onClick={() => navigate(routeOf(PENDING))}>
@@ -280,6 +309,21 @@ export function ManageBookingPage() {
       {!acts && <div className="actions">{back}</div>}
       {acts && (
         <form className="card" noValidate onSubmit={onSubmit}>
+          {/* The admin-actions zone's order: equipment · reason. */}
+          {editable && (
+            <EquipmentChecks
+              id="ui-mrr-010-ent-009-facility"
+              // The booking's own items stay offered, retired or not; while loading, only the notice shows.
+              options={
+                choices === 'loading' ? []
+                  : choices === 'failed' ? booking.equipment
+                    : [...choices, ...booking.equipment.filter((e) => !choices.some((f) => f.id === e.id))]
+              }
+              notice={choices === 'loading' ? EQUIPMENT_LOADING : choices === 'failed' ? EQUIPMENT_FAILED : undefined}
+              value={equipment}
+              onChange={setEquipment}
+            />
+          )}
           <div className={reasonError ? 'field err' : 'field'}>
             <label htmlFor="ui-mrr-010-ent-010-reason">
               เหตุผล<span className="req" aria-hidden="true">*</span>

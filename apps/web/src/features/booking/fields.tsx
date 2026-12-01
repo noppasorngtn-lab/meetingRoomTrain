@@ -179,12 +179,14 @@ export function EquipmentChecks(props: {
   value: string[];
   onChange: (ids: string[]) => void;
   error?: string;
+  /** What to say instead of "none to choose" while the choices are not (all) there. */
+  notice?: string;
 }) {
-  const { id, options, value, onChange, error } = props;
+  const { id, options, value, onChange, error, notice } = props;
   return (
     <fieldset className="checks" data-testid={id}>
       <legend>อุปกรณ์เสริม</legend>
-      {options.length === 0 && <span className="help">ไม่มีอุปกรณ์เสริมให้เลือก</span>}
+      {(notice || options.length === 0) && <span className="help">{notice ?? 'ไม่มีอุปกรณ์เสริมให้เลือก'}</span>}
       {options.map((f) => (
         <label key={f.id}>
           <input

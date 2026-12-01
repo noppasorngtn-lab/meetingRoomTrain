@@ -86,12 +86,23 @@ describe('FE-mrr-011 adjustment requests page (UI-mrr-011)', () => {
     expect(await screen.findByTestId('ui-mrr-011-ent-011-proposed-changes')).toHaveTextContent('ช่วงเวลา: 18/10 10:00–11:30');
   });
 
+  it('ADR-027 equipment asked for reads as names, every one of them', async () => {
+    replies[LIST] = pageOf([row({
+      proposedChanges: { equipmentIds: ['p', 'm'] },
+      proposedEquipment: [{ id: 'p', name: 'โปรเจกเตอร์' }, { id: 'm', name: 'ไมโครโฟน' }],
+    })]);
+    open();
+
+    expect(await screen.findByTestId('ui-mrr-011-ent-011-proposed-changes')).toHaveTextContent('อุปกรณ์: โปรเจกเตอร์, ไมโครโฟน');
+  });
+
   it('overflow state — many asked-for values fold, and แสดงทั้งหมด opens the rest', async () => {
     replies[LIST] = pageOf([row({
       proposedChanges: {
         title: 'ประชุมวางแผน', startAt: '2026-10-18T02:00:00.000Z', endAt: '2026-10-18T04:00:00.000Z',
         attendeeIds: ['a', 'b', 'c'], equipmentIds: [],
       },
+      proposedEquipment: [],
     })]);
     open();
 

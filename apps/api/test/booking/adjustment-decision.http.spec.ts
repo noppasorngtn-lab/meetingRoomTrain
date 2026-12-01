@@ -69,6 +69,26 @@ describe('FE-mrr-032 /adjustment-requests — list, approve, reject', () => {
   const status = async () =>
     (await db.selectFrom('booking_adjustment_requests').select('status').where('id', '=', adjustment).executeTakeFirstOrThrow()).status;
 
+  it('ADR-027 API-017 names every piece of equipment a request asks for, a retired one too, by name', async () => {
+    const add = async (name: string, active: boolean) =>
+      (await db.insertInto('facilities').values({ name, active }).returning('id').executeTakeFirstOrThrow()).id;
+    const mic = await add('ไมโครโฟน', true);
+    const projector = await add('โปรเจกเตอร์', false);
+    const ask = (changes: object) =>
+      db.updateTable('booking_adjustment_requests').set({ proposed_changes: JSON.stringify(changes) }).where('id', '=', adjustment).execute();
+
+    await ask({ equipmentIds: [mic, projector] });
+    const both = (await list('?status=PENDING&page=1')).body.items[0];
+    await ask({ equipmentIds: [] });
+    const none = (await list('?status=PENDING&page=1')).body.items[0];
+    await ask({ title: 'ประชุมวางแผน' });
+    const untouched = (await list('?status=PENDING&page=1')).body.items[0];
+
+    expect(both.proposedEquipment).toEqual([{ id: projector, name: 'โปรเจกเตอร์' }, { id: mic, name: 'ไมโครโฟน' }]);
+    expect(none.proposedEquipment).toEqual([]);
+    expect(untouched).not.toHaveProperty('proposedEquipment');
+  });
+
   it('AC-mrr-043 200 อนุมัติคำขอแก้ไขสำเร็จ — the title becomes ประชุมวางแผน', async () => {
     const res = await post('approve', ra2);
 

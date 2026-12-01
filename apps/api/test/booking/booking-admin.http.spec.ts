@@ -144,6 +144,47 @@ describe('FE-mrr-030 POST /bookings/:id/admin-edit · /admin-cancel', () => {
       expect((await row()).end_at).toEqual(at(18, '11:30'));
     });
 
+    const facility = async (name: string) =>
+      (await db.insertInto('facilities').values({ name }).returning('id').executeTakeFirstOrThrow()).id;
+    const retire = (id: string) => db.updateTable('facilities').set({ active: false }).where('id', '=', id).execute();
+    const equipment = async () =>
+      (await db.selectFrom('booking_equipment_requests').select('facility_id').where('booking_id', '=', booking).execute())
+        .map((e) => e.facility_id)
+        .sort();
+    const trail = async () =>
+      (await request(app.getHttpServer()).get(`/bookings/${booking}/audit`).set('x-test-user', ra1)).body as { reason: string }[];
+    /** AC-mrr-177 · 178's given — โปรเจกเตอร์ is on U1's booking and taken out of use after it was booked. */
+    const bookedThenRetired = async () => {
+      const projector = await facility('โปรเจกเตอร์');
+      await db.insertInto('booking_equipment_requests').values({ booking_id: booking, facility_id: projector }).execute();
+      await retire(projector);
+      return projector;
+    };
+
+    it('AC-mrr-177 at 10:30 RA1 adds ไมโครโฟน and keeps the retired โปรเจกเตอร์ — saved at once, a trail entry with the reason, no mail', async () => {
+      const projector = await bookedThenRetired();
+      const mic = await facility('ไมโครโฟน');
+
+      const res = await post('admin-edit', { equipmentIds: [projector, mic], reason: 'บันทึกอุปกรณ์ที่ใช้จริง' }, ra1);
+
+      expect([res.status, res.body]).toEqual([200, { message: 'บันทึกการแก้ไขสำเร็จ' }]);
+      expect(await equipment()).toEqual([projector, mic].sort());
+      expect((await trail()).map((e) => e.reason)).toEqual(['บันทึกอุปกรณ์ที่ใช้จริง']);
+      expect(mail.sent).toEqual([]);
+    });
+
+    it('AC-mrr-178 once RA1 has taken the retired โปรเจกเตอร์ off, adding it back is refused — nothing changes, no new trail entry', async () => {
+      const projector = await bookedThenRetired();
+      expect((await post('admin-edit', { equipmentIds: [], reason: 'ไม่ได้ใช้โปรเจกเตอร์' }, ra1)).status).toBe(200);
+      const before = await trail();
+
+      const res = await post('admin-edit', { equipmentIds: [projector], reason: 'บันทึกอุปกรณ์ที่ใช้จริง' }, ra1);
+
+      expect([res.status, res.body.message]).toEqual([400, 'ไม่พบอุปกรณ์เสริมบางรายการ']);
+      expect(await equipment()).toEqual([]);
+      expect(await trail()).toEqual(before);
+    });
+
     it('400 กรุณาระบุเหตุผล on the reason field', async () => {
       const res = await post('admin-edit', { title: 'ประชุมวางแผน', reason: ' ' }, ra1);
 
