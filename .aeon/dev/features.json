@@ -1715,7 +1715,7 @@
           "hash": "sha256:826553ee2e62f1ce3c6568da5bccd7d840c6156681461531c7b6c4416aa191fd"
         }
       ],
-      "status": "draft",
+      "status": "validated",
       "build": {
         "iterations": 1,
         "proof": [
@@ -1763,11 +1763,31 @@
             "cmd": "powershell -NoProfile -File scripts/dev-test.ps1 -App frontend-web -Filter FE-mrr-004",
             "result": "edit-booking.test.tsx 17 passed · date-format.test.tsx 8 passed · Test Files 2 passed | 19 skipped (21) · Tests 25 passed | 284 skipped (309) · exit 0",
             "at": "2026-11-24"
+          },
+          {
+            "cmd": "powershell -NoProfile -File scripts/dev-test.ps1 -App frontend-web -Filter FE-mrr-004 (new cases, application code unchanged)",
+            "result": "Tests 32 passed | 351 skipped (383)",
+            "at": "2026-12-01"
+          },
+          {
+            "cmd": "powershell -NoProfile -File scripts/dev-test.ps1 -App frontend-web -Filter AC-mrr-139, 149, 159, 140, 160, 022, 147 (negative checks, one temporary edit each: attendees cut to the first, equipment not sent, field error words dropped, notice dropped, api words hidden on 503)",
+            "result": "red in each of the 7 runs: 1 failed, 382 skipped (383) · source restored",
+            "at": "2026-12-01"
+          },
+          {
+            "cmd": "powershell -NoProfile -File scripts/dev-build.ps1 -App frontend-web",
+            "result": "tsc --noEmit && vite build · built in 942ms · exit 0",
+            "at": "2026-12-01"
+          },
+          {
+            "cmd": "powershell -NoProfile -File scripts/dev-test.ps1 -App frontend-web",
+            "result": "Test Files 22 passed (22) · Tests 383 passed (383)",
+            "at": "2026-12-01"
           }
         ],
         "last_error": null,
         "recorded_by": "Noppasorn",
-        "recorded_at": "2026-11-24"
+        "recorded_at": "2026-12-01"
       },
       "manifest": {
         "files": [
@@ -9365,8 +9385,8 @@
   "rollup": {
     "features_total": 42,
     "by_status": {
-      "validated": 37,
-      "draft": 5
+      "validated": 38,
+      "draft": 4
     },
     "by_origin": {
       "new": 12,
