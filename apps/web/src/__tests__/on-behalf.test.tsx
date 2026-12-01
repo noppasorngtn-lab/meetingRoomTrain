@@ -168,7 +168,25 @@ describe('FE-mrr-009 edit or cancel on behalf of the booker (UI-mrr-010)', () =>
     expect(posts()).toEqual([]);
   });
 
-  it('error state — the mail did not go: the api\'s words, the booking stays, the reason kept to press again', async () => {
+  // The page's half of AC-mrr-137: nobody being left to mail is the api's affair (FE-mrr-030), and the page reads it as any cancel.
+  it('AC-mrr-137 the booker and the attendee both inactive — ยกเลิกแทนผู้จอง says ยกเลิกการจองสำเร็จ and the booking shows ยกเลิกแล้ว', async () => {
+    booking = { ...booking, attendees: [{ id: 'u2', fullName: 'ผู้ใช้ที่ไม่ active' }] };
+    replies[`POST ${ADMIN_CANCEL}`] = () => {
+      booking = { ...booking, status: 'CANCELLED' };
+      return { status: 200, body: { message: CANCELLED } };
+    };
+    open();
+    await loaded();
+    type(URGENT);
+
+    fireEvent.click(screen.getByTestId('ui-mrr-010-cancel-on-behalf'));
+
+    await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent(CANCELLED));
+    expect(await screen.findByText('ยกเลิกแล้ว')).toHaveAttribute('data-testid', 'ui-mrr-010-ent-007-status');
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+  });
+
+  it('AC-mrr-145 error state — the mail did not go: the api\'s words, the booking stays, the reason kept to press again', async () => {
     replies[`POST ${ADMIN_CANCEL}`] = { status: 503, body: { message: 'ส่ง Email แจ้งเตือนไม่สำเร็จ กรุณากดใหม่อีกครั้ง' } };
     open();
     await loaded();
@@ -292,6 +310,22 @@ describe('ADR-028 the new end time on behalf of the booker (UI-mrr-010)', () => 
     ]);
     await waitFor(() => expect(screen.getByTestId('ui-mrr-010-ent-007-start-at')).toHaveTextContent('18/10 10:00–11:30'));
     await waitFor(() => expect(screen.getByTestId(END)).toHaveValue('18/10/2026 11:30'));
+  });
+
+  // screens.json says the mail words sit under the end-time field: they belong to it, to the eye and to a screen reader.
+  it('the mail words are part of the end-time field and are read with it, also beside an error', async () => {
+    open();
+    const box = await screen.findByTestId(END);
+    expect(box.closest('.field')).toContainElement(screen.getByText(MAILED));
+    expect(box).toHaveAccessibleDescription(expect.stringContaining(MAILED));
+    setEnd('');
+    type('ประชุมต่อเวลา');
+
+    press();
+
+    await screen.findByText('กรุณาระบุเวลาสิ้นสุด');
+    expect(box).toHaveAccessibleDescription(expect.stringContaining(MAILED));
+    expect(box).toHaveAccessibleDescription(expect.stringContaining('กรุณาระบุเวลาสิ้นสุด'));
   });
 
   it('an end typed back to what it was is not sent', async () => {

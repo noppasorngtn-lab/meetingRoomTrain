@@ -3778,7 +3778,7 @@
           "hash": "sha256:2fca112faaa0daad58cd0d3444a02e1b502b84e61f2312402d4e4bc2a1fa4ac9"
         }
       ],
-      "status": "draft",
+      "status": "validated",
       "build": {
         "iterations": 1,
         "proof": [
@@ -3841,22 +3841,90 @@
             "cmd": "cd docker && docker compose up -d; cd ../test && npx playwright test --project=chromium",
             "result": "E2E [real] against the local stack (images built after the last application change): 183 passed, 1 skipped (nfr-005 touch-only check) of 184 · 4.2m · exit 0",
             "at": "2026-11-24"
+          },
+          {
+            "cmd": "powershell -NoProfile -File scripts/dev-build.ps1 -App frontend-web",
+            "result": "vite build succeeded · exit 0",
+            "at": "2026-12-01"
+          },
+          {
+            "cmd": "powershell -NoProfile -File scripts/dev-test.ps1 -App frontend-web -Filter FE-mrr-009",
+            "result": "Test Files 2 passed | 20 skipped (22) · Tests 19 passed | 345 skipped (364) · exit 0 · the filter matches suite names, so the ADR-027 (on-behalf-equipment.test.tsx) and ADR-028 suites are covered by the full web run, not by this one",
+            "at": "2026-12-01"
+          },
+          {
+            "cmd": "powershell -NoProfile -File scripts/dev-test.ps1 -App frontend-web",
+            "result": "Test Files 22 passed (22) · Tests 364 passed (364) · exit 0 (includes AC-mrr-141, 177, 178 and the new web cases AC-mrr-137, 145)",
+            "at": "2026-12-01"
+          },
+          {
+            "cmd": "cd apps/web && npx vitest run on-behalf.test -t \"AC-mrr-137|AC-mrr-145\", each time with one temporary fault in ManageBookingPage.tsx, restored after",
+            "result": "both criteria passed on the unchanged page; negative checks, each 1 failed as expected: AC-137 with the cancel answer's words dropped · AC-145 with the api's words replaced",
+            "at": "2026-12-01"
+          },
+          {
+            "cmd": "cd docker && docker compose up -d --build; cd ../test && npx playwright test --project=chromium --reporter=list",
+            "result": "250 passed, 1 skipped, 0 failed (6.9m) · [real] except the cases labelled [stub] · images built from the working tree that holds the test changes not yet committed (application source = commit 6ec30ec) · test/results.json is not this run",
+            "at": "2026-12-01"
+          },
+          {
+            "cmd": "skill frontend-design, with [stub] screenshots and measurements of UI-mrr-010 and 011 at 1280 and 375 wide (the browser answered the api)",
+            "result": "found in 6ec30ec: the mail words sat 26px under their field and 2px above the equipment heading, and were not tied to the box (F1, F2) · cad27d5 and 6ec30ec were written without this skill; the check came after them",
+            "at": "2026-12-01"
+          },
+          {
+            "cmd": "cd apps/web && npx vitest run on-behalf.test -t \"mail words are part\"  (before the fix)",
+            "result": "1 failed as expected: the words were not inside the end-time field",
+            "at": "2026-12-01"
+          },
+          {
+            "cmd": "powershell -NoProfile -File scripts/dev-build.ps1 -App frontend-web",
+            "result": "vite build succeeded · exit 0 (after the F1/F2 fix)",
+            "at": "2026-12-01"
+          },
+          {
+            "cmd": "powershell -NoProfile -File scripts/dev-test.ps1 -App frontend-web -Filter FE-mrr-009",
+            "result": "Test Files 2 passed | 20 skipped (22) · Tests 19 passed | 346 skipped (365) · exit 0",
+            "at": "2026-12-01"
+          },
+          {
+            "cmd": "powershell -NoProfile -File scripts/dev-test.ps1 -App frontend-web",
+            "result": "Test Files 22 passed (22) · Tests 365 passed (365) · exit 0",
+            "at": "2026-12-01"
+          },
+          {
+            "cmd": "the same [stub] screenshots and measurements again, images rebuilt",
+            "result": "words inside the field and in its accessible description, with and without the error · 24px to the equipment field · no sideways page overflow at either width",
+            "at": "2026-12-01"
+          },
+          {
+            "cmd": "cd docker && docker compose up -d --build; cd ../test && npx playwright test --project=chromium --reporter=list",
+            "result": "250 passed, 1 skipped, 0 failed (7.3m) · [real] except the cases labelled [stub] · images built from the working tree with the F1/F2 fix before it was committed · test/results.json is not this run",
+            "at": "2026-12-01"
           }
         ],
         "last_error": null,
         "recorded_by": "Noppasorn",
-        "recorded_at": "2026-11-24"
+        "recorded_at": "2026-12-01"
       },
       "manifest": {
         "files": [
           "apps/web/src/features/booking/ManageBookingPage.tsx",
           "apps/web/src/__tests__/on-behalf.test.tsx",
           "apps/web/src/__tests__/booking-adjustment.test.tsx",
-          "apps/web/src/shared/me.ts"
+          "apps/web/src/shared/me.ts",
+          "apps/web/src/features/booking/fields.tsx",
+          "apps/web/src/__tests__/on-behalf-equipment.test.tsx",
+          "apps/web/src/shared/FormattedInput.tsx"
         ],
         "unit_tests": [
           {
             "file": "apps/web/src/__tests__/on-behalf.test.tsx",
+            "calc_ref": null,
+            "gd_ref": null
+          },
+          {
+            "file": "apps/web/src/__tests__/on-behalf-equipment.test.tsx",
             "calc_ref": null,
             "gd_ref": null
           }
@@ -3877,6 +3945,26 @@
             "kind": "field",
             "dd_ref": null,
             "testid": "ui-mrr-010-ent-007-status",
+            "binding": null,
+            "validation_refs": [],
+            "depends_on": null,
+            "roles": []
+          },
+          {
+            "id": "end",
+            "kind": "field",
+            "dd_ref": null,
+            "testid": "ui-mrr-010-ent-007-end-at",
+            "binding": null,
+            "validation_refs": [],
+            "depends_on": null,
+            "roles": []
+          },
+          {
+            "id": "equipment",
+            "kind": "field",
+            "dd_ref": null,
+            "testid": "ui-mrr-010-ent-009-facility",
             "binding": null,
             "validation_refs": [],
             "depends_on": null,
@@ -3923,7 +4011,13 @@
             "roles": []
           }
         ],
-        "apis": []
+        "apis": [
+          {
+            "api_ref": "API-002",
+            "route": "GET /facilities?active=true",
+            "file": "apps/web/src/features/booking/ManageBookingPage.tsx"
+          }
+        ]
       },
       "commits": [
         "5b7c34104ffdc7ce0c11ef8e9e4452a1b7a34878",
@@ -8954,8 +9048,8 @@
   "rollup": {
     "features_total": 42,
     "by_status": {
-      "validated": 30,
-      "draft": 12
+      "validated": 31,
+      "draft": 11
     },
     "by_origin": {
       "new": 12,

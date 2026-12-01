@@ -321,10 +321,14 @@ export function ManageBookingPage() {
         <form className="card" noValidate onSubmit={onSubmit}>
           {/* The admin-actions zone's order: end · equipment · reason. */}
           {underWay && (
-            <>
-              <TimeField id="ui-mrr-010-ent-007-end-at" label="เวลาสิ้นสุด" value={end} onChange={setEnd} error={endError ?? undefined} />
-              <span className="help">เปลี่ยนเวลาแล้ว ระบบจะส่ง Email แจ้งผู้จองและผู้เข้าร่วมทุกคน</span>
-            </>
+            <TimeField
+              id="ui-mrr-010-ent-007-end-at"
+              label="เวลาสิ้นสุด"
+              value={end}
+              onChange={setEnd}
+              error={endError ?? undefined}
+              help="เปลี่ยนเวลาแล้ว ระบบจะส่ง Email แจ้งผู้จองและผู้เข้าร่วมทุกคน"
+            />
           )}
           {editable && (
             <EquipmentChecks

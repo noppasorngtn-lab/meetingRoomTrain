@@ -45,8 +45,16 @@ export function checkForm(start: string, end: string, title: string, attendees: 
   return errors;
 }
 
-export function TimeField(props: { id: string; label: string; value: string; onChange: (v: string) => void; error?: string }) {
-  const { id, label, value, onChange, error } = props;
+export function TimeField(props: {
+  id: string;
+  label: string;
+  value: string;
+  onChange: (v: string) => void;
+  error?: string;
+  /** What the screen says under this box, beyond the format line. */
+  help?: string;
+}) {
+  const { id, label, value, onChange, error, help } = props;
   return (
     <div className={error ? 'field err' : 'field'}>
       <label htmlFor={id}>
@@ -60,7 +68,9 @@ export function TimeField(props: { id: string; label: string; value: string; onC
         onChange={onChange}
         required
         errorId={error ? `${id}-error` : undefined}
+        helpId={help ? `${id}-help` : undefined}
       />
+      {help && <span className="help" id={`${id}-help`}>{help}</span>}
       {error && <span className="errtext" id={`${id}-error`}>{error}</span>}
     </div>
   );
