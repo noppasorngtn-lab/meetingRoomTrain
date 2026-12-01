@@ -1,7 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import { expect, test, type Page } from '@playwright/test';
 import { as, nearSlot, stateOf, world } from './support/world';
-import { SEARCH_ROOMS as R, ensureRoom, holdEveryRoom, holdSlot, roomStatus, setMaintenance } from './support/search-fixture';
+import { SEARCH_FACILITY, SEARCH_ROOMS as R, ensureRoom, ensureSearchFacility, holdEveryRoom, holdSlot, roomStatus, setMaintenance } from './support/search-fixture';
 import { uiDate } from './support/ui-format';
 
 /**
@@ -9,20 +9,22 @@ import { uiDate } from './support/ui-format';
  * EX-mrr-109..110). Fixture: support/search-fixture.ts. [real]: every case talks to the real API and database.
  *
  * Assert on the fixture rooms by NAME only. The search lists every room of the system that fits (20 to a page, by
- * name), so a full list is never asserted; the E2E Search rooms sort among the other E2E rooms on page 1 while the
- * system holds fewer than 20 rooms that fit — if it grows past that, a miss here is a Test Data Issue, not a Product Bug.
+ * name), so a full list is never asserted. A case that reads rooms in the results filters by the fixture's own facility,
+ * which every room it asserts has, shown or not, so none drops to a later page (as TC-BKG-UI004-106 does). The EX do not
+ * name a facility. TC-BKG-UI004-102 does not filter: EX-mrr-107 is about every room, and expects an empty result.
  */
 const psql = (sql: string) =>
   execFileSync('docker', ['exec', 'mrr-db-1', 'psql', '-U', 'mrr', '-d', 'mrr', '-At', '-c', sql], { encoding: 'utf8' }).trim();
 
 const name = (n: string) => new RegExp(`^${n}$`);
 
-async function search(page: Page, slot: { date?: string }, attendees: number) {
+async function search(page: Page, slot: { date?: string }, attendees: number, facility?: string) {
   await page.goto('/UI-mrr-004');
   await page.getByTestId('ui-mrr-004-search-date').fill(uiDate(slot.date!));
   await page.getByTestId('ui-mrr-004-search-start-time').fill('13:00');
   await page.getByTestId('ui-mrr-004-search-end-time').fill('14:00');
   await page.getByTestId('ui-mrr-004-attendee-count').fill(String(attendees));
+  if (facility) await page.getByTestId('ui-mrr-004-ent-004-name').getByLabel(facility, { exact: true }).check();
   await page.getByTestId('ui-mrr-004-search').click();
   await expect(page.getByRole('heading', { name: 'ผลการค้นหา' })).toBeVisible();
   await expect(page.getByText('กำลังค้นหาห้องว่าง…')).toHaveCount(0);
@@ -35,14 +37,15 @@ test.describe('room search · UI-mrr-004', () => {
 
   test.beforeAll(async () => {
     const ra1 = await as('ra1');
-    for (const [k, r] of Object.entries(R)) ids[k] = await ensureRoom(ra1, r);
+    const facilityId = await ensureSearchFacility(ra1);
+    for (const [k, r] of Object.entries(R)) ids[k] = await ensureRoom(ra1, r, facilityId);
     await setMaintenance(ra1, R.c.code, ids.c, 'ACTIVE'); // each case sets what it needs
     await ra1.dispose();
   });
 
   test('[real] TC-BKG-UI004-101 ค้นหา 6 คน → เห็นห้อง A (ความจุ 10) พร้อมปุ่ม ไม่เห็นห้อง B (ความจุ 4) (EX-mrr-106 · BR-mrr-001, BR-mrr-012)', async ({ page }) => {
     const slot = nearSlot(13);
-    await search(page, slot, 6);
+    await search(page, slot, 6, SEARCH_FACILITY);
 
     const a = page.getByRole('row').filter({ has: roomRows(page, R.a.name) });
     await expect(a).toHaveCount(1);
@@ -72,7 +75,7 @@ test.describe('room search · UI-mrr-004', () => {
     const slot = nearSlot(13);
     const held = await holdSlot(await as('u1'), ids.bPending, slot, 'E2E SRCH pending');
     expect(held.status).toBe('PENDING_APPROVAL'); // กันช่วงเวลาทั้งที่ยังรออนุมัติ (BR-mrr-001)
-    await search(page, slot, 6);
+    await search(page, slot, 6, SEARCH_FACILITY);
 
     await expect(roomRows(page, R.a.name)).toHaveCount(1); // ห้องที่ว่างจริงยังแสดง: การค้นหาทำงานอยู่
     await expect(roomRows(page, R.bPending.name)).toHaveCount(0); // ไม่ว่าง (รออนุมัติกันช่วงเวลา)
@@ -88,7 +91,9 @@ test.describe('room delete · UI-mrr-012', () => {
   // ห้องที่ ARCHIVED เปิดกลับไม่ได้ (STM-mrr-003) จึงสร้างใหม่ทุกรอบ แล้วลบแถวด้วย SQL เมื่อห้องไม่มีการจอง/รายงานอ้างถึง
   test.beforeAll(async () => {
     const ra1 = await as('ra1');
-    const res = await ra1.post('/rooms', { data: { code: CODE, name: NAME, capacity: 8, photos: [], facilityIds: [], requiresApproval: false, approverId: null } });
+    const facilityId = await ensureSearchFacility(ra1);
+    await ensureRoom(ra1, R.a, facilityId); // ห้องควบคุมของ TC-RMM-UI013-110: ต้องแสดงในผลค้นหาชุดเดียวกัน
+    const res = await ra1.post('/rooms', { data: { code: CODE, name: NAME, capacity: 8, photos: [], facilityIds: [facilityId], requiresApproval: false, approverId: null } });
     expect(res.status(), await res.text()).toBeLessThan(300);
     roomId = psql(`select id from meeting_rooms where code = '${CODE}'`);
     await ra1.dispose();
@@ -136,9 +141,10 @@ test.describe('room delete · UI-mrr-012', () => {
       await expect(page.getByText('ลบห้องแล้ว', { exact: true })).toBeVisible();
       expect(roomStatus(CODE)).toBe('ARCHIVED');
 
-      // ไม่แสดงในการค้นหา: ค้นหาด้วยตัวกรองกว้างที่สุด (1 คน) ห้องที่ ARCHIVED ต้องไม่อยู่ในผล
+      // ไม่แสดงในการค้นหา: ค้นหา 1 คน กรองด้วยสิ่งอำนวยความสะดวกที่ห้องนี้มี ห้องที่ ARCHIVED ต้องไม่อยู่ในผล
       const slot = nearSlot(13);
-      await search(page, slot, 1);
+      await search(page, slot, 1, SEARCH_FACILITY);
+      await expect(roomRows(page, R.a.name)).toHaveCount(1); // ตัวควบคุม: ห้องที่มีสิ่งอำนวยความสะดวกเดียวกันยังแสดง
       await expect(page.getByTestId('ui-mrr-004-ent-003-name').filter({ hasText: NAME })).toHaveCount(0);
       // ไม่แสดงในการจอง: API ไม่รับการจองห้องที่เลิกใช้
       const u1 = await as('u1');
