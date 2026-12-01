@@ -8272,7 +8272,7 @@
           "hash": "sha256:3cd92386ed81d6fd2a7c1a7d0acda60853b6a94ef5ad0679c768b6b3fdf885a1"
         }
       ],
-      "status": "draft",
+      "status": "validated",
       "build": {
         "iterations": 1,
         "proof": [
@@ -8310,11 +8310,56 @@
             "cmd": "powershell -File scripts/dev-test.ps1 -App frontend-web",
             "result": "Test Files 21 passed (21) · Tests 308 passed (308) — incl. date-format.test.tsx: 29/02 leap/non-leap, 31/04, 24:00, 2-digit year, empty, D/M padding, half-typed text kept",
             "at": "2026-11-23"
+          },
+          {
+            "cmd": "powershell -NoProfile -File scripts/dev-test.ps1 -App frontend-web -Filter FE-mrr-042 (new cases, application code unchanged)",
+            "result": "Tests 32 passed | 366 skipped (398)",
+            "at": "2026-12-01"
+          },
+          {
+            "cmd": "powershell -NoProfile -File scripts/dev-test.ps1 -App frontend-web -Filter AC-mrr-151, 155, 156, 108 (negative checks, one temporary edit each: equal end let through, end check removed, a same-hour slot refused, rows doubled)",
+            "result": "red in each of the 4 runs: 1 failed, 397 skipped (398) · source restored",
+            "at": "2026-12-01"
+          },
+          {
+            "cmd": "powershell -NoProfile -File scripts/dev-build.ps1 -App frontend-web",
+            "result": "tsc --noEmit && vite build · built in 921ms · exit 0",
+            "at": "2026-12-01"
+          },
+          {
+            "cmd": "powershell -NoProfile -File scripts/dev-test.ps1 -App frontend-web",
+            "result": "Test Files 22 passed (22) · Tests 398 passed (398)",
+            "at": "2026-12-01"
+          },
+          {
+            "cmd": "powershell -NoProfile -File scripts/dev-test.ps1 -App frontend-web -Filter \"the row prints data-row-key\" (expectation moved to the room reference, before the code change)",
+            "result": "red: 1 failed, 397 skipped (398)",
+            "at": "2026-12-01"
+          },
+          {
+            "cmd": "powershell -NoProfile -File scripts/dev-build.ps1 -App frontend-web (after data-row-key prints the room reference)",
+            "result": "tsc --noEmit && vite build · built in 892ms · exit 0",
+            "at": "2026-12-01"
+          },
+          {
+            "cmd": "powershell -NoProfile -File scripts/dev-test.ps1 -App frontend-web -Filter FE-mrr-042 (after the change)",
+            "result": "Test Files 2 passed | 20 skipped (22) · Tests 32 passed | 366 skipped (398)",
+            "at": "2026-12-01"
+          },
+          {
+            "cmd": "powershell -NoProfile -File scripts/dev-test.ps1 -App frontend-web (after the change)",
+            "result": "Test Files 22 passed (22) · Tests 398 passed (398)",
+            "at": "2026-12-01"
+          },
+          {
+            "cmd": "cd docker && docker compose up -d --build; cd ../test && npx playwright test --project=chromium -g \"UI004\" --reporter=list --output=<scratchpad>",
+            "result": "E2E [real] 6 passed · includes TC-BKG-UI004-106 locating the row by the room id",
+            "at": "2026-12-01"
           }
         ],
         "last_error": null,
         "recorded_by": "Noppasorn",
-        "recorded_at": "2026-11-23"
+        "recorded_at": "2026-12-01"
       },
       "manifest": {
         "files": [
@@ -8409,7 +8454,7 @@
             "roles": [],
             "row_key": {
               "entity": "ENT-003",
-              "field": "name"
+              "field": "room"
             }
           },
           {
@@ -8423,7 +8468,7 @@
             "roles": [],
             "row_key": {
               "entity": "ENT-003",
-              "field": "name"
+              "field": "room"
             }
           },
           {
@@ -8437,7 +8482,7 @@
             "roles": [],
             "row_key": {
               "entity": "ENT-003",
-              "field": "name"
+              "field": "room"
             }
           },
           {
@@ -9449,8 +9494,7 @@
   "rollup": {
     "features_total": 42,
     "by_status": {
-      "validated": 41,
-      "draft": 1
+      "validated": 42
     },
     "by_origin": {
       "new": 12,
@@ -9461,7 +9505,7 @@
       "api": 23
     },
     "gaps_open": 0,
-    "ready_for_phase5": false
+    "ready_for_phase5": true
   },
   "deploy": {
     "env": "dev",

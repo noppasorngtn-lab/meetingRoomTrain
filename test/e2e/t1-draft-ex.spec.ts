@@ -73,7 +73,7 @@ test.describe('ค้นหาห้องว่าง: ตรวจเวลา
 
       await expect(page.getByRole('heading', { name: 'ผลการค้นหา' })).toBeVisible();
       await expect(page.getByText(MESSAGE, { exact: true })).toHaveCount(0);
-      const row = page.locator(`tr[data-row-key="${name}"]`);
+      const row = page.locator(`tr[data-row-key="${roomId}"]`);
       await expect(row.getByTestId('ui-mrr-004-ent-003-capacity')).toHaveText('10 คน');
       await expect(row.getByTestId('ui-mrr-004-book')).toHaveText('ไปหน้าจอง');
     } finally {
