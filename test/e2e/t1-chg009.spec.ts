@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import { expect, test, type APIRequestContext, type Browser, type Page } from '@playwright/test';
+import { expect, test, type APIRequestContext, type Browser, type Locator, type Page } from '@playwright/test';
 import { resetClock, runJobs, setClock } from './support/clock';
 import { ensureMailUp, mailDown, mailUp } from './support/mail';
 import { as, nearSlot, stateOf, world } from './support/world';
@@ -116,6 +116,14 @@ async function openAt(browser: Browser, who: string, path: string, now: Date) {
 }
 const trailOf = (bookingId: string) =>
   psql(`select action, reason from booking_audit_entries where booking_id = '${bookingId}' order by action, reason`).split('\n').filter(Boolean);
+/** Turns a paged table (shared Pager) from its first page until `row` is on it, or the last page has been looked at. */
+async function turnToRow(page: Page, row: Locator) {
+  await expect(page.getByRole('row').nth(1)).toBeVisible(); // รายการโหลดแล้ว
+  const previous = page.getByRole('button', { name: 'หน้าก่อน' });
+  const next = page.getByRole('button', { name: 'หน้าถัดไป' });
+  while ((await previous.count()) && (await previous.isEnabled())) await previous.click();
+  while ((await row.count()) === 0 && (await next.count()) && (await next.isEnabled())) await next.click();
+}
 async function fillBooking(page: Page, startAt: string, endAt: string, title: string) {
   await expect(page.getByTestId('ui-mrr-006-ent-007-room')).not.toHaveText(/กำลังโหลด|—/);
   await page.getByTestId('ui-mrr-006-ent-007-start-at').fill(uiDateTime(startAt.slice(0, 16)));
@@ -358,10 +366,15 @@ test.describe('สิ่งอำนวยความสะดวกของ�
     const mic = await makeFacility('M165');
     await retire(projector.id);
     const v = await open(browser, 'ra1', '/UI-mrr-014');
-    const activeOf = (name: string) => v.page.locator('tr', { has: v.page.locator(`input[value="${name}"]`) }).getByTestId('ui-mrr-014-ent-004-active');
-    await expect(activeOf(projector.name)).toHaveCount(1);
-    await expect(activeOf(projector.name)).not.toBeChecked();
-    await expect(activeOf(mic.name)).toBeChecked();
+    // UI-mrr-014 แบ่งหน้าละ 50 และสิ่งอำนวยความสะดวกลบไม่ได้จึงสะสมทุกรอบ (Test Data Issue · t1-test-cases.md §B31)
+    const activeOf = async (name: string) => {
+      const row = v.page.locator('tr', { has: v.page.locator(`input[value="${name}"]`) });
+      await turnToRow(v.page, row);
+      await expect(row).toHaveCount(1);
+      return row.getByTestId('ui-mrr-014-ent-004-active');
+    };
+    await expect(await activeOf(projector.name)).not.toBeChecked();
+    await expect(await activeOf(mic.name)).toBeChecked();
     await v.close();
   });
 
