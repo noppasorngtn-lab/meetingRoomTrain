@@ -8,8 +8,8 @@ status: draft
 actor: General User
 rules: [BR-mrr-001, BR-mrr-002, BR-mrr-003, BR-mrr-009, BR-mrr-014, BR-mrr-021, BR-mrr-024, BR-mrr-025, BR-mrr-026, BR-mrr-027, BR-mrr-028, BR-mrr-029]
 domain_concepts: [UL-mrr-001, UL-mrr-002, UL-mrr-003, UL-mrr-005, UL-mrr-011, UL-mrr-013, UL-mrr-014]
-timestamp: 2026-11-30T14:45:00+07:00
-spec_hash: sha256:4b56219794456da81c12e489a48a07f2e8799f60c44c834c7317d4dc731324c8
+timestamp: 2026-12-01T13:00:00+07:00
+spec_hash: sha256:eb0f9a2873a3f3ee0d05e4bdc42d8bb4963b1e5cb1797da978c7669eecbf23a1
 ---
 
 # REQ-mrr-001
@@ -85,7 +85,7 @@ spec_hash: sha256:4b56219794456da81c12e489a48a07f2e8799f60c44c834c7317d4dc731324
 - **ที่มา:** [SRC-048](../sources/SRC-048.md) บรรทัด 11 — *"Q-B: ก — แก้การจองที่มีอุปกรณ์ปิดใช้ ให้เหมือนกฎผู้เข้าร่วมที่ไม่ active: ของเดิมคงไว้ได้ เพิ่มใหม่ไม่ได้ (ต้องแก้โค้ด)"*
 - **ที่มา:** [SRC-049](../sources/SRC-049.md) บรรทัด 2 — *"Q-C: ก — อุปกรณ์ที่ปิดใช้ ห้องคงรายการไว้จนกว่าจะบันทึกข้อมูลห้องเวอร์ชันใหม่ (ตามโค้ด)"*
 - **บังคับที่:** *(ยังไม่มีใครผูกกับโค้ด — เฟส 2 เป็นคนตอบ)*
-- **พิสูจน์โดย:** [EX-mrr-005](../examples/EX-mrr-005.md), [EX-mrr-006](../examples/EX-mrr-006.md), [EX-mrr-007](../examples/EX-mrr-007.md), [EX-mrr-119](../examples/EX-mrr-119.md), [EX-mrr-136](../examples/EX-mrr-136.md), [EX-mrr-137](../examples/EX-mrr-137.md), [EX-mrr-138](../examples/EX-mrr-138.md), [EX-mrr-139](../examples/EX-mrr-139.md), [EX-mrr-140](../examples/EX-mrr-140.md), [EX-mrr-158](../examples/EX-mrr-158.md), [EX-mrr-159](../examples/EX-mrr-159.md), [EX-mrr-160](../examples/EX-mrr-160.md), [EX-mrr-161](../examples/EX-mrr-161.md), [EX-mrr-162](../examples/EX-mrr-162.md), [EX-mrr-163](../examples/EX-mrr-163.md), [EX-mrr-164](../examples/EX-mrr-164.md)
+- **พิสูจน์โดย:** [EX-mrr-005](../examples/EX-mrr-005.md), [EX-mrr-006](../examples/EX-mrr-006.md), [EX-mrr-007](../examples/EX-mrr-007.md), [EX-mrr-119](../examples/EX-mrr-119.md), [EX-mrr-136](../examples/EX-mrr-136.md), [EX-mrr-137](../examples/EX-mrr-137.md), [EX-mrr-138](../examples/EX-mrr-138.md), [EX-mrr-139](../examples/EX-mrr-139.md), [EX-mrr-140](../examples/EX-mrr-140.md), [EX-mrr-158](../examples/EX-mrr-158.md), [EX-mrr-159](../examples/EX-mrr-159.md), [EX-mrr-160](../examples/EX-mrr-160.md), [EX-mrr-161](../examples/EX-mrr-161.md), [EX-mrr-162](../examples/EX-mrr-162.md), [EX-mrr-163](../examples/EX-mrr-163.md), [EX-mrr-164](../examples/EX-mrr-164.md), [EX-mrr-177](../examples/EX-mrr-177.md), [EX-mrr-178](../examples/EX-mrr-178.md)
 - **เทสต์:** *(ยังไม่มี)* 🔴
 
 ### [BR-mrr-003@v1](../rules/BR-mrr-003@v1.md) · ผู้ใช้ดูประวัติ แก้ไข หรือยกเลิกได้เฉพาะการจองของตนเอง
@@ -191,7 +191,7 @@ spec_hash: sha256:4b56219794456da81c12e489a48a07f2e8799f60c44c834c7317d4dc731324
 
 > เนื้อหาเต็มอยู่ที่หน้าของมันเอง ไม่ถูกคัดลอกมาที่นี่ — bundle นี้ถือหนึ่งโหนดหนึ่งไฟล์
 
-## ตัวอย่างที่พิสูจน์กฎ (65)
+## ตัวอย่างที่พิสูจน์กฎ (67)
 
 | id | พิสูจน์ | ชนิด | เมื่อ | ต้องได้ |
 |---|---|---|---|---|
@@ -260,6 +260,8 @@ spec_hash: sha256:4b56219794456da81c12e489a48a07f2e8799f60c44c834c7317d4dc731324
 | [EX-mrr-162](../examples/EX-mrr-162.md) | [BR-mrr-002@v3](../rules/BR-mrr-002@v3.md) · [BR-mrr-002@v4](../rules/BR-mrr-002@v4.md) | exception | U1 ส่งคำสั่งจองห้อง A 13:00–14:00 ที่กรอกหัวข้อและผู้เข้าร่วมครบ โดยมีรหัสอุปกรณ์เสริมที่ไม่มีอยู่ในระบบ (ฟอร์มจองไม่มีตัวเลือกนี้) | ระบบไม่รับการจอง และแสดงข้อความ 'ไม่พบอุปกรณ์เสริมบางรายการ' |
 | [EX-mrr-163](../examples/EX-mrr-163.md) | [BR-mrr-002@v3](../rules/BR-mrr-002@v3.md) · [BR-mrr-002@v4](../rules/BR-mrr-002@v4.md) | alternate | Room Administrator เปิดหน้าข้อมูลห้อง A โดยไม่กดบันทึก | ระบบแสดงข้อความ 'สิ่งอำนวยความสะดวกที่ปิดใช้แล้ว 1 รายการจะไม่อยู่ในเวอร์ชันใหม่' · เวอร์ชันปัจจุบันของห้อง A ยังมี 'โปรเจกเตอร์' |
 | [EX-mrr-164](../examples/EX-mrr-164.md) | [BR-mrr-002@v3](../rules/BR-mrr-002@v3.md) · [BR-mrr-002@v4](../rules/BR-mrr-002@v4.md) | happy | RA1 เพิ่ม 'ไมโครโฟน' โดยยังเลือก 'โปรเจกเตอร์' ไว้ ระบุเหตุผล 'บันทึกอุปกรณ์ที่ใช้จริง' แล้วกดบันทึก | ระบบรับคำขอ และแสดงข้อความ 'ส่งคำขอแก้ไขแล้ว รอผู้ดูแลห้องคนอื่นอนุมัติ' · อุปกรณ์เสริมของการจองยังเป็น 'โปรเจกเตอร์' รายการเดียวจนกว่าคำขอจะได้รับอนุมัติ |
+| [EX-mrr-177](../examples/EX-mrr-177.md) | [BR-mrr-002@v4](../rules/BR-mrr-002@v4.md) | happy | RA1 เพิ่ม 'ไมโครโฟน' โดยยังเลือก 'โปรเจกเตอร์' ไว้ ระบุเหตุผล 'บันทึกอุปกรณ์ที่ใช้จริง' แล้วกดบันทึก | ระบบบันทึกการแก้ไข และแสดงข้อความ 'บันทึกการแก้ไขสำเร็จ' · อุปกรณ์เสริมของการจองเป็น 'โปรเจกเตอร์' และ 'ไมโครโฟน' · มีร่องรอยการแก้แทนพร้อมเหตุผล · ไม่ส่ง Email เพราะเวลาไม่เปลี่ยน |
+| [EX-mrr-178](../examples/EX-mrr-178.md) | [BR-mrr-002@v4](../rules/BR-mrr-002@v4.md) | exception | RA1 ส่งคำสั่งแก้แทนผู้จองที่เพิ่ม 'โปรเจกเตอร์' กลับเข้ามา พร้อมเหตุผล (ฟอร์มแก้ไขไม่แสดงตัวเลือกนี้แล้ว) | ระบบไม่บันทึกการแก้ไข และแสดงข้อความ 'ไม่พบอุปกรณ์เสริมบางรายการ' · การจองยังไม่มี 'โปรเจกเตอร์' · ไม่มีร่องรอยใหม่ |
 
 ## 🛑 การ์ดแดง
 

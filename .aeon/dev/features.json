@@ -2792,7 +2792,7 @@
           "hash": "sha256:39d0eaadbe16eec626276850c346688955b7034fcac768fc19ed7adb53a6c715"
         }
       ],
-      "status": "draft",
+      "status": "validated",
       "build": {
         "iterations": 1,
         "proof": [
@@ -2860,11 +2860,36 @@
             "cmd": "cd docker && docker compose up -d; cd ../test && npx playwright test --project=chromium",
             "result": "E2E [real] against the local stack (images built after the last application change): 183 passed, 1 skipped (nfr-005 touch-only check) of 184 · 4.2m · exit 0",
             "at": "2026-11-24"
+          },
+          {
+            "cmd": "powershell -NoProfile -File scripts/dev-test.ps1 -App frontend-web -Filter FE-mrr-007 (before the fix, new cases added)",
+            "result": "red: 1 failed (deciding the last booking on page 2), 25 passed, 348 skipped (374)",
+            "at": "2026-12-01"
+          },
+          {
+            "cmd": "powershell -NoProfile -File scripts/dev-test.ps1 -App frontend-web -Filter AC-mrr-146, AC-mrr-172, AC-mrr-175 (negative check: temporary edit hiding the api words on 409 and 503 and the notice on reject)",
+            "result": "red: each filter 1 failed, 373 skipped (374) · source restored",
+            "at": "2026-12-01"
+          },
+          {
+            "cmd": "powershell -NoProfile -File scripts/dev-build.ps1 -App frontend-web",
+            "result": "tsc --noEmit && vite build · built in 1.04s · exit 0",
+            "at": "2026-12-01"
+          },
+          {
+            "cmd": "powershell -NoProfile -File scripts/dev-test.ps1 -App frontend-web -Filter FE-mrr-007",
+            "result": "Test Files 1 passed | 21 skipped (22) · Tests 26 passed | 348 skipped (374)",
+            "at": "2026-12-01"
+          },
+          {
+            "cmd": "powershell -NoProfile -File scripts/dev-test.ps1 -App frontend-web",
+            "result": "Test Files 22 passed (22) · Tests 374 passed (374)",
+            "at": "2026-12-01"
           }
         ],
         "last_error": null,
         "recorded_by": "Noppasorn",
-        "recorded_at": "2026-11-24"
+        "recorded_at": "2026-12-01"
       },
       "manifest": {
         "files": [
@@ -3000,7 +3025,8 @@
         "8006e803558d916ad655f3128531c5ca241e9144",
         "23677ebb23d69e35cda020762a394e79c3c18578",
         "7951e54",
-        "54aa96a785cd6f0e553fe65bec1d7d5b65f1e056"
+        "54aa96a785cd6f0e553fe65bec1d7d5b65f1e056",
+        "335a99f"
       ]
     },
     {
@@ -3467,7 +3493,9 @@
         "AC-mrr-125",
         "AC-mrr-137",
         "AC-mrr-141",
-        "AC-mrr-145"
+        "AC-mrr-145",
+        "AC-mrr-177",
+        "AC-mrr-178"
       ],
       "traces_up": [
         {
@@ -3533,9 +3561,21 @@
         {
           "ref": "AC-mrr-145",
           "hash": "sha256:988b65284812917bf4737a9e95608a55ad39f5f2b33a156205571459dabd1953"
+        },
+        {
+          "ref": "AC-mrr-177",
+          "hash": "sha256:77f354a8f36f7e5ebbcac42f93368dfa2f9f69cb6ca6415a3ca682b1bb70bef4"
+        },
+        {
+          "ref": "AC-mrr-178",
+          "hash": "sha256:f522aa777d4e4eaae59a3ec17feb3eab582a50bf538a4ed5e4372f3062f1ba43"
+        },
+        {
+          "ref": "ENT-009",
+          "hash": "sha256:1121e1190f442bfe5220a5afeb3086b14b1c9ac13b45e18b8e63ef48774b0fb9"
         }
       ],
-      "status": "draft",
+      "status": "validated",
       "build": {
         "iterations": 1,
         "proof": [
@@ -3588,11 +3628,36 @@
             "cmd": "cd docker && docker compose up -d; cd ../test && npx playwright test --project=chromium",
             "result": "E2E [real] against the local stack (images built after the last application change): 183 passed, 1 skipped (nfr-005 touch-only check) of 184 · 4.2m · exit 0",
             "at": "2026-11-24"
+          },
+          {
+            "cmd": "powershell -NoProfile -File scripts/dev-build.ps1 -App api",
+            "result": "tsc -p tsconfig.build.json · exit 0",
+            "at": "2026-12-01"
+          },
+          {
+            "cmd": "powershell -NoProfile -File scripts/dev-test.ps1 -App api -Filter FE-mrr-030",
+            "result": "booking-admin.spec.ts · booking-admin.http.spec.ts PASS · Test Suites: 38 skipped, 2 passed, 2 of 40 total · Tests: 532 skipped, 59 passed, 591 total · exit 0 (includes AC-mrr-177, 178 over HTTP and the new AC-mrr-137, 145 at the service)",
+            "at": "2026-12-01"
+          },
+          {
+            "cmd": "powershell -NoProfile -File scripts/dev-test.ps1 -App api",
+            "result": "Test Suites: 40 passed, 40 total · Tests: 591 passed, 591 total · exit 0",
+            "at": "2026-12-01"
+          },
+          {
+            "cmd": "cd apps/api && npx jest booking-admin.spec -t \"AC-mrr-137|AC-mrr-145\", each time with one temporary fault in the source, restored after",
+            "result": "negative checks, each 1 failed as expected: AC-137 with inactive attendees mailed · AC-137 with an inactive booker mailed · AC-145 with a refused mail swallowed (both criteria passed on the unchanged source). AC-177 and AC-178 had theirs earlier today (cad27d5), each 1 failed",
+            "at": "2026-12-01"
+          },
+          {
+            "cmd": "cd docker && docker compose up -d; cd ../test && npx playwright test --project=chromium -g \"TC-NTF-UI010-101|TC-AUD-UI010-111|TC-NTF-UI010-103|TC-APR-UI010-115|TC-APR-UI010-116\" --reporter=list",
+            "result": "5 passed (23.7s) · [real] against the local stack · images not rebuilt for this run: they were built earlier on 2026-12-01 from the working tree before commit cad27d5, whose content matches; no application source has changed since",
+            "at": "2026-12-01"
           }
         ],
         "last_error": null,
         "recorded_by": "Noppasorn",
-        "recorded_at": "2026-11-24"
+        "recorded_at": "2026-12-01"
       },
       "manifest": {
         "files": [
@@ -3637,7 +3702,9 @@
       "commits": [
         "2751393157eb21dbc994ddcb6eb6877bf550c90a",
         "7e6e2a5",
-        "54aa96a785cd6f0e553fe65bec1d7d5b65f1e056"
+        "54aa96a785cd6f0e553fe65bec1d7d5b65f1e056",
+        "cad27d5",
+        "63a9588"
       ]
     },
     {
@@ -3663,7 +3730,9 @@
         "AC-mrr-125",
         "AC-mrr-137",
         "AC-mrr-141",
-        "AC-mrr-145"
+        "AC-mrr-145",
+        "AC-mrr-177",
+        "AC-mrr-178"
       ],
       "traces_up": [
         {
@@ -3717,6 +3786,22 @@
         {
           "ref": "AC-mrr-145",
           "hash": "sha256:988b65284812917bf4737a9e95608a55ad39f5f2b33a156205571459dabd1953"
+        },
+        {
+          "ref": "AC-mrr-177",
+          "hash": "sha256:77f354a8f36f7e5ebbcac42f93368dfa2f9f69cb6ca6415a3ca682b1bb70bef4"
+        },
+        {
+          "ref": "AC-mrr-178",
+          "hash": "sha256:f522aa777d4e4eaae59a3ec17feb3eab582a50bf538a4ed5e4372f3062f1ba43"
+        },
+        {
+          "ref": "ENT-009",
+          "hash": "sha256:1121e1190f442bfe5220a5afeb3086b14b1c9ac13b45e18b8e63ef48774b0fb9"
+        },
+        {
+          "ref": "API-002",
+          "hash": "sha256:2fca112faaa0daad58cd0d3444a02e1b502b84e61f2312402d4e4bc2a1fa4ac9"
         }
       ],
       "status": "validated",
@@ -3782,22 +3867,90 @@
             "cmd": "cd docker && docker compose up -d; cd ../test && npx playwright test --project=chromium",
             "result": "E2E [real] against the local stack (images built after the last application change): 183 passed, 1 skipped (nfr-005 touch-only check) of 184 · 4.2m · exit 0",
             "at": "2026-11-24"
+          },
+          {
+            "cmd": "powershell -NoProfile -File scripts/dev-build.ps1 -App frontend-web",
+            "result": "vite build succeeded · exit 0",
+            "at": "2026-12-01"
+          },
+          {
+            "cmd": "powershell -NoProfile -File scripts/dev-test.ps1 -App frontend-web -Filter FE-mrr-009",
+            "result": "Test Files 2 passed | 20 skipped (22) · Tests 19 passed | 345 skipped (364) · exit 0 · the filter matches suite names, so the ADR-027 (on-behalf-equipment.test.tsx) and ADR-028 suites are covered by the full web run, not by this one",
+            "at": "2026-12-01"
+          },
+          {
+            "cmd": "powershell -NoProfile -File scripts/dev-test.ps1 -App frontend-web",
+            "result": "Test Files 22 passed (22) · Tests 364 passed (364) · exit 0 (includes AC-mrr-141, 177, 178 and the new web cases AC-mrr-137, 145)",
+            "at": "2026-12-01"
+          },
+          {
+            "cmd": "cd apps/web && npx vitest run on-behalf.test -t \"AC-mrr-137|AC-mrr-145\", each time with one temporary fault in ManageBookingPage.tsx, restored after",
+            "result": "both criteria passed on the unchanged page; negative checks, each 1 failed as expected: AC-137 with the cancel answer's words dropped · AC-145 with the api's words replaced",
+            "at": "2026-12-01"
+          },
+          {
+            "cmd": "cd docker && docker compose up -d --build; cd ../test && npx playwright test --project=chromium --reporter=list",
+            "result": "250 passed, 1 skipped, 0 failed (6.9m) · [real] except the cases labelled [stub] · images built from the working tree that holds the test changes not yet committed (application source = commit 6ec30ec) · test/results.json is not this run",
+            "at": "2026-12-01"
+          },
+          {
+            "cmd": "skill frontend-design, with [stub] screenshots and measurements of UI-mrr-010 and 011 at 1280 and 375 wide (the browser answered the api)",
+            "result": "found in 6ec30ec: the mail words sat 26px under their field and 2px above the equipment heading, and were not tied to the box (F1, F2) · cad27d5 and 6ec30ec were written without this skill; the check came after them",
+            "at": "2026-12-01"
+          },
+          {
+            "cmd": "cd apps/web && npx vitest run on-behalf.test -t \"mail words are part\"  (before the fix)",
+            "result": "1 failed as expected: the words were not inside the end-time field",
+            "at": "2026-12-01"
+          },
+          {
+            "cmd": "powershell -NoProfile -File scripts/dev-build.ps1 -App frontend-web",
+            "result": "vite build succeeded · exit 0 (after the F1/F2 fix)",
+            "at": "2026-12-01"
+          },
+          {
+            "cmd": "powershell -NoProfile -File scripts/dev-test.ps1 -App frontend-web -Filter FE-mrr-009",
+            "result": "Test Files 2 passed | 20 skipped (22) · Tests 19 passed | 346 skipped (365) · exit 0",
+            "at": "2026-12-01"
+          },
+          {
+            "cmd": "powershell -NoProfile -File scripts/dev-test.ps1 -App frontend-web",
+            "result": "Test Files 22 passed (22) · Tests 365 passed (365) · exit 0",
+            "at": "2026-12-01"
+          },
+          {
+            "cmd": "the same [stub] screenshots and measurements again, images rebuilt",
+            "result": "words inside the field and in its accessible description, with and without the error · 24px to the equipment field · no sideways page overflow at either width",
+            "at": "2026-12-01"
+          },
+          {
+            "cmd": "cd docker && docker compose up -d --build; cd ../test && npx playwright test --project=chromium --reporter=list",
+            "result": "250 passed, 1 skipped, 0 failed (7.3m) · [real] except the cases labelled [stub] · images built from the working tree with the F1/F2 fix before it was committed · test/results.json is not this run",
+            "at": "2026-12-01"
           }
         ],
         "last_error": null,
         "recorded_by": "Noppasorn",
-        "recorded_at": "2026-11-24"
+        "recorded_at": "2026-12-01"
       },
       "manifest": {
         "files": [
           "apps/web/src/features/booking/ManageBookingPage.tsx",
           "apps/web/src/__tests__/on-behalf.test.tsx",
           "apps/web/src/__tests__/booking-adjustment.test.tsx",
-          "apps/web/src/shared/me.ts"
+          "apps/web/src/shared/me.ts",
+          "apps/web/src/features/booking/fields.tsx",
+          "apps/web/src/__tests__/on-behalf-equipment.test.tsx",
+          "apps/web/src/shared/FormattedInput.tsx"
         ],
         "unit_tests": [
           {
             "file": "apps/web/src/__tests__/on-behalf.test.tsx",
+            "calc_ref": null,
+            "gd_ref": null
+          },
+          {
+            "file": "apps/web/src/__tests__/on-behalf-equipment.test.tsx",
             "calc_ref": null,
             "gd_ref": null
           }
@@ -3818,6 +3971,26 @@
             "kind": "field",
             "dd_ref": null,
             "testid": "ui-mrr-010-ent-007-status",
+            "binding": null,
+            "validation_refs": [],
+            "depends_on": null,
+            "roles": []
+          },
+          {
+            "id": "end",
+            "kind": "field",
+            "dd_ref": null,
+            "testid": "ui-mrr-010-ent-007-end-at",
+            "binding": null,
+            "validation_refs": [],
+            "depends_on": null,
+            "roles": []
+          },
+          {
+            "id": "equipment",
+            "kind": "field",
+            "dd_ref": null,
+            "testid": "ui-mrr-010-ent-009-facility",
             "binding": null,
             "validation_refs": [],
             "depends_on": null,
@@ -3864,7 +4037,13 @@
             "roles": []
           }
         ],
-        "apis": []
+        "apis": [
+          {
+            "api_ref": "API-002",
+            "route": "GET /facilities?active=true",
+            "file": "apps/web/src/features/booking/ManageBookingPage.tsx"
+          }
+        ]
       },
       "commits": [
         "5b7c34104ffdc7ce0c11ef8e9e4452a1b7a34878",
@@ -3872,35 +4051,52 @@
         "bb452ab09edab18c73aee2007242b863ec9d1039",
         "fed2014fedfa6cc91f32628d66aa14922a631258",
         "a3b69ba",
-        "54aa96a785cd6f0e553fe65bec1d7d5b65f1e056"
+        "54aa96a785cd6f0e553fe65bec1d7d5b65f1e056",
+        "cad27d5",
+        "95ee830"
       ],
       "review": {
-        "at": "2026-10-21",
+        "at": "2026-12-01",
         "by": "Noppasorn",
         "passes": {
-          "bugs": "pass",
+          "bugs": "concerns",
           "security": "pass",
-          "compliance": "pass"
+          "compliance": "concerns"
         },
         "findings": [
           {
             "severity": "important",
-            "text_th": "UI-mrr-010 สถานะ unauthorized ประกาศว่า System Administrator เห็นเฉพาะร่องรอย ปุ่มคำสั่งไม่แสดง แต่ ManageBookingPage ตัดสินการแสดงปุ่ม แก้แทนผู้จอง · ยกเลิกแทนผู้จอง จากสถานะและเวลาของการจองเท่านั้น ไม่ดูบทบาท ขณะที่ API-007 ให้ SYSTEM_ADMINISTRATOR อ่านการจองได้ (SEES_ALL ใน booking-edit.service.ts) ⇒ System Administrator ที่เปิดหน้านี้ระหว่างประชุมจะเห็นสองปุ่มนี้ กดแล้ว API ปฏิเสธ (assertRoomAdministrator) — สิทธิ์ยังปลอดภัยที่ API แต่หน้าจอไม่ตรงสเปก และไม่มีเทสของบทบาทนี้ (รูปเดียวกับปุ่ม เปลี่ยนผลการอนุมัติ ของ FE-mrr-008 ที่มีอยู่ก่อน)",
+            "text_th": "AC-mrr-141 ทำบนหน้าจอไม่ได้ (review ก่อนหน้า 2026-12-01) — แก้แล้ว: ADR-028 / ADR-029 ประกาศช่องเวลาสิ้นสุด และ 6ec30ec สร้างช่องนั้น · มีเทส web และ E2E TC-APR-UI010-117 (E2E ไม่ครอบผู้เข้าร่วมบัญชีไม่ active)",
+            "resolved": true
+          },
+          {
+            "severity": "important",
+            "text_th": "ข้อความเรื่อง Email ของช่องเวลาสิ้นสุดดูเป็นของช่องอุปกรณ์เสริม และไม่ได้อ่านพร้อมช่อง (6ec30ec · พบจาก skill frontend-design) — แก้แล้ว: อยู่ในช่องและใน aria-describedby มีเทสที่ล้มก่อนแก้",
             "resolved": true
           },
           {
             "severity": "minor",
-            "text_th": "meetingUnderWay / meetingEnded คำนวณจาก Date.now() ตอน render เท่านั้น — หน้าที่เปิดไว้ตั้งแต่ก่อนเวลาเริ่มจะไม่แสดงปุ่มจนกว่าจะโหลดใหม่ และหน้าที่เปิดค้างข้ามเวลาจบจะยังแสดงปุ่ม ยกเลิกแทนผู้จอง (API ปฏิเสธและหน้าแสดงข้อความของ API ตามเทส ⇒ ไม่เสียข้อมูล แค่ผู้ใช้สับสน)",
+            "text_th": "เมื่อ API ปฏิเสธ 'ไม่พบอุปกรณ์เสริมบางรายการ' เพราะรายการถูกปิดใช้หลังหน้าโหลดตัวเลือกแล้ว หน้าไม่อ่านตัวเลือกใหม่ รายการนั้นยังแสดงและติ๊กอยู่ ผู้ใช้ไม่รู้ว่ารายการไหน · ข้อมูลไม่เสีย (cad27d5)",
             "resolved": false
           },
           {
             "severity": "minor",
-            "text_th": "ถ้า API-035 ล้มด้วยเหตุอื่นที่ไม่ใช่ 401 (เช่น 500) ManageBookingPage ไม่ตั้งบทบาทและไม่แจ้งอะไร — Room Administrator เห็นการจองโดยไม่มีช่องเหตุผลและปุ่มคำสั่ง ไม่มีข้อความบอกเหตุ และปุ่ม โหลดใหม่ (ซึ่งแสดงเฉพาะเมื่อโหลดการจองล้ม) ก็ไม่ถาม /auth/me ซ้ำ ต้องโหลดทั้งหน้าใหม่ · ปลอดภัยเพราะค่าเริ่มต้นคือไม่ให้สิทธิ์ แต่สถานะ error ของ UI-mrr-010 ประกาศว่าให้แจ้งเหตุ (มาจาก e653e54 · FE-mrr-008 ใช้โค้ดเดียวกัน)",
-            "resolved": true
+            "text_th": "meetingUnderWay / meetingEnded คำนวณจาก Date.now() ตอน render เท่านั้น หน้าที่เปิดค้างข้ามเวลาจบยังแสดงช่องเวลาสิ้นสุด ถ้าแก้เวลาแล้วกด หน้าจะส่ง endAt และ API จะเก็บเป็นคำขอแก้ไขที่เปลี่ยนเวลา ทั้งที่ design ให้ช่องนี้ใช้เฉพาะระหว่างประชุม · ข้อความตอบของ API บอกว่าเป็นคำขอ และต้องมีผู้ดูแลอีกคนอนุมัติ · ต่อจากข้อเดิมที่ยอมรับตาม GAP-mrr-022 ซึ่งยอมรับตอนที่ยังไม่มีช่องแก้เวลา (6ec30ec)",
+            "resolved": false
           },
           {
             "severity": "minor",
-            "text_th": "เมื่อ API-035 ล้ม (bb452ab) หน้าใช้ข้อความ โหลดการจองไม่สำเร็จ ซึ่งเป็นของการอ่านการจอง ทั้งที่การจองโหลดสำเร็จและเห็นอยู่บนหน้าแล้ว — ผู้ใช้อาจงงว่าอะไรล้ม · ตั้งใจไม่คิดข้อความใหม่เพราะสถานะ error ของ UI-mrr-010 ไม่ได้ประกาศถ้อยคำสำหรับกรณีนี้ · ถ้าต้องการถ้อยคำที่ตรงกว่า ต้องให้ design เพิ่มลงใน screens.json ก่อน",
+            "text_th": "แถวของตารางร่องรอย (AuditTrail.tsx ใช้ testid ui-mrr-010-ent-010-* ซ้ำทุกแถว) ไม่พิมพ์ data-row-key และ manifest ไม่มี row_key (gate 126) · มีมาก่อน cad27d5 · ไฟล์นี้อยู่กับหน่วยร่องรอยด้วย",
+            "resolved": false
+          },
+          {
+            "severity": "minor",
+            "text_th": "บันทึกแล้วมี error ที่ช่อง focus ยังอยู่ที่ปุ่ม ไม่ย้ายไปช่องที่ผิด (วัดเฉพาะช่องเวลาสิ้นสุด) · ช่องเหตุผลใช้รูปแบบเดียวกันมาก่อน",
+            "resolved": false
+          },
+          {
+            "severity": "minor",
+            "text_th": "'ไม่พบอุปกรณ์เสริมบางรายการ' ขึ้นเป็นแถบเหนือฟอร์ม ไม่ได้อยู่ที่ช่องอุปกรณ์เสริมแบบ UI-mrr-008 บนจอแคบอาจอยู่นอกจอ (อ่านจากโค้ด ไม่ได้จำลอง · cad27d5)",
             "resolved": false
           }
         ]
@@ -4099,7 +4295,7 @@
           "hash": "sha256:3c9f0dec1beeb64b6984937cc98c6926bc600fab3266dc0a1b375b871d71e05b"
         }
       ],
-      "status": "draft",
+      "status": "validated",
       "build": {
         "iterations": 1,
         "proof": [
@@ -4137,11 +4333,31 @@
             "cmd": "cd docker && docker compose up -d; cd ../test && npx playwright test --project=chromium",
             "result": "E2E [real] against the local stack (images built after the last application change): 183 passed, 1 skipped (nfr-005 touch-only check) of 184 · 4.2m · exit 0",
             "at": "2026-11-24"
+          },
+          {
+            "cmd": "powershell -NoProfile -File scripts/dev-build.ps1 -App frontend-web",
+            "result": "tsc --noEmit && vite build · built in 902ms · exit 0",
+            "at": "2026-12-01"
+          },
+          {
+            "cmd": "powershell -NoProfile -File scripts/dev-test.ps1 -App frontend-web -Filter FE-mrr-010",
+            "result": "Test Files 1 passed | 21 skipped (22) · Tests 15 passed | 352 skipped (367)",
+            "at": "2026-12-01"
+          },
+          {
+            "cmd": "powershell -NoProfile -File scripts/dev-test.ps1 -App frontend-web -Filter AC-mrr-164 (negative check: temporary edit leaving equipment out of a request)",
+            "result": "red: 2 failed, 365 skipped (367) · source restored",
+            "at": "2026-12-01"
+          },
+          {
+            "cmd": "powershell -NoProfile -File scripts/dev-test.ps1 -App frontend-web",
+            "result": "Test Files 22 passed (22) · Tests 367 passed (367)",
+            "at": "2026-12-01"
           }
         ],
         "last_error": null,
         "recorded_by": "Noppasorn",
-        "recorded_at": "2026-11-24"
+        "recorded_at": "2026-12-01"
       },
       "manifest": {
         "files": [
@@ -4188,6 +4404,16 @@
             "roles": []
           },
           {
+            "id": "equipment",
+            "kind": "field",
+            "dd_ref": null,
+            "testid": "ui-mrr-010-ent-009-facility",
+            "binding": null,
+            "validation_refs": [],
+            "depends_on": null,
+            "roles": []
+          },
+          {
             "id": "reason",
             "kind": "field",
             "dd_ref": null,
@@ -4222,7 +4448,8 @@
       },
       "commits": [
         "5c1c5f33a5cbd6da9f39024be91be76776141bf3",
-        "54aa96a785cd6f0e553fe65bec1d7d5b65f1e056"
+        "54aa96a785cd6f0e553fe65bec1d7d5b65f1e056",
+        "8ef478f"
       ]
     },
     {
@@ -4265,7 +4492,7 @@
         },
         {
           "ref": "API-017",
-          "hash": "sha256:0c219e62c41b712850c794d6ff42a58f03040d9cf683e989bb24bb50501c158c"
+          "hash": "sha256:36a3e5fbe403eeb9946c5acad397a3f37e0c984ce6da882417a610689ed49b94"
         },
         {
           "ref": "API-018",
@@ -4378,11 +4605,31 @@
             "cmd": "powershell -NoProfile -File scripts/dev-test.ps1 -App api",
             "result": "Test Suites: 40 passed, 40 total · Tests: 578 passed, 578 total · exit 0",
             "at": "2026-11-30"
+          },
+          {
+            "cmd": "powershell -NoProfile -File scripts/dev-build.ps1 -App api",
+            "result": "tsc -p tsconfig.build.json · exit 0",
+            "at": "2026-12-01"
+          },
+          {
+            "cmd": "powershell -NoProfile -File scripts/dev-test.ps1 -App api -Filter AC-mrr-148 (negative check: temporary edit making approve send one mail)",
+            "result": "red: 1 failed, 591 skipped, 592 total · source restored",
+            "at": "2026-12-01"
+          },
+          {
+            "cmd": "powershell -NoProfile -File scripts/dev-test.ps1 -App api -Filter FE-mrr-032",
+            "result": "Test Suites: 38 skipped, 2 passed, 2 of 40 total · Tests: 562 skipped, 30 passed, 592 total",
+            "at": "2026-12-01"
+          },
+          {
+            "cmd": "powershell -NoProfile -File scripts/dev-test.ps1 -App api",
+            "result": "Test Suites: 40 passed, 40 total · Tests: 592 passed, 592 total",
+            "at": "2026-12-01"
           }
         ],
         "last_error": null,
         "recorded_by": "Noppasorn",
-        "recorded_at": "2026-11-30"
+        "recorded_at": "2026-12-01"
       },
       "manifest": {
         "files": [
@@ -4428,7 +4675,9 @@
         "d353044f1919289b2bed00bae86cf0911d2f28a6",
         "b82dfb2021efc377ead10475049da3bf0739a00d",
         "54aa96a785cd6f0e553fe65bec1d7d5b65f1e056",
-        "7ed63dd26d812d82cdbc2633315eb84408620c80"
+        "7ed63dd26d812d82cdbc2633315eb84408620c80",
+        "cad27d5",
+        "227bfe6"
       ]
     },
     {
@@ -4489,7 +4738,7 @@
           "hash": "sha256:86394f6552e232a11c42aa0791fddf2bf0d6867cfbab2ba151d84550eacf63f7"
         }
       ],
-      "status": "draft",
+      "status": "validated",
       "build": {
         "iterations": 1,
         "proof": [
@@ -4527,11 +4776,56 @@
             "cmd": "cd docker && docker compose up -d; cd ../test && npx playwright test --project=chromium",
             "result": "E2E [real] against the local stack (images built after the last application change): 183 passed, 1 skipped (nfr-005 touch-only check) of 184 · 4.2m · exit 0",
             "at": "2026-11-24"
+          },
+          {
+            "cmd": "powershell -NoProfile -File scripts/dev-test.ps1 -App frontend-web -Filter AC-mrr-143 (negative check: temporary edit hiding the api words on a 400)",
+            "result": "red: 1 failed, 368 skipped (369) · source restored",
+            "at": "2026-12-01"
+          },
+          {
+            "cmd": "powershell -NoProfile -File scripts/dev-test.ps1 -App frontend-web -Filter AC-mrr-161 (same negative check)",
+            "result": "red: 1 failed, 368 skipped (369) · source restored",
+            "at": "2026-12-01"
+          },
+          {
+            "cmd": "powershell -NoProfile -File scripts/dev-build.ps1 -App frontend-web",
+            "result": "tsc --noEmit && vite build · built in 944ms · exit 0",
+            "at": "2026-12-01"
+          },
+          {
+            "cmd": "powershell -NoProfile -File scripts/dev-test.ps1 -App frontend-web -Filter FE-mrr-011",
+            "result": "Test Files 1 passed | 21 skipped (22) · Tests 22 passed | 347 skipped (369)",
+            "at": "2026-12-01"
+          },
+          {
+            "cmd": "powershell -NoProfile -File scripts/dev-test.ps1 -App frontend-web",
+            "result": "Test Files 22 passed (22) · Tests 369 passed (369)",
+            "at": "2026-12-01"
+          },
+          {
+            "cmd": "powershell -NoProfile -File scripts/dev-test.ps1 -App frontend-web -Filter \"deciding the last request\" (before the fix)",
+            "result": "red: 1 failed, 369 skipped (370)",
+            "at": "2026-12-01"
+          },
+          {
+            "cmd": "powershell -NoProfile -File scripts/dev-build.ps1 -App frontend-web",
+            "result": "tsc --noEmit && vite build · built in 907ms · exit 0",
+            "at": "2026-12-01"
+          },
+          {
+            "cmd": "powershell -NoProfile -File scripts/dev-test.ps1 -App frontend-web -Filter FE-mrr-011",
+            "result": "Test Files 1 passed | 21 skipped (22) · Tests 23 passed | 347 skipped (370)",
+            "at": "2026-12-01"
+          },
+          {
+            "cmd": "powershell -NoProfile -File scripts/dev-test.ps1 -App frontend-web",
+            "result": "Test Files 22 passed (22) · Tests 370 passed (370)",
+            "at": "2026-12-01"
           }
         ],
         "last_error": null,
         "recorded_by": "Noppasorn",
-        "recorded_at": "2026-11-24"
+        "recorded_at": "2026-12-01"
       },
       "manifest": {
         "files": [
@@ -4622,8 +4916,57 @@
       },
       "commits": [
         "95cfcd01fa725bf2bd1e64491f8c57d8cd5ad08f",
-        "54aa96a785cd6f0e553fe65bec1d7d5b65f1e056"
-      ]
+        "54aa96a785cd6f0e553fe65bec1d7d5b65f1e056",
+        "cad27d5",
+        "6ac03e6",
+        "1ade9fc"
+      ],
+      "review": {
+        "at": "2026-12-01",
+        "by": "Noppasorn",
+        "passes": {
+          "bugs": "concerns",
+          "security": "pass",
+          "compliance": "concerns"
+        },
+        "findings": [
+          {
+            "severity": "important",
+            "text_th": "อนุมัติหรือปฏิเสธรายการสุดท้ายของหน้า 2 (ทั้งหมด 21 รายการ) แล้วหน้าจออ่านหน้า 2 ซ้ำ ซึ่งว่าง: เหลือแค่หัวตาราง ไม่มี \"หน้าก่อน\" (Pager ซ่อนเมื่อเหลือหน้าเดียว) และไม่มี \"ไม่มีคำขอแก้ไข\" ทั้งที่ยังมีคำขอรออยู่ 20 รายการ · จำลองได้ด้วยเทสชั่วคราวใน review นี้ (ไม่ได้เก็บไว้) · AdjustmentRequestsPage.tsx (95cfcd0) · แก้แล้วใน 1ade9fc มีเทสที่ล้มก่อนแก้",
+            "resolved": true
+          },
+          {
+            "severity": "important",
+            "text_th": "F5 (QA §B35) กว้าง 375: คอลัมน์ \"ค่าที่ขอเปลี่ยน\" อยู่นอกจอ ขณะที่ปุ่ม \"อนุมัติคำขอ\" มองเห็น จึงกดอนุมัติได้โดยยังไม่เห็นค่าที่ขอ ต้องเลื่อนตารางด้านข้าง · อิงภาพ [stub] ใน §B35 ไม่ได้วัดซ้ำในรอบนี้ · TBD ให้ design ตัดสินวิธีแสดงบนมือถือ และว่าการเลื่อนเฉพาะตารางขัด NFR-mrr-005 (360px ไม่มีการเลื่อนแนวนอน) หรือไม่",
+            "resolved": false
+          },
+          {
+            "severity": "minor",
+            "text_th": "อนุมัติแล้วได้ 409 \"คำขอแก้ไขนี้ไม่ได้รออนุมัติแล้ว\" หน้าไม่อ่านรายการใหม่ คำขอที่ตัดสินไปแล้วยังแสดงเป็น \"รออนุมัติ\" และปุ่มยังกดได้ (อ่านจากโค้ด)",
+            "resolved": false
+          },
+          {
+            "severity": "minor",
+            "text_th": "ข้อความ error ของการตัดสินไม่ถูกล้างเมื่อเปลี่ยนหน้า จึงค้างอยู่เหนือรายการของอีกหน้า (อ่านจากโค้ด)",
+            "resolved": false
+          },
+          {
+            "severity": "minor",
+            "text_th": "คำขอที่เปลี่ยนผู้เข้าร่วมแสดงแค่จำนวนคน ผู้อนุมัติไม่เห็นว่าเป็นใคร ขณะที่ UI-mrr-011 เขียนว่า \"ฟิลด์และค่าใหม่\" · API-017 ส่งแค่ id และ UI-mrr-010 ไม่มีช่องผู้เข้าร่วม · TBD ฝั่ง design",
+            "resolved": false
+          },
+          {
+            "severity": "minor",
+            "text_th": "?page= ที่ไม่ใช่จำนวนเต็มบวก เช่น -1 หรือ 1.5 ถูกส่งต่อให้ API ซึ่งตอบ 400 หน้าแสดง \"โหลดคำขอแก้ไขไม่สำเร็จ\" และ \"โหลดใหม่\" ก็ได้ผลเดิม (อ่านจากโค้ด)",
+            "resolved": false
+          },
+          {
+            "severity": "minor",
+            "text_th": "5 ฟิลด์ที่วาดซ้ำทุกแถวใช้ testid เดียวกัน แถวไม่พิมพ์ data-row-key และ manifest ไม่มี row_key (gate 126) · มีมาตั้งแต่ 95cfcd0",
+            "resolved": false
+          }
+        ]
+      }
     },
     {
       "id": "FE-mrr-033",
@@ -8066,7 +8409,7 @@
           "hash": "sha256:2410beace2a7dfc980ed48bd16736acb26a106367b448cdac17435502b8732e8"
         }
       ],
-      "status": "draft",
+      "status": "validated",
       "build": {
         "iterations": 1,
         "proof": [
@@ -8084,11 +8427,36 @@
             "cmd": "powershell -File scripts/dev-test.ps1 -App api",
             "result": "Test Suites: 38 passed, 38 total · Tests: 464 passed, 464 total · exit 0",
             "at": "2026-11-17"
+          },
+          {
+            "cmd": "powershell -NoProfile -File scripts/dev-test.ps1 -App api -Filter \"mails nobody|AC-mrr-168|AC-mrr-171\" (negative check: temporary edit making archive send one mail)",
+            "result": "red: 2 failed, 2 passed, 590 skipped, 594 total · source restored",
+            "at": "2026-12-01"
+          },
+          {
+            "cmd": "powershell -NoProfile -File scripts/dev-test.ps1 -App api -Filter \"mails nobody|AC-mrr-168|AC-mrr-171\" (negative check: temporary edit cancelling the room bookings on archive)",
+            "result": "red: 2 failed, 2 passed, 590 skipped, 594 total · source restored",
+            "at": "2026-12-01"
+          },
+          {
+            "cmd": "powershell -NoProfile -File scripts/dev-build.ps1 -App api",
+            "result": "tsc -p tsconfig.build.json · exit 0",
+            "at": "2026-12-01"
+          },
+          {
+            "cmd": "powershell -NoProfile -File scripts/dev-test.ps1 -App api -Filter FE-mrr-043",
+            "result": "Test Suites: 39 skipped, 1 passed, 1 of 40 total · Tests: 582 skipped, 12 passed, 594 total",
+            "at": "2026-12-01"
+          },
+          {
+            "cmd": "powershell -NoProfile -File scripts/dev-test.ps1 -App api",
+            "result": "Test Suites: 40 passed, 40 total · Tests: 594 passed, 594 total",
+            "at": "2026-12-01"
           }
         ],
         "last_error": null,
         "recorded_by": "Noppasorn",
-        "recorded_at": "2026-11-17"
+        "recorded_at": "2026-12-01"
       },
       "manifest": {
         "files": [
@@ -8113,7 +8481,8 @@
         ]
       },
       "commits": [
-        "1a5f8a02caa957fa8ef42ce06813cb56cec80c30"
+        "1a5f8a02caa957fa8ef42ce06813cb56cec80c30",
+        "aea7776"
       ]
     },
     {
@@ -8169,7 +8538,7 @@
           "hash": "sha256:2410beace2a7dfc980ed48bd16736acb26a106367b448cdac17435502b8732e8"
         }
       ],
-      "status": "draft",
+      "status": "validated",
       "build": {
         "iterations": 1,
         "proof": [
@@ -8187,11 +8556,36 @@
             "cmd": "powershell -File scripts/dev-test.ps1 -App frontend-web",
             "result": "Test Files 19 passed (19) · Tests 292 passed (292) · exit 0",
             "at": "2026-11-17"
+          },
+          {
+            "cmd": "powershell -NoProfile -File scripts/dev-test.ps1 -App frontend-web -Filter FE-mrr-044 (before the fix, new cases added)",
+            "result": "red: 1 failed (deleting the last room on page 2), 9 passed, 366 skipped (376)",
+            "at": "2026-12-01"
+          },
+          {
+            "cmd": "powershell -NoProfile -File scripts/dev-test.ps1 -App frontend-web -Filter AC-mrr-167 (negative check: temporary edit changing the confirm words)",
+            "result": "red: 1 failed, 375 skipped (376) · source restored",
+            "at": "2026-12-01"
+          },
+          {
+            "cmd": "powershell -NoProfile -File scripts/dev-build.ps1 -App frontend-web",
+            "result": "tsc --noEmit && vite build · built in 932ms · exit 0",
+            "at": "2026-12-01"
+          },
+          {
+            "cmd": "powershell -NoProfile -File scripts/dev-test.ps1 -App frontend-web -Filter FE-mrr-044",
+            "result": "Test Files 2 passed | 20 skipped (22) · Tests 10 passed | 366 skipped (376)",
+            "at": "2026-12-01"
+          },
+          {
+            "cmd": "powershell -NoProfile -File scripts/dev-test.ps1 -App frontend-web",
+            "result": "Test Files 22 passed (22) · Tests 376 passed (376)",
+            "at": "2026-12-01"
           }
         ],
         "last_error": null,
         "recorded_by": "Noppasorn",
-        "recorded_at": "2026-11-17"
+        "recorded_at": "2026-12-01"
       },
       "manifest": {
         "files": [
@@ -8227,7 +8621,8 @@
         ]
       },
       "commits": [
-        "e064c145749d0a14c12769996d94da97bee0bbcf"
+        "e064c145749d0a14c12769996d94da97bee0bbcf",
+        "1347d32"
       ]
     },
     {
@@ -8818,13 +9213,11 @@
       "question_th": "BR-mrr-002@v4 กำหนดกติกาอุปกรณ์เสริมเมื่อแก้การจอง แต่ตัวอย่างของ CHG-mrr-009 / CHG-mrr-010 ไม่มีข้อไหนเป็นกรณี Room Administrator แก้แทนผู้จองระหว่างประชุม (UC-mrr-009) จึงไม่มีเกณฑ์รับ · ขอตัวอย่าง 2 กรณี: (1) การจองมีอุปกรณ์เดิมที่ถูกปิดใช้แล้ว Room Administrator แก้แทนโดยคงอุปกรณ์นั้นไว้ บันทึกได้หรือไม่ และแสดงข้อความอะไร (2) Room Administrator เพิ่มอุปกรณ์ที่ปิดใช้ซึ่งไม่อยู่ในรายการเดิม (รวมการเพิ่มกลับหลังเอาออกแล้ว) ระบบตอบอย่างไร และแสดงข้อความอะไร",
       "found_at": "2026-11-30",
       "found_by": "/dev:plan",
-      "status": "open",
-      "answer_th": null,
-      "answered_in": null,
-      "closed_by": null,
-      "blocks": [
-        "FE-mrr-030"
-      ]
+      "status": "answered",
+      "answer_th": "req ออกตัวอย่าง 2 ข้อ: EX-mrr-177 คงอุปกรณ์เดิมที่ปิดใช้และเพิ่มรายการที่ใช้งานอยู่ บันทึกได้ แสดง 'บันทึกการแก้ไขสำเร็จ' · EX-mrr-178 เพิ่มอุปกรณ์ที่ปิดใช้ซึ่งไม่อยู่ในรายการเดิมแล้ว (รวมการเพิ่มกลับ) ไม่บันทึก แสดง 'ไม่พบอุปกรณ์เสริมบางรายการ'",
+      "answered_in": ".aeon/req/requirements.json",
+      "closed_by": "Noppasorn",
+      "blocks": []
     },
     {
       "id": "GAP-mrr-028",
@@ -8846,18 +9239,46 @@
       "question_th": "UI-mrr-010 ไม่ประกาศช่องอุปกรณ์เสริม และ edit-on-behalf บนหน้าจอส่งเฉพาะหัวข้อกับเหตุผล (API-014 รับ equipmentIds อยู่แล้ว) · คำตอบ T1R-Q1 เมื่อ 2026-12-01 (ตามที่ผู้ใช้แจ้ง): ผู้ใช้ต้องทำผ่านหน้าจอ ตาม EX-mrr-164 (หลังจบประชุม คงอุปกรณ์ที่ปิดใช้ เพิ่มอีกรายการ ระบุเหตุผล เป็นคำขอแก้ไข) และ EX-mrr-161 · ขอให้ design ประกาศ: (1) ช่องอุปกรณ์เสริมแสดงเมื่อใด (หลังจบประชุม และระหว่างประชุมหรือไม่ ซึ่งยังรอ req ตาม GAP-mrr-027) (2) ตัวเลือกที่แสดง รวมอุปกรณ์ที่ปิดใช้ซึ่งอยู่บนการจองเดิมหรือไม่ (3) ข้อความของช่องตอนไม่มีตัวเลือก กำลังโหลด และโหลดไม่สำเร็จ (4) UI-mrr-011 แสดงอุปกรณ์ที่ขอแก้ให้ผู้อนุมัติเห็นอย่างไร",
       "found_at": "2026-12-01",
       "found_by": "/dev:plan",
-      "status": "open",
-      "answer_th": null,
-      "answered_in": null,
-      "closed_by": null,
+      "status": "answered",
+      "answer_th": "ช่องอุปกรณ์เสริมบน UI-mrr-010 แสดงเมื่อช่องหัวข้อแก้ได้ (Room Administrator ระหว่างประชุมและหลังจบ) · รายการเดิมที่ปิดใช้แล้วยังแสดงและคงไว้ได้ รายการที่เพิ่มต้องใช้งานอยู่ · กำลังโหลด 'กำลังโหลดอุปกรณ์เสริม…' · โหลดไม่สำเร็จ 'โหลดอุปกรณ์เสริมไม่สำเร็จ แสดงเฉพาะรายการเดิมของการจอง' ไม่มีปุ่มโหลดใหม่ · ไม่มีตัวเลือก 'ไม่มีอุปกรณ์เสริมให้เลือก' · UI-mrr-011 แสดงชื่ออุปกรณ์ที่ขอ",
+      "answered_in": "UI-mrr-010",
+      "closed_by": "Noppasorn",
+      "blocks": []
+    },
+    {
+      "id": "GAP-mrr-030",
+      "to": "design",
+      "about": "UI-mrr-010",
+      "question_th": "UI-mrr-010 ประกาศช่องช่วงเวลาเป็น display และ edit-on-behalf บนหน้าจอจึงแก้ได้เฉพาะหัวข้อกับอุปกรณ์ แต่ AC-mrr-141 (UC-mrr-009 · ผูกกับ FE-mrr-009 หน่วยหน้าจอ) ให้ Room Administrator แก้แทนระหว่างประชุมโดยเลื่อนเวลาสิ้นสุดเป็น 11:30 พร้อมเหตุผล แล้วกดบันทึก · API-014 รับเวลาใหม่อยู่แล้ว · พบจาก /dev:review ของ FE-mrr-009 เมื่อ 2026-12-01 และผู้ใช้เลือกให้เปิดการ์ดถึง design · ขอให้ design ตัดสิน: (1) UI-mrr-010 ต้องมีช่องแก้เวลาหรือไม่ ถ้าไม่ AC-mrr-141 พิสูจน์ที่ API เท่านั้นใช่หรือไม่ (2) ถ้ามี แก้ได้เฉพาะเวลาสิ้นสุดหรือทั้งเวลาเริ่มและสิ้นสุด (3) แสดงเมื่อใด ระหว่างประชุมเท่านั้น หรือรวมคำขอแก้ไขหลังจบประชุม (4) ข้อความของช่องเมื่อเวลาไม่ถูกต้องหรือห้องไม่ว่าง และข้อความบอกว่าระบบจะส่ง Email เมื่อเวลาเปลี่ยน",
+      "found_at": "2026-12-01",
+      "found_by": "/dev:plan",
+      "status": "answered",
+      "answer_th": "เพิ่มช่องเวลาสิ้นสุดอย่างเดียวบน UI-mrr-010 แสดงเฉพาะระหว่างประชุม ค่าตั้งต้นเป็นเวลาสิ้นสุดเดิม ต้องหลังเวลาเริ่มและเป็นเวลาในอนาคต · ใต้ช่องแสดง 'เปลี่ยนเวลาแล้ว ระบบจะส่ง Email แจ้งผู้จองและผู้เข้าร่วมทุกคน' · ไม่แสดงในคำขอแก้ไขหลังจบประชุม",
+      "answered_in": "UI-mrr-010",
+      "closed_by": "Noppasorn",
+      "blocks": [
+        "FE-mrr-009"
+      ]
+    },
+    {
+      "id": "GAP-mrr-031",
+      "to": "design",
+      "about": "UI-mrr-010",
+      "question_th": "ADR-028 เพิ่มช่องเวลาสิ้นสุดบน UI-mrr-010 และกำหนดว่าต้องกรอก แต่ screens.json ไม่ได้ประกาศข้อความเมื่อช่องว่างหรือพิมพ์ไม่ตรงรูปแบบ วว/ดด/ปปปป HH:MM · โค้ด (6ec30ec) แสดง 'กรุณาระบุเวลาสิ้นสุด' ที่ช่องและไม่ส่งคำขอ ซึ่งเป็นถ้อยคำเดิมของแอปบน UI-mrr-008 · ผู้ใช้สั่งเมื่อ 2026-12-01 ให้ส่งต่อ design ประกาศ · ขอให้ design ระบุข้อความของกรณีช่องว่างและกรณีรูปแบบไม่ถูกต้อง",
+      "found_at": "2026-12-01",
+      "found_by": "/dev:plan",
+      "status": "answered",
+      "answer_th": "ช่องเวลาสิ้นสุดบน UI-mrr-010 เมื่อว่างหรือพิมพ์ไม่ตรงรูปแบบ แสดง 'กรุณาระบุเวลาสิ้นสุด' ที่ช่อง และไม่ส่งคำขอ ข้อความเดียวกันทั้งสองกรณี",
+      "answered_in": "UI-mrr-010",
+      "closed_by": "Noppasorn",
       "blocks": []
     }
   ],
   "rollup": {
     "features_total": 42,
     "by_status": {
-      "validated": 31,
-      "draft": 11
+      "validated": 37,
+      "draft": 5
     },
     "by_origin": {
       "new": 12,
@@ -8867,7 +9288,7 @@
       "frontend-web": 19,
       "api": 23
     },
-    "gaps_open": 2,
+    "gaps_open": 0,
     "ready_for_phase5": false
   },
   "deploy": {

@@ -86,12 +86,23 @@ describe('FE-mrr-011 adjustment requests page (UI-mrr-011)', () => {
     expect(await screen.findByTestId('ui-mrr-011-ent-011-proposed-changes')).toHaveTextContent('ช่วงเวลา: 18/10 10:00–11:30');
   });
 
+  it('ADR-027 equipment asked for reads as names, every one of them', async () => {
+    replies[LIST] = pageOf([row({
+      proposedChanges: { equipmentIds: ['p', 'm'] },
+      proposedEquipment: [{ id: 'p', name: 'โปรเจกเตอร์' }, { id: 'm', name: 'ไมโครโฟน' }],
+    })]);
+    open();
+
+    expect(await screen.findByTestId('ui-mrr-011-ent-011-proposed-changes')).toHaveTextContent('อุปกรณ์: โปรเจกเตอร์, ไมโครโฟน');
+  });
+
   it('overflow state — many asked-for values fold, and แสดงทั้งหมด opens the rest', async () => {
     replies[LIST] = pageOf([row({
       proposedChanges: {
         title: 'ประชุมวางแผน', startAt: '2026-10-18T02:00:00.000Z', endAt: '2026-10-18T04:00:00.000Z',
         attendeeIds: ['a', 'b', 'c'], equipmentIds: [],
       },
+      proposedEquipment: [],
     })]);
     open();
 
@@ -192,6 +203,32 @@ describe('FE-mrr-011 adjustment requests page (UI-mrr-011)', () => {
     expect(screen.queryByRole('alert')).not.toBeInTheDocument();
   });
 
+  // BR-mrr-002@v4 — what the request ADDS is checked when it is approved; the api answers 400 with its words.
+  it.each([
+    [
+      'AC-mrr-143 the request adds U3, inactive by now',
+      { proposedChanges: { attendeeIds: ['u2', 'u3'] } },
+      'attendeeIds', 'ไม่พบผู้เข้าร่วมบางคนในรายชื่อผู้ใช้', 'ผู้เข้าร่วม: 2 คน',
+    ],
+    [
+      'AC-mrr-161 the request adds ไมโครโฟน, retired by now',
+      { proposedChanges: { equipmentIds: ['m'] }, proposedEquipment: [{ id: 'm', name: 'ไมโครโฟน' }] },
+      'equipmentIds', 'ไม่พบอุปกรณ์เสริมบางรายการ', 'อุปกรณ์: ไมโครโฟน',
+    ],
+  ])('%s: RA2 presses อนุมัติคำขอ — the api words show, no success, the request still รออนุมัติ', async (_, asked, field, message, line) => {
+    replies[LIST] = pageOf([row(asked)]);
+    replies[`POST /adjustment-requests/${REQUEST}/approve`] = { status: 400, body: { message, field } };
+    open();
+
+    fireEvent.click(await screen.findByTestId('ui-mrr-011-approve'));
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(message);
+    expect(screen.queryByRole('status')).not.toBeInTheDocument();
+    expect(screen.getByTestId('ui-mrr-011-ent-011-proposed-changes')).toHaveTextContent(line);
+    expect(screen.getByTestId('ui-mrr-011-ent-011-status')).toHaveTextContent('รออนุมัติ');
+    expect(screen.getByTestId('ui-mrr-011-approve')).toBeEnabled();
+  });
+
   it('a decision with no reason from the api still says it did not happen', async () => {
     replies[`POST /adjustment-requests/${REQUEST}/reject`] = { status: 500 };
     open();
@@ -258,6 +295,25 @@ describe('FE-mrr-011 adjustment requests page (UI-mrr-011)', () => {
     open();
 
     expect(await screen.findByRole('heading', { level: 1, name: 'ขอรหัสเข้าสู่ระบบ' })).toBeInTheDocument();
+  });
+
+  it('overflow state — deciding the last request on page 2 goes back to page 1, the notice kept', async () => {
+    const SECOND = '/adjustment-requests?status=PENDING&page=2';
+    replies[LIST] = pageOf([row({ id: 'p1', reason: 'หน้าแรก' })], 1, 21);
+    replies[SECOND] = pageOf([row({ reason: 'หน้าสอง' })], 2, 21);
+    replies[`POST /adjustment-requests/${REQUEST}/approve`] = () => {
+      replies[LIST] = pageOf([row({ id: 'p1', reason: 'หน้าแรก' })], 1, 20);
+      replies[SECOND] = pageOf([], 2, 20);
+      return { status: 200, body: { message: 'อนุมัติคำขอแก้ไขสำเร็จ' } };
+    };
+    open();
+    fireEvent.click(await screen.findByRole('button', { name: 'หน้าถัดไป' }));
+    await screen.findByText('หน้าสอง');
+
+    fireEvent.click(screen.getByTestId('ui-mrr-011-approve'));
+
+    expect(await screen.findByText('หน้าแรก')).toBeInTheDocument();
+    expect(screen.getByRole('status')).toHaveTextContent('อนุมัติคำขอแก้ไขสำเร็จ');
   });
 
   it('overflow state — more than 20 pages through the api', async () => {

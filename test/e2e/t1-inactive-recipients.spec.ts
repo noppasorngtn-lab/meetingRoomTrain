@@ -353,7 +353,7 @@ test.describe('DEF-07 แก้การจองเมื่อมีผู้�
 
   test('[real] TC-APR-UI010-111 ระหว่างประชุม RA แก้แทน เลื่อนเวลาสิ้นสุด 30 นาทีพร้อมเหตุผล รายชื่อเดิมมีผู้ไม่ active → "บันทึกการแก้ไขสำเร็จ" · รายชื่อคงเดิม (EX-mrr-138 · BR-mrr-002@v2)', async () => {
     const t = token();
-    const slot = nearSlot();
+    const slot = nearSlot(undefined, 2); // เคสขยายเวลาสิ้นสุดอีก 30 นาที จึงกันชั่วโมงถัดไปด้วย
     const u3 = makeUser(`att.${t}`);
     const list = [world.users.u2.id, u3.id];
     const b = await book(clients.u1, 'open', slot, title(t), list);
@@ -455,7 +455,7 @@ test.describe('BR-mrr-007@v3 อนุมัติคำขอแก้ไขห
     const ra2 = await as('ra2');
     try {
       const t = token();
-      const slot = nearSlot();
+      const slot = nearSlot(undefined, 2); // เคสขยายเวลาสิ้นสุดอีก 30 นาที จึงกันชั่วโมงถัดไปด้วย
       const b = await book(clients.u1, 'open', slot, title(t), [world.users.u2.id]);
       await setClock(new Date(Date.parse(slot.endAt) + 60_000));
 

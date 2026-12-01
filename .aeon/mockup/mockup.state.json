@@ -157,9 +157,11 @@
         "ui-mrr-010-cancel-on-behalf",
         "ui-mrr-010-change-decision",
         "ui-mrr-010-edit-on-behalf",
+        "ui-mrr-010-ent-007-end-at",
         "ui-mrr-010-ent-007-start-at",
         "ui-mrr-010-ent-007-status",
         "ui-mrr-010-ent-007-title",
+        "ui-mrr-010-ent-009-facility",
         "ui-mrr-010-ent-010-action",
         "ui-mrr-010-ent-010-actor",
         "ui-mrr-010-ent-010-at",
@@ -266,8 +268,8 @@
         "mockup-map.json",
         "trace.mockup.json"
       ],
-      "attempts": 1,
-      "updatedAt": "2026-12-01T03:27:07Z"
+      "attempts": 0,
+      "updatedAt": "2026-12-01T07:06:37Z"
     },
     {
       "id": "theme",
@@ -294,8 +296,8 @@
       "artifacts": [
         "../../mockups/<UI-id>/<state>.html"
       ],
-      "attempts": 1,
-      "updatedAt": "2026-12-01T03:27:08Z"
+      "attempts": 0,
+      "updatedAt": "2026-12-01T07:06:37Z"
     },
     {
       "id": "handoff",

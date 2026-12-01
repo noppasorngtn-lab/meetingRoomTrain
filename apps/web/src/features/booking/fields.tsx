@@ -45,8 +45,16 @@ export function checkForm(start: string, end: string, title: string, attendees: 
   return errors;
 }
 
-export function TimeField(props: { id: string; label: string; value: string; onChange: (v: string) => void; error?: string }) {
-  const { id, label, value, onChange, error } = props;
+export function TimeField(props: {
+  id: string;
+  label: string;
+  value: string;
+  onChange: (v: string) => void;
+  error?: string;
+  /** What the screen says under this box, beyond the format line. */
+  help?: string;
+}) {
+  const { id, label, value, onChange, error, help } = props;
   return (
     <div className={error ? 'field err' : 'field'}>
       <label htmlFor={id}>
@@ -60,7 +68,9 @@ export function TimeField(props: { id: string; label: string; value: string; onC
         onChange={onChange}
         required
         errorId={error ? `${id}-error` : undefined}
+        helpId={help ? `${id}-help` : undefined}
       />
+      {help && <span className="help" id={`${id}-help`}>{help}</span>}
       {error && <span className="errtext" id={`${id}-error`}>{error}</span>}
     </div>
   );
@@ -179,12 +189,14 @@ export function EquipmentChecks(props: {
   value: string[];
   onChange: (ids: string[]) => void;
   error?: string;
+  /** What to say instead of "none to choose" while the choices are not (all) there. */
+  notice?: string;
 }) {
-  const { id, options, value, onChange, error } = props;
+  const { id, options, value, onChange, error, notice } = props;
   return (
     <fieldset className="checks" data-testid={id}>
       <legend>อุปกรณ์เสริม</legend>
-      {options.length === 0 && <span className="help">ไม่มีอุปกรณ์เสริมให้เลือก</span>}
+      {(notice || options.length === 0) && <span className="help">{notice ?? 'ไม่มีอุปกรณ์เสริมให้เลือก'}</span>}
       {options.map((f) => (
         <label key={f.id}>
           <input

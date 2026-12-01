@@ -30,10 +30,12 @@ export function FormattedInput(props: {
   required?: boolean;
   placeholder?: string;
   errorId?: string;
+  /** A further line of help the caller prints under the box, read with it after the format line. */
+  helpId?: string;
   /** Called when the box is left empty (on blur) — a screen whose design gives "empty" a meaning answers it here. */
   onLeftEmpty?: () => void;
 }) {
-  const { id, name, kind, value, onChange, required, placeholder, errorId, onLeftEmpty } = props;
+  const { id, name, kind, value, onChange, required, placeholder, errorId, helpId, onLeftEmpty } = props;
   const f = FORMAT[kind];
   const [text, setText] = useState(() => f.display(value));
 
@@ -68,7 +70,7 @@ export function FormattedInput(props: {
         }}
         required={required}
         aria-invalid={errorId ? true : undefined}
-        aria-describedby={errorId ? `${formatId} ${errorId}` : formatId}
+        aria-describedby={[formatId, helpId, errorId].filter(Boolean).join(' ')}
       />
       <span className="help" id={formatId}>{f.help}</span>
     </>

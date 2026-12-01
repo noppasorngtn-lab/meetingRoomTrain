@@ -639,7 +639,7 @@
     },
     "EX-mrr-161": {
       "cases": "TC-APR-UI011-106",
-      "note": "t1-chg009.spec.ts · real · AC-mrr-161 · mapping by AI 2026-12-01, reviewed by QA_Noppasorn 2026-12-01 (as the user reported; t1-test-cases.md B26)"
+      "note": "t1-chg009.spec.ts · real · AC-mrr-161 · mapping by AI 2026-12-01, reviewed by QA_Noppasorn 2026-12-01 (as the user reported; t1-test-cases.md B26) · script moved to the screen 2026-12-01 after ADR-027, that change reviewed by QA_Noppasorn 2026-12-01 (as the user reported; B30)"
     },
     "EX-mrr-162": {
       "cases": "TC-BKG-UI006-106",
@@ -651,7 +651,7 @@
     },
     "EX-mrr-164": {
       "cases": "TC-APR-UI010-112",
-      "note": "t1-chg009.spec.ts · real · AC-mrr-164 · mapping by AI 2026-12-01, reviewed by QA_Noppasorn 2026-12-01 (as the user reported; t1-test-cases.md B26)"
+      "note": "t1-chg009.spec.ts · real · AC-mrr-164 · mapping by AI 2026-12-01, reviewed by QA_Noppasorn 2026-12-01 (as the user reported; t1-test-cases.md B26) · script moved to the screen 2026-12-01 after ADR-027, that change reviewed by QA_Noppasorn 2026-12-01 (as the user reported; B30)"
     },
     "EX-mrr-165": {
       "cases": "TC-RMM-UI014-203",
@@ -700,6 +700,14 @@
     "EX-mrr-176": {
       "cases": "TC-APR-UI010-114",
       "note": "t1-chg009.spec.ts · real · AC-mrr-176 · mapping by AI 2026-12-01, reviewed by QA_Noppasorn 2026-12-01 (as the user reported; t1-test-cases.md B26)"
+    },
+    "EX-mrr-177": {
+      "cases": "TC-APR-UI010-115",
+      "note": "t1-chg009.spec.ts · real · AC-mrr-177 · mapping by AI 2026-12-01, reviewed by QA_Noppasorn 2026-12-01 (as the user reported; t1-test-cases.md B30)"
+    },
+    "EX-mrr-178": {
+      "cases": "TC-APR-UI010-116",
+      "note": "t1-chg009.spec.ts · real · AC-mrr-178 · mapping by AI 2026-12-01, reviewed by QA_Noppasorn 2026-12-01 (as the user reported; t1-test-cases.md B30)"
     }
   }
 }

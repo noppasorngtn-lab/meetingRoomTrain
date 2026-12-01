@@ -43,7 +43,7 @@ const detail = async (id: string) => (await (await clients.u1.get(`/bookings/${i
 test('[real] TC-NTF-UI008-110 แก้เฉพาะรายชื่อผู้เข้าร่วม (เพิ่มคนใหม่) → บันทึกสำเร็จ และไม่มีใครได้รับ Email (BR-mrr-007)', async () => {
   const { u2, u3, u1 } = world.users;
   const t = title('แก้เฉพาะผู้เข้าร่วม');
-  const slot = nearSlot(10);
+  const slot = nearSlot(10, 2); // เคสย้ายการจองไป 11:mm–12:mm จึงกันไว้สองชั่วโมง
   const b = await book(clients.u1, 'open', slot, t, [u2.id]);
   await waitFor(t, 'จองสำเร็จ');
   await clearMail();

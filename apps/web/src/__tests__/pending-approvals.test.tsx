@@ -207,6 +207,68 @@ describe('FE-mrr-007 pending approvals page (UI-mrr-009)', () => {
     expect(screen.queryByRole('alert')).not.toBeInTheDocument();
   });
 
+  const MAIL = 'ส่ง Email แจ้งเตือนไม่สำเร็จ กรุณากดใหม่อีกครั้ง';
+  const ARCHIVED = 'ห้องนี้เลิกใช้งานแล้ว อนุมัติการจองไม่ได้';
+  const rejectWith = async (reason: string) => {
+    fireEvent.click(await screen.findByTestId('ui-mrr-009-reject'));
+    fireEvent.change(await screen.findByTestId('ui-mrr-009-ent-010-reason'), { target: { value: reason } });
+    fireEvent.click(screen.getByTestId('ui-mrr-009-confirm-reject'));
+  };
+
+  it('AC-mrr-146 the reject whose mail to U3 is refused: the api words show, the booking still waits, the reason stays typed', async () => {
+    replies[`POST /bookings/${BOOKING}/reject`] = { status: 503, body: { message: MAIL } };
+    open();
+
+    await rejectWith('ห้องไม่เหมาะกับการประชุมนี้');
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(MAIL);
+    expect(screen.queryByRole('status')).not.toBeInTheDocument();
+    expect(screen.getByTestId('ui-mrr-009-ent-007-title')).toHaveTextContent('ประชุมลูกค้า');
+    expect(screen.getByTestId('ui-mrr-009-ent-010-reason')).toHaveValue('ห้องไม่เหมาะกับการประชุมนี้');
+  });
+
+  it('AC-mrr-172 · AC-mrr-173 approving for an archived room: the api words show, the booking still waits and can still be rejected', async () => {
+    replies[`POST /bookings/${BOOKING}/approve`] = { status: 409, body: { message: ARCHIVED } };
+    open();
+
+    fireEvent.click(await screen.findByTestId('ui-mrr-009-approve'));
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(ARCHIVED);
+    expect(screen.queryByRole('status')).not.toBeInTheDocument();
+    expect(screen.getByTestId('ui-mrr-009-ent-007-title')).toHaveTextContent('ประชุมลูกค้า');
+    expect(screen.getByTestId('ui-mrr-009-reject')).toBeEnabled();
+  });
+
+  it('AC-mrr-175 rejecting it with ห้องเลิกใช้งาน says ปฏิเสธการจองสำเร็จ and it leaves the queue', async () => {
+    replies[`POST /bookings/${BOOKING}/reject`] = decidedThen('ปฏิเสธการจองสำเร็จ');
+    open();
+
+    await rejectWith('ห้องเลิกใช้งาน');
+
+    expect(await screen.findByRole('status')).toHaveTextContent('ปฏิเสธการจองสำเร็จ');
+    expect(bodyOf(`/bookings/${BOOKING}/reject`)).toEqual({ reason: 'ห้องเลิกใช้งาน' });
+    expect(await screen.findByText('ไม่มีรายการรออนุมัติ')).toBeInTheDocument();
+  });
+
+  it('overflow state — deciding the last booking on page 2 goes back to page 1, the notice kept', async () => {
+    const SECOND = '/bookings?status=PENDING_APPROVAL&page=2';
+    replies[LIST] = pageOf([row({ id: 'p1', title: 'หน้าแรก' })], 1, 21);
+    replies[SECOND] = pageOf([row({ title: 'หน้าสอง' })], 2, 21);
+    replies[`POST /bookings/${BOOKING}/approve`] = () => {
+      replies[LIST] = pageOf([row({ id: 'p1', title: 'หน้าแรก' })], 1, 20);
+      replies[SECOND] = pageOf([], 2, 20);
+      return { status: 200, body: { message: 'อนุมัติการจองสำเร็จ' } };
+    };
+    open();
+    fireEvent.click(await screen.findByRole('button', { name: 'หน้าถัดไป' }));
+    await screen.findByText('หน้าสอง');
+
+    fireEvent.click(screen.getByTestId('ui-mrr-009-approve'));
+
+    expect(await screen.findByText('หน้าแรก')).toBeInTheDocument();
+    expect(screen.getByRole('status')).toHaveTextContent('อนุมัติการจองสำเร็จ');
+  });
+
   it('a decision with no reason from the api still says it did not happen', async () => {
     replies[`POST /bookings/${BOOKING}/reject`] = { status: 500 };
     open();

@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import { expect, test, type APIRequestContext, type Browser, type Page } from '@playwright/test';
+import { expect, test, type APIRequestContext, type Browser, type Locator, type Page } from '@playwright/test';
 import { resetClock, runJobs, setClock } from './support/clock';
 import { ensureMailUp, mailDown, mailUp } from './support/mail';
 import { as, nearSlot, stateOf, world } from './support/world';
@@ -106,6 +106,24 @@ async function open(browser: Browser, who: string, path: string) {
   await page.goto(path);
   return { page, close: () => context.close() };
 }
+/** UI-mrr-010 decides "under way" or "ended" by the browser's clock, so the page reads the same instant the api was moved to. */
+async function openAt(browser: Browser, who: string, path: string, now: Date) {
+  const context = await browser.newContext({ storageState: stateOf(who), baseURL: 'http://localhost:4173', locale: 'th-TH', timezoneId: 'Asia/Bangkok' });
+  const page = await context.newPage();
+  await page.clock.setFixedTime(now);
+  await page.goto(path);
+  return { page, close: () => context.close() };
+}
+const trailOf = (bookingId: string) =>
+  psql(`select action, reason from booking_audit_entries where booking_id = '${bookingId}' order by action, reason`).split('\n').filter(Boolean);
+/** Turns a paged table (shared Pager) from its first page until `row` is on it, or the last page has been looked at. */
+async function turnToRow(page: Page, row: Locator) {
+  await expect(page.getByRole('row').nth(1)).toBeVisible(); // รายการโหลดแล้ว
+  const previous = page.getByRole('button', { name: 'หน้าก่อน' });
+  const next = page.getByRole('button', { name: 'หน้าถัดไป' });
+  while ((await previous.count()) && (await previous.isEnabled())) await previous.click();
+  while ((await row.count()) === 0 && (await next.count()) && (await next.isEnabled())) await next.click();
+}
 async function fillBooking(page: Page, startAt: string, endAt: string, title: string) {
   await expect(page.getByTestId('ui-mrr-006-ent-007-room')).not.toHaveText(/กำลังโหลด|—/);
   await page.getByTestId('ui-mrr-006-ent-007-start-at').fill(uiDateTime(startAt.slice(0, 16)));
@@ -210,38 +228,122 @@ test.describe('อุปกรณ์เสริมที่ปิดใช้ (
     expect(equipmentOf(b.id)).toEqual([]);
   });
 
-  test('[real] TC-APR-UI011-106 อุปกรณ์ในคำขอแก้ไขถูกปิดใช้ก่อนอนุมัติ → ไม่อนุมัติ คำขอยังรออนุมัติ (EX-mrr-161)', async () => {
+  test('[real] TC-APR-UI011-106 อุปกรณ์ในคำขอแก้ไขถูกปิดใช้ก่อนอนุมัติ → หน้าคำขอแสดงชื่ออุปกรณ์ กดอนุมัติแล้วไม่อนุมัติ คำขอยังรออนุมัติ (EX-mrr-161)', async ({ browser }) => {
     const mic = await makeFacility('M161');
     const room = await makeRoom();
     const slot = nearSlot(10);
-    const b = await bookIn(room.id, slot, `E2E CHG adjust ${RUN}`);
+    const title = `E2E CHG adjust ${RUN}`;
+    const b = await bookIn(room.id, slot, title);
     await setClock(later(slot.endAt, 60_000));
     const asked = await clients.ra1.post(`/bookings/${b.id}/admin-edit`, { data: { equipmentIds: [mic.id], reason: 'E2E เพิ่มอุปกรณ์ที่ใช้จริง' } });
     expect(asked.status(), await asked.text()).toBe(200);
     expect(await message(asked)).toBe(ADJUSTMENT_SENT);
     const requestId = psql(`select id from booking_adjustment_requests where booking_id = '${b.id}'`);
     await retire(mic.id);
-    const res = await clients.ra2.post(`/adjustment-requests/${requestId}/approve`);
-    expect(res.ok()).toBe(false);
-    expect(await message(res)).toBe(NO_EQUIPMENT);
+    const v = await open(browser, 'ra2', '/UI-mrr-011'); // หน้าละ 20 คำขอ เก่าสุดก่อน: ถ้าคำขอค้างสะสมเกินหน้าแรก เป็น Test Data Issue
+    const row = v.page.getByRole('row').filter({ hasText: title });
+    await expect(row.getByTestId('ui-mrr-011-ent-011-proposed-changes')).toContainText(`อุปกรณ์: ${mic.name}`); // ชื่อ แม้ปิดใช้แล้ว (ADR-027)
+    await row.getByTestId('ui-mrr-011-approve').click();
+    await expect(v.page.getByText(NO_EQUIPMENT, { exact: true })).toBeVisible();
     expect(equipmentOf(b.id)).toEqual([]);
     expect(psql(`select status from booking_adjustment_requests where id = '${requestId}'`)).toBe('PENDING');
+    await v.close();
   });
 
-  test('[real] TC-APR-UI010-112 หลังจบประชุม RA คงอุปกรณ์ที่ปิดใช้และเพิ่มอีกรายการ → เป็นคำขอแก้ไข อุปกรณ์ของการจองยังเดิม (EX-mrr-164)', async () => {
+  test('[real] TC-APR-UI010-112 หลังจบประชุม RA คงอุปกรณ์ที่ปิดใช้และเพิ่มอีกรายการบนหน้าจอ → เป็นคำขอแก้ไข อุปกรณ์ของการจองยังเดิม (EX-mrr-164)', async ({ browser }) => {
     const projector = await makeFacility('P164');
     const mic = await makeFacility('M164');
     const room = await makeRoom();
     const slot = nearSlot(10);
     const b = await bookIn(room.id, slot, `E2E CHG after ${RUN}`, [projector.id]);
     await retire(projector.id);
-    await setClock(later(slot.endAt, 60_000));
-    // UI-mrr-010 ไม่ประกาศช่องอุปกรณ์เสริม จึงส่งคำสั่งที่ API-014 โดยตรง
-    const res = await clients.ra1.post(`/bookings/${b.id}/admin-edit`, { data: { equipmentIds: [projector.id, mic.id], reason: 'บันทึกอุปกรณ์ที่ใช้จริง' } });
-    expect(res.status(), await res.text()).toBe(200);
-    expect(await message(res)).toBe(ADJUSTMENT_SENT);
+    const now = later(slot.endAt, 60_000);
+    await setClock(now);
+    const v = await openAt(browser, 'ra1', `/UI-mrr-010?booking=${b.id}`, now);
+    await expect(v.page.getByLabel(projector.name, { exact: true })).toBeChecked();
+    await v.page.getByLabel(mic.name, { exact: true }).check();
+    await v.page.getByTestId('ui-mrr-010-ent-010-reason').fill('บันทึกอุปกรณ์ที่ใช้จริง');
+    await v.page.getByTestId('ui-mrr-010-edit-on-behalf').click();
+    await expect(v.page.getByText(ADJUSTMENT_SENT, { exact: true })).toBeVisible();
     expect(equipmentOf(b.id)).toEqual([projector.name]);
     expect(psql(`select status from booking_adjustment_requests where booking_id = '${b.id}'`)).toBe('PENDING');
+    await v.close();
+  });
+
+  test('[real] TC-APR-UI010-115 ระหว่างประชุม RA คงอุปกรณ์ที่ปิดใช้และเพิ่มอีกรายการ → บันทึกสำเร็จ มีร่องรอยพร้อมเหตุผล ไม่ส่ง Email (EX-mrr-177)', async ({ browser }) => {
+    const projector = await makeFacility('P177');
+    const mic = await makeFacility('M177');
+    const room = await makeRoom();
+    const slot = nearSlot(10);
+    const title = `E2E CHG during ${RUN}`;
+    const b = await bookIn(room.id, slot, title, [projector.id]);
+    await retire(projector.id);
+    await settle();
+    const mailsBefore = (await mailsWith(title)).length;
+    expect(mailsBefore).toBeGreaterThan(0); // ตัวควบคุม: ตัวกรองจับจดหมายของการจองนี้ได้
+    const now = later(slot.startAt, 30 * 60_000);
+    await setClock(now);
+    const v = await openAt(browser, 'ra1', `/UI-mrr-010?booking=${b.id}`, now);
+    await expect(v.page.getByLabel(projector.name, { exact: true })).toBeChecked();
+    await v.page.getByLabel(mic.name, { exact: true }).check();
+    await v.page.getByTestId('ui-mrr-010-ent-010-reason').fill('บันทึกอุปกรณ์ที่ใช้จริง');
+    await v.page.getByTestId('ui-mrr-010-edit-on-behalf').click();
+    await expect(v.page.getByText('บันทึกการแก้ไขสำเร็จ', { exact: true })).toBeVisible();
+    expect(equipmentOf(b.id)).toEqual([mic.name, projector.name]);
+    expect(trailOf(b.id)).toEqual(['EDIT_ON_BEHALF|บันทึกอุปกรณ์ที่ใช้จริง']);
+    await settle();
+    expect((await mailsWith(title)).length).toBe(mailsBefore);
+    await v.close();
+  });
+
+  test('[real] TC-APR-UI010-116 ระหว่างประชุม เอาอุปกรณ์ที่ปิดใช้ออกบนหน้าจอแล้วส่งคำสั่งเพิ่มกลับ → ฟอร์มไม่มีตัวเลือก ระบบไม่บันทึก ไม่มีร่องรอยใหม่ (EX-mrr-178)', async ({ browser }) => {
+    const projector = await makeFacility('P178');
+    const room = await makeRoom();
+    const slot = nearSlot(10);
+    const b = await bookIn(room.id, slot, `E2E CHG during readd ${RUN}`, [projector.id]);
+    await retire(projector.id);
+    const now = later(slot.startAt, 30 * 60_000);
+    await setClock(now);
+    const v = await openAt(browser, 'ra1', `/UI-mrr-010?booking=${b.id}`, now);
+    await v.page.getByLabel(projector.name, { exact: true }).uncheck();
+    await v.page.getByTestId('ui-mrr-010-ent-010-reason').fill('ไม่ได้ใช้โปรเจกเตอร์');
+    await v.page.getByTestId('ui-mrr-010-edit-on-behalf').click();
+    await expect(v.page.getByText('บันทึกการแก้ไขสำเร็จ', { exact: true })).toBeVisible();
+    await expect(v.page.getByTestId('ui-mrr-010-ent-009-facility')).toBeVisible();
+    await expect(v.page.getByLabel(projector.name, { exact: true })).toHaveCount(0);
+    await v.close();
+    const before = trailOf(b.id);
+    const res = await clients.ra1.post(`/bookings/${b.id}/admin-edit`, { data: { equipmentIds: [projector.id], reason: 'บันทึกอุปกรณ์ที่ใช้จริง' } });
+    expect(res.status()).toBe(400);
+    expect(await message(res)).toBe(NO_EQUIPMENT);
+    expect(equipmentOf(b.id)).toEqual([]);
+    expect(trailOf(b.id)).toEqual(before);
+  });
+
+  test('[real] TC-APR-UI010-117 ระหว่างประชุม RA เลื่อนเวลาสิ้นสุดบนหน้าจอพร้อมเหตุผล → บันทึกสำเร็จ ผู้เข้าร่วมเดิม มีร่องรอย และส่ง Email (AC-mrr-141 · ADR-028)', async ({ browser }) => {
+    const room = await makeRoom();
+    const slot = nearSlot(10, 2); // เผื่อชั่วโมงถัดไปไว้ให้เวลาสิ้นสุดใหม่
+    const title = `E2E CHG extend ${RUN}`;
+    const b = await bookIn(room.id, slot, title);
+    await settle();
+    const mailsBefore = (await mailsWith(title)).length;
+    const attendeesOf = () => psql(`select user_id from booking_attendees where booking_id = '${b.id}' order by user_id`);
+    const attendees = attendeesOf();
+    const now = later(slot.startAt, 30 * 60_000);
+    await setClock(now);
+    const v = await openAt(browser, 'ra1', `/UI-mrr-010?booking=${b.id}`, now);
+    const newEnd = later(slot.endAt, 30 * 60_000);
+    const local = new Date(newEnd.getTime() + 7 * 3_600_000).toISOString().slice(0, 16); // เวลาไทย
+    await v.page.getByTestId('ui-mrr-010-ent-007-end-at').fill(uiDateTime(local));
+    await v.page.getByTestId('ui-mrr-010-ent-010-reason').fill('ประชุมต่อเวลา');
+    await v.page.getByTestId('ui-mrr-010-edit-on-behalf').click();
+    await expect(v.page.getByText('บันทึกการแก้ไขสำเร็จ', { exact: true })).toBeVisible();
+    expect(psql(`select extract(epoch from end_at)::bigint from bookings where id = '${b.id}'`)).toBe(String(newEnd.getTime() / 1000));
+    expect(attendeesOf()).toBe(attendees);
+    expect(trailOf(b.id)).toEqual(['EDIT_ON_BEHALF|ประชุมต่อเวลา']);
+    await settle();
+    expect((await mailsWith(title)).length).toBe(mailsBefore + 1);
+    await v.close();
   });
 });
 
@@ -264,10 +366,15 @@ test.describe('สิ่งอำนวยความสะดวกของ�
     const mic = await makeFacility('M165');
     await retire(projector.id);
     const v = await open(browser, 'ra1', '/UI-mrr-014');
-    const activeOf = (name: string) => v.page.locator('tr', { has: v.page.locator(`input[value="${name}"]`) }).getByTestId('ui-mrr-014-ent-004-active');
-    await expect(activeOf(projector.name)).toHaveCount(1);
-    await expect(activeOf(projector.name)).not.toBeChecked();
-    await expect(activeOf(mic.name)).toBeChecked();
+    // UI-mrr-014 แบ่งหน้าละ 50 และสิ่งอำนวยความสะดวกลบไม่ได้จึงสะสมทุกรอบ (Test Data Issue · t1-test-cases.md §B31)
+    const activeOf = async (name: string) => {
+      const row = v.page.locator('tr', { has: v.page.locator(`input[value="${name}"]`) });
+      await turnToRow(v.page, row);
+      await expect(row).toHaveCount(1);
+      return row.getByTestId('ui-mrr-014-ent-004-active');
+    };
+    await expect(await activeOf(projector.name)).not.toBeChecked();
+    await expect(await activeOf(mic.name)).toBeChecked();
     await v.close();
   });
 

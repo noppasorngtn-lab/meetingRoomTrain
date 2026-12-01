@@ -8,7 +8,7 @@ id: DQ-mrr-011
 state: answered
 raised_by: BR-mrr-021@v1
 answer_phase: domain
-timestamp: 2026-11-30T14:45:00+07:00
+timestamp: 2026-12-01T13:00:00+07:00
 spec_hash: sha256:077c578104fbfc61dc1c4fc44a7d32e80e9a92dfe0380d397eae128d759ba09e
 ---
 

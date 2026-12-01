@@ -84,6 +84,32 @@ describe('FE-mrr-030 edit or cancel on behalf of the booker (UC-mrr-009)', () =>
       expect(await row()).toMatchObject({ title: 'ประชุมวางแผน' });
       expect((await trail()).map((e) => [e.actor_id, e.at, e.action, e.reason])).toEqual([[ra1, at(18, '10:30'), 'EDIT_ON_BEHALF', 'ผู้จองพิมพ์หัวข้อผิด']]);
     });
+
+    it('AC-mrr-137 the booker U1 and the attendee U2 both inactive — RA1 cancels, ยกเลิกการจองสำเร็จ, nobody is left to mail and nothing fails', async () => {
+      await db.updateTable('users').set({ active: false }).where('id', 'in', [u1, u2]).execute();
+
+      expect(await service.adminCancel({ userId: ra1 }, booking, 'ห้องต้องใช้จัดงานด่วน')).toEqual({ message: 'ยกเลิกการจองสำเร็จ' });
+
+      expect(await row()).toMatchObject({ status: 'CANCELLED' });
+      expect(mail.sent).toEqual([]);
+    });
+
+    it('AC-mrr-145 the mail server refuses U3 alone — the booking stays as it was, ส่ง Email แจ้งเตือนไม่สำเร็จ กรุณากดใหม่อีกครั้ง, and no trail', async () => {
+      const u3 = await seedUser(db, 'U3');
+      await db.insertInto('booking_attendees').values({ booking_id: booking, user_id: u3 }).execute();
+      const before = await row();
+      // MailTransport rejects whatever the server does not accept in full (mail-transport.ts · smtp-mail-transport.spec.ts).
+      const accept = mail.send.bind(mail);
+      mail.send = async (m) => {
+        if (m.to.includes('u3@example.test')) throw new Error('rejected: u3@example.test');
+        await accept(m);
+      };
+
+      await expect(service.adminCancel({ userId: ra1 }, booking, 'ห้องต้องใช้จัดงานด่วน')).rejects.toThrow('ส่ง Email แจ้งเตือนไม่สำเร็จ กรุณากดใหม่อีกครั้ง');
+
+      expect(await row()).toEqual(before);
+      expect(await trail()).toEqual([]);
+    });
   });
 
   describe('edit on behalf (API-014)', () => {

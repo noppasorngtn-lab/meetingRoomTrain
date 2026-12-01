@@ -4763,6 +4763,41 @@
       "from": "FUN-mrr-005",
       "rel": "operatesOn",
       "to": "ENT-002"
+    },
+    {
+      "from": "AC-mrr-177",
+      "rel": "copiedFrom",
+      "to": "EX-mrr-177"
+    },
+    {
+      "from": "AC-mrr-177",
+      "rel": "governedBy",
+      "to": "BR-mrr-002@v4"
+    },
+    {
+      "from": "AC-mrr-178",
+      "rel": "copiedFrom",
+      "to": "EX-mrr-178"
+    },
+    {
+      "from": "AC-mrr-178",
+      "rel": "governedBy",
+      "to": "BR-mrr-002@v4"
+    },
+    {
+      "from": "UI-mrr-010",
+      "rel": "calls",
+      "to": "API-002"
+    },
+    {
+      "from": "FUN-mrr-006",
+      "rel": "operatesOn",
+      "to": "ENT-009"
+    },
+    {
+      "from": "FUN-mrr-007",
+      "rel": "operatesOn",
+      "to": "ENT-009"
     }
   ]
 }

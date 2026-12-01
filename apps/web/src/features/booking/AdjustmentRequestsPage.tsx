@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Navigate, useNavigate, useSearchParams } from 'react-router-dom';
+import { Navigate, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { ApiError, getJson, postJson } from '../../shared/api';
 import { Pager } from '../../shared/Pager';
 import { routeOf } from '../../shared/sitemap';
@@ -13,6 +13,8 @@ interface AdjustmentRequest {
   requestedBy: { id: string; fullName: string };
   /** Only the fields asked to change, in the api's names: title · startAt · endAt · attendeeIds · equipmentIds. */
   proposedChanges: Record<string, unknown>;
+  /** The names behind proposedChanges.equipmentIds; there whenever equipment is asked about. */
+  proposedEquipment?: { id: string; name: string }[];
   reason: string;
   status: AdjustmentStatus;
   createdAt: string;
@@ -63,9 +65,10 @@ function changeLines(r: AdjustmentRequest): string[] {
     const end = typeof c.endAt === 'string' ? c.endAt : r.booking.endAt;
     lines.push(`ช่วงเวลา: ${slotLabel(start, end)}`);
   }
-  // API-017 carries ids only, so these say how many rather than who or what.
+  // API-017 carries attendee ids only, so this says how many rather than who. Equipment comes named (ADR-027).
   if (Array.isArray(c.attendeeIds)) lines.push(`ผู้เข้าร่วม: ${c.attendeeIds.length} คน`);
-  if (Array.isArray(c.equipmentIds)) lines.push(c.equipmentIds.length ? `อุปกรณ์: ${c.equipmentIds.length} รายการ` : 'อุปกรณ์: ไม่ขออุปกรณ์');
+  const equipment = r.proposedEquipment;
+  if (equipment) lines.push(equipment.length ? `อุปกรณ์: ${equipment.map((e) => e.name).join(', ')}` : 'อุปกรณ์: ไม่ขออุปกรณ์');
   return lines;
 }
 
@@ -98,6 +101,7 @@ function ProposedChanges({ request }: { request: AdjustmentRequest }) {
 export function AdjustmentRequestsPage() {
   const [params, setParams] = useSearchParams();
   const navigate = useNavigate();
+  const location = useLocation();
   const page = Number(params.get('page')) || 1;
   const [load, setLoad] = useState<Load>({ kind: 'loading' });
   const [deciding, setDeciding] = useState<string | null>(null);
@@ -116,6 +120,17 @@ export function AdjustmentRequestsPage() {
   }, [page]);
 
   useEffect(fetchPage, [fetchPage]);
+
+  // Deciding the last request on the last page leaves that page empty while others still wait:
+  // go to the page that is last now, keeping what the shell was told to say.
+  useEffect(() => {
+    if (load.kind !== 'ready') return;
+    const { items, total, pageSize, page: read } = load.data;
+    const last = Math.ceil(total / pageSize);
+    if (read === page && !items.length && total > 0 && last < page) {
+      setParams({ page: String(last) }, { replace: true, state: location.state });
+    }
+  }, [load, page, setParams, location.state]);
 
   const decide = async (verb: Verb, id: string) => {
     setDeciding(id);

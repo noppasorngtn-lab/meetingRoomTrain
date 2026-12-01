@@ -8,7 +8,7 @@ status: draft
 actor: Room Administrator
 rules: [BR-mrr-005, BR-mrr-010, BR-mrr-012]
 domain_concepts: [UL-mrr-001, UL-mrr-003, UL-mrr-007]
-timestamp: 2026-11-30T14:45:00+07:00
+timestamp: 2026-12-01T13:00:00+07:00
 spec_hash: sha256:c679c5e970d413efd0467748de083abfa8b4cf3b385946290a5af199893c9ccb
 ---
 

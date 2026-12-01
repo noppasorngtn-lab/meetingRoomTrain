@@ -22,13 +22,14 @@ describe('FE-mrr-032 /adjustment-requests — list, approve, reject', () => {
   let ra2: string;
   let booking: string;
   let adjustment: string;
+  const sent: MailMessage[] = [];
 
   beforeAll(async () => {
     ({ db, stop } = await startDatabase());
     const moduleRef = await Test.createTestingModule({ imports: [BookingModule] })
       .overrideProvider(KYSELY).useValue(db)
       .overrideProvider(CLOCK).useValue({ now: () => at(18, '13:00') })
-      .overrideProvider(MAIL_TRANSPORT).useValue({ send: async (_: MailMessage) => undefined })
+      .overrideProvider(MAIL_TRANSPORT).useValue({ send: async (m: MailMessage) => void sent.push(m) })
       .compile();
     app = moduleRef.createNestApplication();
     // Stands in for the sign-in guard that does not exist yet (GAP-mrr-003): x-test-user → request.user.
@@ -47,6 +48,7 @@ describe('FE-mrr-032 /adjustment-requests — list, approve, reject', () => {
 
   beforeEach(async () => {
     await truncateAll(db);
+    sent.length = 0;
     u1 = await seedUser(db, 'U1');
     ra1 = await seedUser(db, 'RA1', 'ROOM_ADMINISTRATOR');
     ra2 = await seedUser(db, 'RA2', 'ROOM_ADMINISTRATOR');
@@ -69,11 +71,48 @@ describe('FE-mrr-032 /adjustment-requests — list, approve, reject', () => {
   const status = async () =>
     (await db.selectFrom('booking_adjustment_requests').select('status').where('id', '=', adjustment).executeTakeFirstOrThrow()).status;
 
+  it('ADR-027 API-017 names every piece of equipment a request asks for, a retired one too, by name', async () => {
+    const add = async (name: string, active: boolean) =>
+      (await db.insertInto('facilities').values({ name, active }).returning('id').executeTakeFirstOrThrow()).id;
+    const mic = await add('ไมโครโฟน', true);
+    const projector = await add('โปรเจกเตอร์', false);
+    const ask = (changes: object) =>
+      db.updateTable('booking_adjustment_requests').set({ proposed_changes: JSON.stringify(changes) }).where('id', '=', adjustment).execute();
+
+    await ask({ equipmentIds: [mic, projector] });
+    const both = (await list('?status=PENDING&page=1')).body.items[0];
+    await ask({ equipmentIds: [] });
+    const none = (await list('?status=PENDING&page=1')).body.items[0];
+    await ask({ title: 'ประชุมวางแผน' });
+    const untouched = (await list('?status=PENDING&page=1')).body.items[0];
+
+    expect(both.proposedEquipment).toEqual([{ id: projector, name: 'โปรเจกเตอร์' }, { id: mic, name: 'ไมโครโฟน' }]);
+    expect(none.proposedEquipment).toEqual([]);
+    expect(untouched).not.toHaveProperty('proposedEquipment');
+  });
+
   it('AC-mrr-043 200 อนุมัติคำขอแก้ไขสำเร็จ — the title becomes ประชุมวางแผน', async () => {
     const res = await post('approve', ra2);
 
     expect([res.status, res.body]).toEqual([200, { message: 'อนุมัติคำขอแก้ไขสำเร็จ' }]);
     expect(await title()).toBe('ประชุมวางแผน');
+  });
+
+  it('AC-mrr-148 approving a new time, 10:00–11:30, changes the booking and mails neither the booker nor an attendee', async () => {
+    const u2 = await seedUser(db, 'U2');
+    await db.insertInto('booking_attendees').values({ booking_id: booking, user_id: u2 }).execute();
+    await db
+      .updateTable('booking_adjustment_requests')
+      .set({ proposed_changes: JSON.stringify({ endAt: at(18, '11:30').toISOString() }) })
+      .where('id', '=', adjustment)
+      .execute();
+
+    const res = await post('approve', ra2);
+
+    expect(res.body).toEqual({ message: 'อนุมัติคำขอแก้ไขสำเร็จ' });
+    const { end_at } = await db.selectFrom('bookings').select('end_at').where('id', '=', booking).executeTakeFirstOrThrow();
+    expect(end_at).toEqual(at(18, '11:30'));
+    expect(sent).toEqual([]);
   });
 
   it('AC-mrr-044 403 in BR-mrr-014\'s words when RA1 approves their own — ประชุมทีม and PENDING stay', async () => {

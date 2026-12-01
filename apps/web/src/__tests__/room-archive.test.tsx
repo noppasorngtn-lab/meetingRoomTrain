@@ -94,6 +94,44 @@ describe('FE-mrr-044 delete a room on the rooms page (UI-mrr-012)', () => {
     expect(screen.queryByRole('status')).not.toBeInTheDocument();
   });
 
+  it('AC-mrr-167 asks ลบห้อง ห้อง A with the warning, and after ยกเลิก in that box nothing is sent and ห้อง A is as it was', async () => {
+    confirmSpy.mockReturnValue(false);
+    open();
+
+    fireEvent.click(await screen.findByTestId('ui-mrr-012-archive'));
+
+    expect(confirmSpy).toHaveBeenCalledTimes(1);
+    expect(confirmSpy.mock.calls[0][0]).toContain('ลบห้อง ห้อง A');
+    expect(confirmSpy.mock.calls[0][0]).toContain(CONFIRM);
+    expect(posts()).toEqual([]);
+    expect(screen.getByTestId('ui-mrr-012-ent-003-name')).toHaveTextContent('ห้อง A');
+    expect(screen.getByTestId('ui-mrr-012-ent-002-status')).toHaveTextContent('เปิดใช้งาน');
+  });
+
+  it('overflow state — deleting the last room on page 2 of a search goes to page 1, the search and the notice kept', async () => {
+    const page = (items: object[], n: number, total: number): Reply => ({ status: 200, body: { items, page: n, pageSize: 20, total } });
+    const FIRST = '/rooms?page=1&query=room';
+    const SECOND = '/rooms?page=2&query=room';
+    replies[FIRST] = page([row({ id: ROOM_B, code: 'B', name: 'ห้อง B' })], 1, 21);
+    replies[SECOND] = page([row()], 2, 21);
+    replies[ARCHIVE] = () => {
+      replies[FIRST] = page([row({ id: ROOM_B, code: 'B', name: 'ห้อง B' })], 1, 20);
+      replies[SECOND] = page([], 2, 20);
+      return { status: 200, body: { message: DELETED } };
+    };
+    render(
+      <MemoryRouter initialEntries={['/UI-mrr-012?query=room&page=2']}>
+        <AppRoutes />
+      </MemoryRouter>,
+    );
+    await screen.findByText('ห้อง A');
+
+    fireEvent.click(screen.getByTestId('ui-mrr-012-archive'));
+
+    expect(await screen.findByText('ห้อง B')).toBeInTheDocument();
+    expect(screen.getByRole('status')).toHaveTextContent(DELETED);
+  });
+
   it('AC-mrr-110 someone who is not a Room Administrator gets the api\'s words, and the room stays', async () => {
     replies[ARCHIVE] = { status: 403, body: { statusCode: 403, message: REFUSAL } };
     open();

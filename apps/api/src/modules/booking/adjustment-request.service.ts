@@ -40,6 +40,8 @@ export interface AdjustmentRequestRow {
   requestedBy: { id: string; fullName: string };
   /** Only the fields asked to change, in the api's own names (startAt · endAt as ISO instants). */
   proposedChanges: Record<string, unknown>;
+  /** Names for proposedChanges.equipmentIds, retired items too, by name (ADR-027); left out when equipment is not asked about. */
+  proposedEquipment?: { id: string; name: string }[];
   reason: string;
   status: AdjustmentStatus;
   createdAt: string;
@@ -89,12 +91,21 @@ export class AdjustmentRequestService {
       .limit(PAGE_SIZE)
       .offset((page - 1) * PAGE_SIZE)
       .execute();
+    const askedEquipment = (changes: Record<string, unknown>): string[] | undefined =>
+      Array.isArray(changes.equipmentIds) ? (changes.equipmentIds as string[]) : undefined;
+    const ids = [...new Set(rows.flatMap((a) => askedEquipment(a.proposed_changes) ?? []))];
+    const named = ids.length
+      ? await this.db.selectFrom('facilities').select(['id', 'name']).where('id', 'in', ids).orderBy('name').orderBy('id').execute()
+      : [];
     return {
       items: rows.map((a) => ({
         id: a.id,
         booking: { id: a.booking_id, roomName: a.room_name, title: a.title, startAt: a.start_at.toISOString(), endAt: a.end_at.toISOString() },
         requestedBy: { id: a.asker_id, fullName: a.asker_name },
         proposedChanges: a.proposed_changes,
+        ...(askedEquipment(a.proposed_changes) && {
+          proposedEquipment: named.filter((f) => askedEquipment(a.proposed_changes)!.includes(f.id)),
+        }),
         reason: a.reason,
         status: a.status,
         createdAt: a.created_at.toISOString(),

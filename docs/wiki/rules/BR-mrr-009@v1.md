@@ -13,7 +13,7 @@ test_design: [BVA, decision_table]
 proven_by: [EX-mrr-026, EX-mrr-027, EX-mrr-028, EX-mrr-029, EX-mrr-088]
 golden: []
 provenance: [SRC-004, SRC-004, SRC-022]
-timestamp: 2026-11-30T14:45:00+07:00
+timestamp: 2026-12-01T13:00:00+07:00
 spec_hash: sha256:408b6cf8056f044ef0c6fa8ccca90c316500541526fb9321b4c36ea27219430b
 ---
 
