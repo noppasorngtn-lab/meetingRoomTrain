@@ -8409,7 +8409,7 @@
           "hash": "sha256:2410beace2a7dfc980ed48bd16736acb26a106367b448cdac17435502b8732e8"
         }
       ],
-      "status": "draft",
+      "status": "validated",
       "build": {
         "iterations": 1,
         "proof": [
@@ -8427,11 +8427,36 @@
             "cmd": "powershell -File scripts/dev-test.ps1 -App api",
             "result": "Test Suites: 38 passed, 38 total · Tests: 464 passed, 464 total · exit 0",
             "at": "2026-11-17"
+          },
+          {
+            "cmd": "powershell -NoProfile -File scripts/dev-test.ps1 -App api -Filter \"mails nobody|AC-mrr-168|AC-mrr-171\" (negative check: temporary edit making archive send one mail)",
+            "result": "red: 2 failed, 2 passed, 590 skipped, 594 total · source restored",
+            "at": "2026-12-01"
+          },
+          {
+            "cmd": "powershell -NoProfile -File scripts/dev-test.ps1 -App api -Filter \"mails nobody|AC-mrr-168|AC-mrr-171\" (negative check: temporary edit cancelling the room bookings on archive)",
+            "result": "red: 2 failed, 2 passed, 590 skipped, 594 total · source restored",
+            "at": "2026-12-01"
+          },
+          {
+            "cmd": "powershell -NoProfile -File scripts/dev-build.ps1 -App api",
+            "result": "tsc -p tsconfig.build.json · exit 0",
+            "at": "2026-12-01"
+          },
+          {
+            "cmd": "powershell -NoProfile -File scripts/dev-test.ps1 -App api -Filter FE-mrr-043",
+            "result": "Test Suites: 39 skipped, 1 passed, 1 of 40 total · Tests: 582 skipped, 12 passed, 594 total",
+            "at": "2026-12-01"
+          },
+          {
+            "cmd": "powershell -NoProfile -File scripts/dev-test.ps1 -App api",
+            "result": "Test Suites: 40 passed, 40 total · Tests: 594 passed, 594 total",
+            "at": "2026-12-01"
           }
         ],
         "last_error": null,
         "recorded_by": "Noppasorn",
-        "recorded_at": "2026-11-17"
+        "recorded_at": "2026-12-01"
       },
       "manifest": {
         "files": [
@@ -9225,8 +9250,8 @@
   "rollup": {
     "features_total": 42,
     "by_status": {
-      "validated": 35,
-      "draft": 7
+      "validated": 36,
+      "draft": 6
     },
     "by_origin": {
       "new": 12,

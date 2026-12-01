@@ -4,6 +4,7 @@ import { Kysely, sql } from 'kysely';
 import request from 'supertest';
 import { KYSELY } from '../../src/common/database/database.module';
 import { Database } from '../../src/common/database/schema';
+import { MAIL_TRANSPORT, MailMessage } from '../../src/modules/notification/mail-transport';
 import { RoomsModule } from '../../src/modules/rooms/rooms.module';
 import { seedBooking, seedRoom, seedUser, startDatabase } from '../support/postgres';
 
@@ -19,6 +20,7 @@ describe('FE-mrr-043 POST /rooms/:id/archive (API-025 · UC-mrr-015)', () => {
   let u1: string;
   let ra: string;
   let sysadmin: string;
+  const sent: MailMessage[] = [];
 
   beforeAll(async () => {
     ({ db, stop } = await startDatabase());
@@ -28,6 +30,7 @@ describe('FE-mrr-043 POST /rooms/:id/archive (API-025 · UC-mrr-015)', () => {
 
     const moduleRef = await Test.createTestingModule({ imports: [RoomsModule] })
       .overrideProvider(KYSELY).useValue(db)
+      .overrideProvider(MAIL_TRANSPORT).useValue({ send: async (m: MailMessage) => void sent.push(m) })
       .compile();
     app = moduleRef.createNestApplication();
     app.use((req: any, _res: unknown, next: () => void) => {
@@ -44,6 +47,7 @@ describe('FE-mrr-043 POST /rooms/:id/archive (API-025 · UC-mrr-015)', () => {
   });
 
   beforeEach(async () => {
+    sent.length = 0;
     await sql`TRUNCATE booking_attendees, bookings, room_version_facilities, facilities, meeting_room_versions, meeting_rooms, room_maintenance_periods CASCADE`.execute(db);
   });
 
@@ -106,6 +110,27 @@ describe('FE-mrr-043 POST /rooms/:id/archive (API-025 · UC-mrr-015)', () => {
       await request(app.getHttpServer()).post(`/rooms/${a.roomId}/maintenance`).set('x-test-user', ra).expect(404);
       await archive(a.roomId).expect(404);
       expect(await statusOf(a.roomId)).toBe('ARCHIVED');
+    });
+  });
+
+  describe('deleting a room that is booked for tomorrow leaves the booking as it was and mails nobody (ADR-024)', () => {
+    it.each([
+      ['AC-mrr-168', 'ห้อง A', false, 'CONFIRMED'],
+      ['AC-mrr-171', 'ห้อง B', true, 'PENDING_APPROVAL'],
+    ] as const)('%s %s: ลบห้องแล้ว, ARCHIVED, the booking keeps its time and status, no Email', async (_ac, name, requiresApproval, status) => {
+      const room = await seedRoom(db, name, ra, { requiresApproval });
+      const u2 = await seedUser(db, `U2 ${name}`);
+      const startAt = new Date('2099-10-19T10:00:00+07:00');
+      const endAt = new Date('2099-10-19T11:00:00+07:00');
+      const booking = await seedBooking(db, { room, bookedBy: u1, title: 'ประชุมทีม', startAt, endAt, status, attendees: [u2] });
+
+      const res = await archive(room.roomId).expect(200);
+
+      expect(res.body).toEqual({ message: 'ลบห้องแล้ว' });
+      expect(await statusOf(room.roomId)).toBe('ARCHIVED');
+      const kept = await db.selectFrom('bookings').select(['status', 'start_at', 'end_at']).where('id', '=', booking).executeTakeFirstOrThrow();
+      expect(kept).toEqual({ status, start_at: startAt, end_at: endAt });
+      expect(sent).toEqual([]);
     });
   });
 
