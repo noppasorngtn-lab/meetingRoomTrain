@@ -251,7 +251,11 @@ export function RoomFormPage() {
             {/* GAP-mrr-028: "none to choose" is said only of an answered, empty list; reopening the page asks again. */}
             {!facilities && (
               <span className="help">
-                {facilitiesFailed ? 'โหลดสิ่งอำนวยความสะดวกไม่สำเร็จ การบันทึกจะคงรายการเดิมของห้องไว้' : 'กำลังโหลดสิ่งอำนวยความสะดวก…'}
+                {!facilitiesFailed
+                  ? 'กำลังโหลดสิ่งอำนวยความสะดวก…'
+                  : room
+                    ? 'โหลดสิ่งอำนวยความสะดวกไม่สำเร็จ การบันทึกจะคงรายการเดิมของห้องไว้'
+                    : 'โหลดสิ่งอำนวยความสะดวกไม่สำเร็จ ถ้าบันทึกตอนนี้ ห้องจะไม่มีสิ่งอำนวยความสะดวก'}
               </span>
             )}
             {facilities?.length === 0 && <span className="help">ไม่มีสิ่งอำนวยความสะดวกให้เลือก</span>}

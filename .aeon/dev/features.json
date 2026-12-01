@@ -5541,6 +5541,21 @@
             "cmd": "npx vitest run ; npm run build  (in apps/web)",
             "result": "Test Files 21 passed (21) · Tests 341 passed (341) · build exit 0. e2e (Playwright) not run, containers not rebuilt",
             "at": "2026-12-01"
+          },
+          {
+            "cmd": "npx vitest run src/__tests__/room-admin.test.tsx  (in apps/web, ADR-026 tests on the old source)",
+            "result": "Tests 1 failed | 46 passed (47): the new-room unread test failed; the edit-room unread test passed there, as the old text is the edit text",
+            "at": "2026-12-01"
+          },
+          {
+            "cmd": "npx vitest run src/__tests__/room-admin.test.tsx  (after the change; then a negative check with one temporary edit so the new-room text is always shown, source restored from a byte copy)",
+            "result": "Tests 47 passed (47) · negative check: 1 failed | 46 passed, the edit-room unread test failed",
+            "at": "2026-12-01"
+          },
+          {
+            "cmd": "npx vitest run ; npm run build  (in apps/web)",
+            "result": "Test Files 21 passed (21) · Tests 342 passed (342) · build exit 0. e2e (Playwright) not run, containers not rebuilt",
+            "at": "2026-12-01"
           }
         ],
         "last_error": null,

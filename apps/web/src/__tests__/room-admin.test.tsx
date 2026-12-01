@@ -360,6 +360,7 @@ describe('FE-mrr-013 room form (UI-mrr-013)', () => {
   const NONE = 'ไม่มีสิ่งอำนวยความสะดวกให้เลือก';
   const LOADING = 'กำลังโหลดสิ่งอำนวยความสะดวก…';
   const UNREAD = 'โหลดสิ่งอำนวยความสะดวกไม่สำเร็จ การบันทึกจะคงรายการเดิมของห้องไว้';
+  const UNREAD_NEW = 'โหลดสิ่งอำนวยความสะดวกไม่สำเร็จ ถ้าบันทึกตอนนี้ ห้องจะไม่มีสิ่งอำนวยความสะดวก';
   const field = () => within(screen.getByTestId('ui-mrr-013-ent-005-facility'));
 
   it('GAP-mrr-028 while the list of facilities has not arrived, the field says it is loading and not that there are none', () => {
@@ -371,14 +372,36 @@ describe('FE-mrr-013 room form (UI-mrr-013)', () => {
     expect(field().queryByText(UNREAD)).not.toBeInTheDocument();
   });
 
-  it('GAP-mrr-028 when the list of facilities cannot be read, the field says so, with no button, and not that there are none', async () => {
+  it('GAP-mrr-028 editing a room whose list of facilities cannot be read, the field says the save keeps what the room has, with no button', async () => {
     replies[FACILITIES] = { status: 500 };
-    open('/UI-mrr-013');
+    replies[`/rooms/${ROOM_A}`] = { status: 200, body: detail() };
+    open(`/UI-mrr-013?room=${ROOM_A}`);
+    await waitFor(() => expect(screen.getByTestId('ui-mrr-013-ent-003-name')).toHaveValue('ห้อง A'));
 
     expect(await field().findByText(UNREAD)).toBeInTheDocument();
+    expect(field().queryByText(UNREAD_NEW)).not.toBeInTheDocument();
     expect(field().queryByText(LOADING)).not.toBeInTheDocument();
     expect(field().queryByText(NONE)).not.toBeInTheDocument();
     expect(field().queryByRole('button')).not.toBeInTheDocument();
+  });
+
+  it('ADR-026 adding a room while the list of facilities cannot be read, the field says a save now gives the room none — and the save does send none', async () => {
+    replies[FACILITIES] = { status: 500 };
+    replies['POST /rooms'] = { status: 201, body: { id: ROOM_B, message: SAVED } };
+    open('/UI-mrr-013');
+
+    expect(await field().findByText(UNREAD_NEW)).toBeInTheDocument();
+    expect(field().queryByText(UNREAD)).not.toBeInTheDocument();
+    expect(field().queryByText(NONE)).not.toBeInTheDocument();
+    expect(field().queryByRole('button')).not.toBeInTheDocument();
+
+    type('ui-mrr-013-ent-002-code', 'C');
+    type('ui-mrr-013-ent-003-name', 'ห้อง C');
+    type('ui-mrr-013-ent-003-capacity', '10');
+    fireEvent.click(screen.getByTestId('ui-mrr-013-save'));
+
+    await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent(SAVED));
+    expect(sent()[0].body).toMatchObject({ facilityIds: [] });
   });
 
   it('GAP-mrr-028 only an answered, empty list says there are none to choose', async () => {
