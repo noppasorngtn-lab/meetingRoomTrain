@@ -56,6 +56,9 @@ export default async function globalSetup(_config: FullConfig) {
   // The 51 report-paging rooms (support/report-fixture.ts, EX-mrr-128) are ACTIVE only while their case runs; a run that stopped halfway
   // would leave them ACTIVE and push other cases' room lists past one page.
   psql("update meeting_rooms set status = 'ARCHIVED' where code like 'E2E-PGR-%'");
+  // The same for the 21 rooms of the empty-last-page case (t1-screen-clicks.spec.ts, TC-RMM-UI012-108): left under maintenance by a run
+  // that stopped halfway, they would stay in the room list (UI-mrr-012) and in utilization reports issued later.
+  psql("update meeting_rooms set status = 'ARCHIVED' where code like 'E2E-PG-%'");
   // Bookings made by earlier runs cannot be deleted (their audit trail is append-only, BR-mrr-018), so on the E2E rooms
   // they pile up until no free hour is left — then `book()` has to move days and the cases that set the clock first
   // break. Cancelling them (a status change; the audit rows stay) gives the hours back. Only synthetic rows (title
