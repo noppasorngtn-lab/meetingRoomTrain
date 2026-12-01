@@ -1156,3 +1156,16 @@ Test Data Issue ข้างบนยังเปิดอยู่: ยัง�
 | QA review | QA_Noppasorn review แล้ว | ครอบรายการที่แจ้งว่าค้าง ณ commit `b448aa2`: `d23c966` (`t2-coverage-tables.md`, `req-handoff-test-links.md`) · `b448aa2` (`global-setup.ts`, §B44) · ข้อความ "ยังไม่ผ่าน QA review" ใน §B44 เป็นสถานะก่อนข้อนี้ | [Explicit] คำแจ้งของผู้ใช้ |
 
 ไม่ครอบ: การแก้ใด ๆ หลัง commit `b448aa2`
+
+## B46. QA review ของ T2 รอบ 2, T5 และ 14 แถว · 2026-12-01
+
+**ตามที่ผู้ใช้แจ้งในเซสชัน 2026-12-01 · AI ไม่ได้ลงนามแทน** · ข้อความที่แจ้ง: `QA_Noppasorn: review T2 , T5 และเรื่อง 14 แถว แล้ว`
+
+| เรื่อง | ผล | Tag |
+|---|---|---|
+| [T2 รอบ 2](t2-coverage-2026-12-01-r2.md) และ [matrix](t2-matrix-2026-12-01-r2.md) | QA review แล้ว ณ commit `b1847a8` | [Explicit] คำแจ้งของผู้ใช้ |
+| [T5 2026-12-01](t5-quality-gate-2026-12-01.md) | QA review แล้ว ณ commit `b1847a8` · การ review ไม่ใช่คำตัดสินของ PO | [Explicit] |
+| 14 แถวใน T2 §C.2.1 (กลุ่ม ก. สคริปต์ 4 · ข. Requirement ID 3 · ค. Note 7) | QA review แล้ว · คำแจ้งไม่ได้แยกกลุ่ม AI บันทึกว่าครอบทั้ง 14 แถว (T2R2-Q1 · T5 F-1) | [Explicit] คำแจ้ง · การอ่านว่าครอบทุกกลุ่มเป็นของ AI |
+| G1 (c) | เหตุที่ยืนยันไม่ได้ (14 แถว) ปิดแล้วตามคำแจ้ง · สถานะใหม่อยู่ใน T5 | [Inferred] |
+
+ไม่ครอบ: การแก้ใด ๆ หลัง commit `b1847a8` · ไม่ได้ปิด finding, ไม่ได้จัด Severity และไม่ได้ตอบคำถาม [TBD] ข้ออื่น
