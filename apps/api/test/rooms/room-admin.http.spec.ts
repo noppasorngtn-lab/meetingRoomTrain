@@ -228,7 +228,7 @@ describe('FE-mrr-034 /rooms · /facilities (API-020 · API-021 · API-023 · API
   });
 
   it.each([
-    ['AC-mrr-166 a General User', 'GENERAL_USER'],
+    ['AC-mrr-088 · AC-mrr-166 a General User', 'GENERAL_USER'],
     ['AC-mrr-170 a System Administrator', 'SYSTEM_ADMINISTRATOR'],
   ] as const)('%s asking GET /facilities?active=all gets 403 เฉพาะผู้ดูแลห้องเท่านั้นที่จัดการข้อมูลห้องได้ and no list', async (_, role) => {
     await db.insertInto('facilities').values([{ name: 'โปรเจกเตอร์', active: false }, { name: 'ไมโครโฟน', active: true }]).execute();

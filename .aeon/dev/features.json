@@ -5258,6 +5258,21 @@
             "cmd": "npx jest ; npm run build  (in apps/api)",
             "result": "Test Suites: 40 passed, 40 total · Tests: 584 passed, 584 total · tsc -p tsconfig.build.json exit 0. e2e (Playwright) not run",
             "at": "2026-12-01"
+          },
+          {
+            "cmd": "npx jest test/rooms/room-admin.http.spec.ts -t \"AC-mrr-088\"  (in apps/api)",
+            "result": "1 passed, on the unchanged source: the existing AC-mrr-166 General User case over GET /facilities?active=all (the list UI-mrr-014 reads) now also cites AC-mrr-088 (T2R-Q3); the screen words of AC-mrr-088 are FE-mrr-013",
+            "at": "2026-12-01"
+          },
+          {
+            "cmd": "negative check: assertRoomAdministrator removed from listAllFacilities, same command, source restored from a byte copy (cmp equal)",
+            "result": "failed as expected: Expected 403, Received 200",
+            "at": "2026-12-01"
+          },
+          {
+            "cmd": "npm test -w apps/api",
+            "result": "Test Suites: 40 passed, 40 total · Tests: 584 passed, 584 total",
+            "at": "2026-12-01"
           }
         ],
         "last_error": null,
