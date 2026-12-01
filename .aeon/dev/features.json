@@ -3467,7 +3467,9 @@
         "AC-mrr-125",
         "AC-mrr-137",
         "AC-mrr-141",
-        "AC-mrr-145"
+        "AC-mrr-145",
+        "AC-mrr-177",
+        "AC-mrr-178"
       ],
       "traces_up": [
         {
@@ -3533,6 +3535,18 @@
         {
           "ref": "AC-mrr-145",
           "hash": "sha256:988b65284812917bf4737a9e95608a55ad39f5f2b33a156205571459dabd1953"
+        },
+        {
+          "ref": "AC-mrr-177",
+          "hash": "sha256:77f354a8f36f7e5ebbcac42f93368dfa2f9f69cb6ca6415a3ca682b1bb70bef4"
+        },
+        {
+          "ref": "AC-mrr-178",
+          "hash": "sha256:f522aa777d4e4eaae59a3ec17feb3eab582a50bf538a4ed5e4372f3062f1ba43"
+        },
+        {
+          "ref": "ENT-009",
+          "hash": "sha256:1121e1190f442bfe5220a5afeb3086b14b1c9ac13b45e18b8e63ef48774b0fb9"
         }
       ],
       "status": "draft",
@@ -3664,7 +3678,9 @@
         "AC-mrr-125",
         "AC-mrr-137",
         "AC-mrr-141",
-        "AC-mrr-145"
+        "AC-mrr-145",
+        "AC-mrr-177",
+        "AC-mrr-178"
       ],
       "traces_up": [
         {
@@ -3718,9 +3734,25 @@
         {
           "ref": "AC-mrr-145",
           "hash": "sha256:988b65284812917bf4737a9e95608a55ad39f5f2b33a156205571459dabd1953"
+        },
+        {
+          "ref": "AC-mrr-177",
+          "hash": "sha256:77f354a8f36f7e5ebbcac42f93368dfa2f9f69cb6ca6415a3ca682b1bb70bef4"
+        },
+        {
+          "ref": "AC-mrr-178",
+          "hash": "sha256:f522aa777d4e4eaae59a3ec17feb3eab582a50bf538a4ed5e4372f3062f1ba43"
+        },
+        {
+          "ref": "ENT-009",
+          "hash": "sha256:1121e1190f442bfe5220a5afeb3086b14b1c9ac13b45e18b8e63ef48774b0fb9"
+        },
+        {
+          "ref": "API-002",
+          "hash": "sha256:2fca112faaa0daad58cd0d3444a02e1b502b84e61f2312402d4e4bc2a1fa4ac9"
         }
       ],
-      "status": "validated",
+      "status": "draft",
       "build": {
         "iterations": 1,
         "proof": [
@@ -4267,7 +4299,7 @@
         },
         {
           "ref": "API-017",
-          "hash": "sha256:0c219e62c41b712850c794d6ff42a58f03040d9cf683e989bb24bb50501c158c"
+          "hash": "sha256:36a3e5fbe403eeb9946c5acad397a3f37e0c984ce6da882417a610689ed49b94"
         },
         {
           "ref": "API-018",
@@ -4302,7 +4334,7 @@
           "hash": "sha256:86394f6552e232a11c42aa0791fddf2bf0d6867cfbab2ba151d84550eacf63f7"
         }
       ],
-      "status": "validated",
+      "status": "draft",
       "build": {
         "iterations": 1,
         "proof": [
@@ -8858,8 +8890,8 @@
   "rollup": {
     "features_total": 42,
     "by_status": {
-      "validated": 31,
-      "draft": 11
+      "validated": 29,
+      "draft": 13
     },
     "by_origin": {
       "new": 12,

@@ -2,464 +2,6 @@
   "module": "mrr",
   "features": [
     {
-      "id": "FE-mrr-009",
-      "title_th": "แก้ไขหรือยกเลิกการจองแทนผู้จอง — หน้าจอ",
-      "app_ref": "frontend-web",
-      "type": "command",
-      "origin": "change",
-      "files_planned": [],
-      "depends_on": [
-        "FE-mrr-022",
-        "FE-mrr-030",
-        "FE-mrr-038"
-      ],
-      "acceptance_refs": [
-        "AC-mrr-028",
-        "AC-mrr-029",
-        "AC-mrr-042",
-        "AC-mrr-053",
-        "AC-mrr-055",
-        "AC-mrr-086",
-        "AC-mrr-120",
-        "AC-mrr-125",
-        "AC-mrr-137",
-        "AC-mrr-141",
-        "AC-mrr-145"
-      ],
-      "traces_up": [
-        {
-          "ref": "UC-mrr-009"
-        },
-        {
-          "ref": "AC-mrr-028"
-        },
-        {
-          "ref": "AC-mrr-029"
-        },
-        {
-          "ref": "AC-mrr-042"
-        },
-        {
-          "ref": "AC-mrr-053"
-        },
-        {
-          "ref": "AC-mrr-055"
-        },
-        {
-          "ref": "UI-mrr-010"
-        },
-        {
-          "ref": "AC-mrr-086"
-        },
-        {
-          "ref": "AC-mrr-120"
-        },
-        {
-          "ref": "AC-mrr-125"
-        },
-        {
-          "ref": "AC-mrr-137"
-        },
-        {
-          "ref": "AC-mrr-141"
-        },
-        {
-          "ref": "AC-mrr-145"
-        }
-      ],
-      "status": "validated"
-    },
-    {
-      "id": "FE-mrr-014",
-      "title_th": "ปิดปรับปรุงหรือเปิดใช้งานห้อง — หน้าจอ",
-      "app_ref": "frontend-web",
-      "type": "command",
-      "origin": "new",
-      "files_planned": [],
-      "depends_on": [
-        "FE-mrr-022",
-        "FE-mrr-035",
-        "FE-mrr-034",
-        "FE-mrr-013"
-      ],
-      "acceptance_refs": [
-        "AC-mrr-016",
-        "AC-mrr-081"
-      ],
-      "traces_up": [
-        {
-          "ref": "UC-mrr-014"
-        },
-        {
-          "ref": "AC-mrr-016"
-        },
-        {
-          "ref": "AC-mrr-081"
-        },
-        {
-          "ref": "UI-mrr-012"
-        }
-      ],
-      "status": "validated"
-    },
-    {
-      "id": "FE-mrr-017",
-      "title_th": "ส่ง Email แจ้งเหตุการณ์การจอง",
-      "app_ref": "api",
-      "type": "command",
-      "origin": "change",
-      "files_planned": [],
-      "depends_on": [],
-      "acceptance_refs": [
-        "AC-mrr-019",
-        "AC-mrr-021",
-        "AC-mrr-022",
-        "AC-mrr-024",
-        "AC-mrr-060",
-        "AC-mrr-061",
-        "AC-mrr-062",
-        "AC-mrr-063",
-        "AC-mrr-116",
-        "AC-mrr-118",
-        "AC-mrr-119",
-        "AC-mrr-120",
-        "AC-mrr-121",
-        "AC-mrr-127",
-        "AC-mrr-135",
-        "AC-mrr-137",
-        "AC-mrr-144",
-        "AC-mrr-145",
-        "AC-mrr-146",
-        "AC-mrr-147",
-        "AC-mrr-149",
-        "AC-mrr-150"
-      ],
-      "traces_up": [
-        {
-          "ref": "UC-mrr-017"
-        },
-        {
-          "ref": "AC-mrr-019"
-        },
-        {
-          "ref": "AC-mrr-021"
-        },
-        {
-          "ref": "AC-mrr-022"
-        },
-        {
-          "ref": "AC-mrr-024"
-        },
-        {
-          "ref": "AC-mrr-060"
-        },
-        {
-          "ref": "AC-mrr-061"
-        },
-        {
-          "ref": "AC-mrr-062"
-        },
-        {
-          "ref": "AC-mrr-063"
-        },
-        {
-          "ref": "AC-mrr-116"
-        },
-        {
-          "ref": "AC-mrr-118"
-        },
-        {
-          "ref": "AC-mrr-119"
-        },
-        {
-          "ref": "AC-mrr-120"
-        },
-        {
-          "ref": "AC-mrr-121"
-        },
-        {
-          "ref": "AC-mrr-127"
-        },
-        {
-          "ref": "ENT-001"
-        },
-        {
-          "ref": "ENT-007"
-        },
-        {
-          "ref": "ENT-008"
-        },
-        {
-          "ref": "AC-mrr-135"
-        },
-        {
-          "ref": "AC-mrr-137"
-        },
-        {
-          "ref": "AC-mrr-144"
-        },
-        {
-          "ref": "AC-mrr-145"
-        },
-        {
-          "ref": "AC-mrr-146"
-        },
-        {
-          "ref": "AC-mrr-147"
-        },
-        {
-          "ref": "AC-mrr-149"
-        },
-        {
-          "ref": "AC-mrr-150"
-        }
-      ],
-      "status": "validated"
-    },
-    {
-      "id": "FE-mrr-018",
-      "title_th": "เตือนก่อนเริ่มประชุม 15 นาที",
-      "app_ref": "api",
-      "type": "batch",
-      "origin": "change",
-      "files_planned": [],
-      "depends_on": [
-        "FE-mrr-017"
-      ],
-      "acceptance_refs": [
-        "AC-mrr-020",
-        "AC-mrr-023",
-        "AC-mrr-025",
-        "AC-mrr-064",
-        "AC-mrr-065",
-        "AC-mrr-073",
-        "AC-mrr-074",
-        "AC-mrr-075",
-        "AC-mrr-114",
-        "AC-mrr-115",
-        "AC-mrr-136",
-        "AC-mrr-138",
-        "AC-mrr-150"
-      ],
-      "traces_up": [
-        {
-          "ref": "UC-mrr-018"
-        },
-        {
-          "ref": "AC-mrr-020"
-        },
-        {
-          "ref": "AC-mrr-023"
-        },
-        {
-          "ref": "AC-mrr-025"
-        },
-        {
-          "ref": "AC-mrr-064"
-        },
-        {
-          "ref": "AC-mrr-065"
-        },
-        {
-          "ref": "AC-mrr-073"
-        },
-        {
-          "ref": "AC-mrr-074"
-        },
-        {
-          "ref": "AC-mrr-075"
-        },
-        {
-          "ref": "AC-mrr-114"
-        },
-        {
-          "ref": "AC-mrr-115"
-        },
-        {
-          "ref": "ENT-007"
-        },
-        {
-          "ref": "ENT-008"
-        },
-        {
-          "ref": "AC-mrr-136"
-        },
-        {
-          "ref": "AC-mrr-138"
-        },
-        {
-          "ref": "AC-mrr-150"
-        }
-      ],
-      "status": "validated"
-    },
-    {
-      "id": "FE-mrr-019",
-      "title_th": "ยกเลิกการจองที่ค้างรออนุมัติเมื่อถึงเวลาเริ่ม",
-      "app_ref": "api",
-      "type": "batch",
-      "origin": "new",
-      "files_planned": [],
-      "depends_on": [
-        "FE-mrr-017"
-      ],
-      "acceptance_refs": [
-        "AC-mrr-048",
-        "AC-mrr-049",
-        "AC-mrr-050"
-      ],
-      "traces_up": [
-        {
-          "ref": "UC-mrr-019"
-        },
-        {
-          "ref": "AC-mrr-048"
-        },
-        {
-          "ref": "AC-mrr-049"
-        },
-        {
-          "ref": "AC-mrr-050"
-        },
-        {
-          "ref": "ENT-007"
-        }
-      ],
-      "status": "validated"
-    },
-    {
-      "id": "FE-mrr-023",
-      "title_th": "ดูปฏิทินการใช้ห้อง — ฝั่ง API",
-      "app_ref": "api",
-      "type": "command",
-      "origin": "new",
-      "files_planned": [],
-      "depends_on": [],
-      "acceptance_refs": [
-        "AC-mrr-066",
-        "AC-mrr-067",
-        "AC-mrr-068",
-        "AC-mrr-069"
-      ],
-      "traces_up": [
-        {
-          "ref": "UC-mrr-002"
-        },
-        {
-          "ref": "AC-mrr-066"
-        },
-        {
-          "ref": "AC-mrr-067"
-        },
-        {
-          "ref": "AC-mrr-068"
-        },
-        {
-          "ref": "AC-mrr-069"
-        },
-        {
-          "ref": "API-003"
-        },
-        {
-          "ref": "ENT-002"
-        },
-        {
-          "ref": "ENT-007"
-        },
-        {
-          "ref": "ENT-008"
-        }
-      ],
-      "status": "validated"
-    },
-    {
-      "id": "FE-mrr-026",
-      "title_th": "ยกเลิกการจองของตนเอง — ฝั่ง API",
-      "app_ref": "api",
-      "type": "command",
-      "origin": "change",
-      "files_planned": [],
-      "depends_on": [
-        "FE-mrr-017"
-      ],
-      "acceptance_refs": [
-        "AC-mrr-009",
-        "AC-mrr-010",
-        "AC-mrr-026",
-        "AC-mrr-027",
-        "AC-mrr-054",
-        "AC-mrr-119",
-        "AC-mrr-135",
-        "AC-mrr-144"
-      ],
-      "traces_up": [
-        {
-          "ref": "UC-mrr-005"
-        },
-        {
-          "ref": "AC-mrr-009"
-        },
-        {
-          "ref": "AC-mrr-010"
-        },
-        {
-          "ref": "AC-mrr-026"
-        },
-        {
-          "ref": "AC-mrr-027"
-        },
-        {
-          "ref": "AC-mrr-054"
-        },
-        {
-          "ref": "AC-mrr-119"
-        },
-        {
-          "ref": "API-009"
-        },
-        {
-          "ref": "ENT-007"
-        },
-        {
-          "ref": "AC-mrr-135"
-        },
-        {
-          "ref": "AC-mrr-144"
-        }
-      ],
-      "status": "validated"
-    },
-    {
-      "id": "FE-mrr-027",
-      "title_th": "ดูการจองของฉัน — ฝั่ง API",
-      "app_ref": "api",
-      "type": "command",
-      "origin": "new",
-      "files_planned": [],
-      "depends_on": [],
-      "acceptance_refs": [
-        "AC-mrr-011"
-      ],
-      "traces_up": [
-        {
-          "ref": "UC-mrr-006"
-        },
-        {
-          "ref": "AC-mrr-011"
-        },
-        {
-          "ref": "API-006"
-        },
-        {
-          "ref": "API-007"
-        },
-        {
-          "ref": "ENT-007"
-        }
-      ],
-      "status": "validated"
-    },
-    {
       "id": "FE-mrr-030",
       "title_th": "แก้ไขหรือยกเลิกการจองแทนผู้จอง — ฝั่ง API",
       "app_ref": "api",
@@ -479,7 +21,9 @@
         "AC-mrr-125",
         "AC-mrr-137",
         "AC-mrr-141",
-        "AC-mrr-145"
+        "AC-mrr-145",
+        "AC-mrr-177",
+        "AC-mrr-178"
       ],
       "traces_up": [
         {
@@ -529,77 +73,127 @@
         },
         {
           "ref": "AC-mrr-145"
+        },
+        {
+          "ref": "AC-mrr-177"
+        },
+        {
+          "ref": "AC-mrr-178"
+        },
+        {
+          "ref": "ENT-009"
         }
       ],
       "status": "draft"
     },
     {
-      "id": "FE-mrr-033",
-      "title_th": "ดูร่องรอยการกระทำต่อการจอง — ฝั่ง API",
+      "id": "FE-mrr-009",
+      "title_th": "แก้ไขหรือยกเลิกการจองแทนผู้จอง — หน้าจอ",
+      "app_ref": "frontend-web",
+      "type": "command",
+      "origin": "change",
+      "files_planned": [],
+      "depends_on": [
+        "FE-mrr-022",
+        "FE-mrr-030",
+        "FE-mrr-038"
+      ],
+      "acceptance_refs": [
+        "AC-mrr-028",
+        "AC-mrr-029",
+        "AC-mrr-042",
+        "AC-mrr-053",
+        "AC-mrr-055",
+        "AC-mrr-086",
+        "AC-mrr-120",
+        "AC-mrr-125",
+        "AC-mrr-137",
+        "AC-mrr-141",
+        "AC-mrr-145",
+        "AC-mrr-177",
+        "AC-mrr-178"
+      ],
+      "traces_up": [
+        {
+          "ref": "UC-mrr-009"
+        },
+        {
+          "ref": "AC-mrr-028"
+        },
+        {
+          "ref": "AC-mrr-029"
+        },
+        {
+          "ref": "AC-mrr-042"
+        },
+        {
+          "ref": "AC-mrr-053"
+        },
+        {
+          "ref": "AC-mrr-055"
+        },
+        {
+          "ref": "UI-mrr-010"
+        },
+        {
+          "ref": "AC-mrr-086"
+        },
+        {
+          "ref": "AC-mrr-120"
+        },
+        {
+          "ref": "AC-mrr-125"
+        },
+        {
+          "ref": "AC-mrr-137"
+        },
+        {
+          "ref": "AC-mrr-141"
+        },
+        {
+          "ref": "AC-mrr-145"
+        },
+        {
+          "ref": "AC-mrr-177"
+        },
+        {
+          "ref": "AC-mrr-178"
+        },
+        {
+          "ref": "ENT-009"
+        },
+        {
+          "ref": "API-002"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "FE-mrr-032",
+      "title_th": "อนุมัติคำขอแก้ไขการจอง — ฝั่ง API",
       "app_ref": "api",
       "type": "command",
       "origin": "change",
       "files_planned": [],
       "depends_on": [],
       "acceptance_refs": [
-        "AC-mrr-052",
-        "AC-mrr-053",
-        "AC-mrr-054",
-        "AC-mrr-055",
-        "AC-mrr-056",
-        "AC-mrr-057",
-        "AC-mrr-058",
-        "AC-mrr-059",
-        "AC-mrr-121",
-        "AC-mrr-123",
-        "AC-mrr-124",
-        "AC-mrr-125",
-        "AC-mrr-132",
+        "AC-mrr-043",
+        "AC-mrr-044",
         "AC-mrr-133",
-        "AC-mrr-134"
+        "AC-mrr-134",
+        "AC-mrr-143",
+        "AC-mrr-148",
+        "AC-mrr-161"
       ],
       "traces_up": [
         {
-          "ref": "UC-mrr-012"
+          "ref": "UC-mrr-011"
         },
         {
-          "ref": "AC-mrr-052"
+          "ref": "AC-mrr-043"
         },
         {
-          "ref": "AC-mrr-053"
-        },
-        {
-          "ref": "AC-mrr-054"
-        },
-        {
-          "ref": "AC-mrr-055"
-        },
-        {
-          "ref": "AC-mrr-056"
-        },
-        {
-          "ref": "AC-mrr-057"
-        },
-        {
-          "ref": "AC-mrr-058"
-        },
-        {
-          "ref": "AC-mrr-059"
-        },
-        {
-          "ref": "AC-mrr-121"
-        },
-        {
-          "ref": "AC-mrr-123"
-        },
-        {
-          "ref": "AC-mrr-124"
-        },
-        {
-          "ref": "AC-mrr-125"
-        },
-        {
-          "ref": "AC-mrr-132"
+          "ref": "AC-mrr-044"
         },
         {
           "ref": "AC-mrr-133"
@@ -608,230 +202,35 @@
           "ref": "AC-mrr-134"
         },
         {
-          "ref": "API-016"
+          "ref": "API-017"
+        },
+        {
+          "ref": "API-018"
+        },
+        {
+          "ref": "API-019"
+        },
+        {
+          "ref": "ENT-007"
         },
         {
           "ref": "ENT-010"
+        },
+        {
+          "ref": "ENT-011"
+        },
+        {
+          "ref": "AC-mrr-143"
+        },
+        {
+          "ref": "AC-mrr-148"
+        },
+        {
+          "ref": "AC-mrr-161"
         }
       ],
-      "status": "validated"
-    },
-    {
-      "id": "FE-mrr-035",
-      "title_th": "ปิดปรับปรุงหรือเปิดใช้งานห้อง — ฝั่ง API",
-      "app_ref": "api",
-      "type": "command",
-      "origin": "change",
-      "files_planned": [],
-      "depends_on": [],
-      "acceptance_refs": [
-        "AC-mrr-016",
-        "AC-mrr-081"
-      ],
-      "traces_up": [
-        {
-          "ref": "UC-mrr-014"
-        },
-        {
-          "ref": "AC-mrr-016"
-        },
-        {
-          "ref": "AC-mrr-081"
-        },
-        {
-          "ref": "API-024"
-        },
-        {
-          "ref": "ENT-002"
-        },
-        {
-          "ref": "ENT-006"
-        },
-        {
-          "ref": "ENT-007"
-        }
-      ],
-      "status": "validated"
-    },
-    {
-      "id": "FE-mrr-036",
-      "title_th": "ออกและดูรายงานการใช้ห้อง — ฝั่ง API",
-      "app_ref": "api",
-      "type": "report",
-      "origin": "change",
-      "files_planned": [],
-      "depends_on": [],
-      "acceptance_refs": [
-        "AC-mrr-045",
-        "AC-mrr-046",
-        "AC-mrr-047",
-        "AC-mrr-070",
-        "AC-mrr-071",
-        "AC-mrr-072",
-        "AC-mrr-082",
-        "AC-mrr-083",
-        "AC-mrr-084",
-        "AC-mrr-085",
-        "AC-mrr-128",
-        "AC-mrr-129",
-        "AC-mrr-130",
-        "AC-mrr-131"
-      ],
-      "traces_up": [
-        {
-          "ref": "UC-mrr-016"
-        },
-        {
-          "ref": "AC-mrr-045"
-        },
-        {
-          "ref": "AC-mrr-046"
-        },
-        {
-          "ref": "AC-mrr-047"
-        },
-        {
-          "ref": "AC-mrr-070"
-        },
-        {
-          "ref": "AC-mrr-071"
-        },
-        {
-          "ref": "AC-mrr-072"
-        },
-        {
-          "ref": "AC-mrr-082"
-        },
-        {
-          "ref": "AC-mrr-083"
-        },
-        {
-          "ref": "AC-mrr-084"
-        },
-        {
-          "ref": "AC-mrr-085"
-        },
-        {
-          "ref": "AC-mrr-128"
-        },
-        {
-          "ref": "AC-mrr-129"
-        },
-        {
-          "ref": "AC-mrr-130"
-        },
-        {
-          "ref": "AC-mrr-131"
-        },
-        {
-          "ref": "API-028"
-        },
-        {
-          "ref": "API-029"
-        },
-        {
-          "ref": "API-030"
-        },
-        {
-          "ref": "ENT-002"
-        },
-        {
-          "ref": "ENT-006"
-        },
-        {
-          "ref": "ENT-007"
-        },
-        {
-          "ref": "ENT-012"
-        },
-        {
-          "ref": "ENT-013"
-        }
-      ],
-      "status": "validated"
-    },
-    {
-      "id": "FE-mrr-037",
-      "title_th": "ข้อมูลห้องและตัวเลือกอุปกรณ์เสริมสำหรับฟอร์มจอง — ฝั่ง API",
-      "app_ref": "api",
-      "type": "command",
-      "origin": "new",
-      "files_planned": [],
-      "depends_on": [],
-      "acceptance_refs": [
-        "AC-mrr-005",
-        "AC-mrr-032"
-      ],
-      "traces_up": [
-        {
-          "ref": "UC-mrr-003"
-        },
-        {
-          "ref": "AC-mrr-005"
-        },
-        {
-          "ref": "AC-mrr-032"
-        },
-        {
-          "ref": "API-002"
-        },
-        {
-          "ref": "API-022"
-        },
-        {
-          "ref": "ENT-002"
-        },
-        {
-          "ref": "ENT-003"
-        },
-        {
-          "ref": "ENT-004"
-        }
-      ],
-      "status": "validated"
-    },
-    {
-      "id": "FE-mrr-038",
-      "title_th": "ข้อมูลผู้ใช้ปัจจุบัน — ฝั่ง API",
-      "app_ref": "api",
-      "type": "command",
-      "origin": "new",
-      "files_planned": [],
-      "depends_on": [],
-      "acceptance_refs": [
-        "AC-mrr-086",
-        "AC-mrr-087",
-        "AC-mrr-088"
-      ],
-      "traces_up": [
-        {
-          "ref": "UC-mrr-020"
-        },
-        {
-          "ref": "API-035"
-        },
-        {
-          "ref": "AC-mrr-086"
-        },
-        {
-          "ref": "AC-mrr-087"
-        },
-        {
-          "ref": "AC-mrr-088"
-        }
-      ],
-      "status": "validated"
+      "status": "draft"
     }
   ],
-  "gaps": [
-    {
-      "id": "GAP-mrr-027",
-      "to": "req",
-      "about": "UC-mrr-009",
-      "question_th": "BR-mrr-002@v4 กำหนดกติกาอุปกรณ์เสริมเมื่อแก้การจอง แต่ตัวอย่างของ CHG-mrr-009 / CHG-mrr-010 ไม่มีข้อไหนเป็นกรณี Room Administrator แก้แทนผู้จองระหว่างประชุม (UC-mrr-009) จึงไม่มีเกณฑ์รับ · ขอตัวอย่าง 2 กรณี: (1) การจองมีอุปกรณ์เดิมที่ถูกปิดใช้แล้ว Room Administrator แก้แทนโดยคงอุปกรณ์นั้นไว้ บันทึกได้หรือไม่ และแสดงข้อความอะไร (2) Room Administrator เพิ่มอุปกรณ์ที่ปิดใช้ซึ่งไม่อยู่ในรายการเดิม (รวมการเพิ่มกลับหลังเอาออกแล้ว) ระบบตอบอย่างไร และแสดงข้อความอะไร",
-      "blocks": [
-        "FE-mrr-030"
-      ]
-    }
-  ]
+  "gaps": []
 }
