@@ -8538,7 +8538,7 @@
           "hash": "sha256:2410beace2a7dfc980ed48bd16736acb26a106367b448cdac17435502b8732e8"
         }
       ],
-      "status": "draft",
+      "status": "validated",
       "build": {
         "iterations": 1,
         "proof": [
@@ -8556,11 +8556,36 @@
             "cmd": "powershell -File scripts/dev-test.ps1 -App frontend-web",
             "result": "Test Files 19 passed (19) · Tests 292 passed (292) · exit 0",
             "at": "2026-11-17"
+          },
+          {
+            "cmd": "powershell -NoProfile -File scripts/dev-test.ps1 -App frontend-web -Filter FE-mrr-044 (before the fix, new cases added)",
+            "result": "red: 1 failed (deleting the last room on page 2), 9 passed, 366 skipped (376)",
+            "at": "2026-12-01"
+          },
+          {
+            "cmd": "powershell -NoProfile -File scripts/dev-test.ps1 -App frontend-web -Filter AC-mrr-167 (negative check: temporary edit changing the confirm words)",
+            "result": "red: 1 failed, 375 skipped (376) · source restored",
+            "at": "2026-12-01"
+          },
+          {
+            "cmd": "powershell -NoProfile -File scripts/dev-build.ps1 -App frontend-web",
+            "result": "tsc --noEmit && vite build · built in 932ms · exit 0",
+            "at": "2026-12-01"
+          },
+          {
+            "cmd": "powershell -NoProfile -File scripts/dev-test.ps1 -App frontend-web -Filter FE-mrr-044",
+            "result": "Test Files 2 passed | 20 skipped (22) · Tests 10 passed | 366 skipped (376)",
+            "at": "2026-12-01"
+          },
+          {
+            "cmd": "powershell -NoProfile -File scripts/dev-test.ps1 -App frontend-web",
+            "result": "Test Files 22 passed (22) · Tests 376 passed (376)",
+            "at": "2026-12-01"
           }
         ],
         "last_error": null,
         "recorded_by": "Noppasorn",
-        "recorded_at": "2026-11-17"
+        "recorded_at": "2026-12-01"
       },
       "manifest": {
         "files": [
@@ -9251,8 +9276,8 @@
   "rollup": {
     "features_total": 42,
     "by_status": {
-      "validated": 36,
-      "draft": 6
+      "validated": 37,
+      "draft": 5
     },
     "by_origin": {
       "new": 12,

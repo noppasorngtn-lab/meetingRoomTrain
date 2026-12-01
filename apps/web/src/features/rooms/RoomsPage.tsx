@@ -1,7 +1,7 @@
 import { FormEvent, useCallback, useEffect, useState } from 'react';
 import { Navigate, useNavigate, useSearchParams } from 'react-router-dom';
 import { ApiError, getJson, postJson } from '../../shared/api';
-import { Pager } from '../../shared/Pager';
+import { Pager, useLeaveEmptyPage } from '../../shared/Pager';
 import { routeOf } from '../../shared/sitemap';
 import { ROOM_STATUS_LABEL, RoomStatus } from './status';
 
@@ -72,6 +72,7 @@ export function RoomsPage() {
   }, [page, query, archived]);
 
   useEffect(fetchPage, [fetchPage]);
+  useLeaveEmptyPage(load.kind === 'ready' ? load.data : null);
 
   const toggle = async (id: string) => {
     setToggling(id);
