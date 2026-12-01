@@ -59,7 +59,7 @@ test('[real] TC-BKG-UI006-105 เลือกอุปกรณ์เสริ�
   expect(equipmentOf(title)).toEqual(['E2E Projector', 'E2E Whiteboard']);
 });
 
-test('[real] TC-BKG-UI006-106 ส่งอุปกรณ์เสริมที่ไม่มีอยู่ (ยิงตรง) → ปฏิเสธ 400 และไม่เกิดการจอง (BR-mrr-002 · [Recommended] · ข้อความจากโค้ด [TBD])', async () => {
+test('[real] TC-BKG-UI006-106 ส่งอุปกรณ์เสริมที่ไม่มีอยู่ (ยิงตรง) → ปฏิเสธ 400 และไม่เกิดการจอง (EX-mrr-162 · BR-mrr-002@v4)', async () => {
   const title = `E2E อุปกรณ์ผิด ${RUN}`;
   const s = farSlot(9);
   const u1 = await as('u1');
@@ -70,7 +70,7 @@ test('[real] TC-BKG-UI006-106 ส่งอุปกรณ์เสริมท�
     },
   });
   expect(res.status()).toBe(400);
-  expect(await res.text()).toContain('ไม่พบอุปกรณ์เสริมบางรายการ'); // ข้อความนี้เป็นของโค้ด ไม่มี EX
+  expect(await res.text()).toContain('ไม่พบอุปกรณ์เสริมบางรายการ'); // ข้อความของ EX-mrr-162
   expect(psql(`select count(*) from bookings where title = '${title}'`)).toBe('0'); // ไม่รับการจองครึ่งทาง: ไม่มีทั้งการจองและแถวอุปกรณ์
   await u1.dispose();
 });

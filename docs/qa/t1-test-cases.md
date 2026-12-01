@@ -804,3 +804,74 @@ TC-AUD-UI010-114 และ TC-AUD-UI011-101: `Happy path` → `Positive` ตา�
 - §B23 บันทึกสภาพก่อนคำตัดสินนี้
 - การลง CSV ตามคำตัดสินนี้: **QA_Noppasorn review แล้ว** (ตามที่ผู้ใช้แจ้งในเซสชัน 2026-11-30 · ไม่ได้ระบุวันที่ review · AI ไม่ได้ลงนามแทน) · ช่อง `TBD` ของ Requirement 11 แถวยังเปิด
 
+
+## B25. T1 สำหรับ EX-mrr-151..176 (CHG-mrr-009 / 010) · 2026-12-01
+
+**สถานะ: AI-generated · ยังไม่ผ่าน QA review** · ที่มา: คำตอบ T2R-Q2 (EX-151..176 ต้องมี E2E · ตามที่ผู้ใช้แจ้งในเซสชัน) · ใช้ template T1 และ [test/CLAUDE.md](../../test/CLAUDE.md) · ผลรันอยู่ใน T3 ของวันเดียวกัน
+
+### A) Test Condition
+
+| Condition ID | Condition | Source | Tag |
+|---|---|---|---|
+| C25-01 | ลำดับและขอบของเวลาค้นหาและเวลาจองใหม่ | BR-mrr-001@v2 / EX-mrr-151..157 | [Explicit] |
+| C25-02 | อุปกรณ์เสริมที่ปิดใช้ หรือไม่มีอยู่ ตอนจอง แก้ และคำขอแก้ไข | BR-mrr-002@v4 / EX-mrr-158..164 | [Explicit] |
+| C25-03 | สิทธิ์และการแสดงรายการสิ่งอำนวยความสะดวก | BR-mrr-005@v3 / EX-mrr-165, 166, 169, 170 | [Explicit] |
+| C25-04 | ยืนยันก่อนลบห้อง และผลต่อการจองเดิม | BR-mrr-005@v3 / EX-mrr-167, 168, 171 | [Explicit] |
+| C25-05 | การตัดสินการจองของห้องที่ถูกลบ | BR-mrr-005@v3, 011@v2, 016@v2 / EX-mrr-172..176 | [Explicit] |
+
+### B) Test Case
+
+เคสใหม่ 20 เคส (`test/e2e/t1-chg009.spec.ts`) · แถวเดียวกันอยู่ใน `t1-test-cases.csv` (export)
+
+| TC ID | Requirement ID | Function | Screen | Scenario | Type | Pre-condition | Test Data | Steps | Expected Result | Priority | Test Level | Data Source | Automation | Tag | Note |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| TC-BKG-UI006-219 | BR-mrr-001@v2 / EX-mrr-157 (AC-mrr-157) | BKG | UI006 | จองโดยเวลาเริ่มเท่ากับเวลาสิ้นสุด | Boundary | ห้องของเคส ไม่ต้องอนุมัติ | เวลาเริ่ม = เวลาสิ้นสุด | 1. เปิดฟอร์มจอง 2. กรอกครบ 3. กดยืนยัน | แสดง "เวลาสิ้นสุดต้องหลังเวลาเริ่ม" · ไม่เกิดการจอง | High | E2E | real | Yes | AI-generated | AI-generated · ยังไม่ผ่าน QA review · Priority [Recommended] |
+| TC-BKG-UI006-220 | BR-mrr-001@v2 / EX-mrr-153 (AC-mrr-153) | BKG | UI006 | คำขอจองถึงระบบเมื่อเวลาเริ่มถึงแล้ว | Boundary | ห้องของเคส · ตั้งนาฬิกาแอปที่เวลาเริ่ม | slot สังเคราะห์ | 1. ตั้งนาฬิกา 2. POST /bookings | 400 "เวลาเริ่มต้องเป็นเวลาในอนาคต" · ไม่เกิดการจอง | High | E2E | real | Yes | AI-generated | AI-generated · ยังไม่ผ่าน QA review · Priority [Recommended] · นาฬิกาเดินต่อ จึงพิสูจน์ "เริ่ม ≤ ตอนนี้" ไม่ใช่เท่ากันพอดี · ขอบเท่ากันพอดีให้ดูเทส jest ที่อ้าง AC-mrr-153 |
+| TC-BKG-UI006-221 | BR-mrr-001@v2 / EX-mrr-154 (AC-mrr-154) | BKG | UI006 | เวลาเริ่มหลังเวลาปัจจุบัน 1 นาที | Boundary | ห้องของเคส · ตั้งนาฬิกาแอปก่อนเวลาเริ่ม 1 นาที | slot สังเคราะห์ | 1. ตั้งนาฬิกา 2. POST /bookings | 201 "จองห้องสำเร็จ" · เกิดการจอง 1 รายการ | High | E2E | real | Yes | AI-generated | AI-generated · ยังไม่ผ่าน QA review · Priority [Recommended] |
+| TC-BKG-UI006-222 | BR-mrr-002@v4 / EX-mrr-158 (AC-mrr-158) | BKG | UI006 | อุปกรณ์ที่เลือกไว้ถูกปิดใช้ก่อนกดจอง | Exception | อุปกรณ์ของเคสยังใช้งาน | E2E CHG facility | 1. เลือกอุปกรณ์ในฟอร์ม 2. ปิดใช้อุปกรณ์ 3. กดยืนยัน | แสดง "ไม่พบอุปกรณ์เสริมบางรายการ" · ไม่เกิดการจอง | High | E2E | real | Yes | AI-generated | AI-generated · ยังไม่ผ่าน QA review · Priority [Recommended] |
+| TC-BKG-UI006-223 | BR-mrr-005@v3 / EX-mrr-169 (AC-mrr-169) | BKG | UI006 | ฟอร์มจองไม่เสนออุปกรณ์ที่ปิดใช้ | Negative | อุปกรณ์หนึ่งปิดใช้ หนึ่งใช้งาน | E2E CHG facility | 1. เปิดฟอร์มจอง | แสดงเฉพาะอุปกรณ์ที่ใช้งาน | Medium | E2E | real | Yes | AI-generated | AI-generated · ยังไม่ผ่าน QA review · Priority [Recommended] |
+| TC-BKG-UI008-102 | BR-mrr-002@v4 / EX-mrr-159 (AC-mrr-159) | BKG | UI008 | แก้การจองโดยคงอุปกรณ์ที่ปิดใช้และเพิ่มอีกรายการ | Positive | การจองก่อนเริ่มมีอุปกรณ์ที่ปิดใช้ภายหลัง | E2E CHG facility | 1. เปิดหน้าแก้การจอง 2. เพิ่มอุปกรณ์ 3. บันทึก | "บันทึกการแก้ไขสำเร็จ" · อุปกรณ์ 2 รายการ | High | E2E | real | Yes | AI-generated | AI-generated · ยังไม่ผ่าน QA review · Priority [Recommended] |
+| TC-BKG-UI008-103 | BR-mrr-002@v4 / EX-mrr-160 (AC-mrr-160) | BKG | UI008 | เพิ่มอุปกรณ์ที่ปิดใช้กลับหลังเอาออกแล้ว | Boundary | เอาอุปกรณ์ที่ปิดใช้ออกและบันทึกแล้ว | E2E CHG facility | 1. เปิดหน้าแก้ ตรวจว่าไม่มีตัวเลือก 2. PATCH เพิ่มกลับ | 400 "ไม่พบอุปกรณ์เสริมบางรายการ" · การจองไม่มีอุปกรณ์ | High | E2E | real | Yes | AI-generated | AI-generated · ยังไม่ผ่าน QA review · Priority [Recommended] |
+| TC-APR-UI011-106 | BR-mrr-002@v4 / EX-mrr-161 (AC-mrr-161) | APR | UI011 | อุปกรณ์ในคำขอแก้ไขถูกปิดใช้ก่อนอนุมัติ | Exception | ประชุมจบ · มีคำขอแก้ไขเพิ่มอุปกรณ์ | E2E CHG facility · ra1, ra2 | 1. ra1 ส่งคำขอ 2. ปิดใช้อุปกรณ์ 3. ra2 อนุมัติ | ไม่อนุมัติ "ไม่พบอุปกรณ์เสริมบางรายการ" · การจองไม่มีอุปกรณ์ · คำขอยังรออนุมัติ | High | E2E | real | Yes | AI-generated | AI-generated · ยังไม่ผ่าน QA review · Priority [Recommended] · สั่งผ่าน API จริง · UI-mrr-010 ไม่ประกาศช่องอุปกรณ์เสริม |
+| TC-APR-UI010-112 | BR-mrr-002@v4 / EX-mrr-164 (AC-mrr-164) | APR | UI010 | หลังจบประชุมคงอุปกรณ์ที่ปิดใช้และเพิ่มอีกรายการ | Positive | ประชุมจบ · การจองมีอุปกรณ์ที่ปิดใช้ภายหลัง | เหตุผล "บันทึกอุปกรณ์ที่ใช้จริง" | 1. ra1 POST admin-edit | "ส่งคำขอแก้ไขแล้ว รอผู้ดูแลห้องคนอื่นอนุมัติ" · อุปกรณ์ของการจองยังเดิม · คำขอรออนุมัติ | Medium | E2E | real | Yes | AI-generated | AI-generated · ยังไม่ผ่าน QA review · Priority [Recommended] · สั่งผ่าน API จริง เพราะ UI-mrr-010 ไม่ประกาศช่องอุปกรณ์เสริม ดู T1R-Q1 |
+| TC-RMM-UI013-114 | BR-mrr-002@v4 / EX-mrr-163 (AC-mrr-163) | RMM | UI013 | เปิดห้องที่มีสิ่งอำนวยความสะดวกปิดใช้โดยไม่บันทึก | Positive | ห้องของเคสมีรายการที่ปิดใช้ภายหลัง | E2E CHG facility | 1. เปิด UI-mrr-013 ของห้อง | แสดง "สิ่งอำนวยความสะดวกที่ปิดใช้แล้ว 1 รายการจะไม่อยู่ในเวอร์ชันใหม่" · เวอร์ชันปัจจุบันยังเดิม | Medium | E2E | real | Yes | AI-generated | AI-generated · ยังไม่ผ่าน QA review · Priority [Recommended] |
+| TC-RMM-UI014-203 | BR-mrr-005@v3 / EX-mrr-165 (AC-mrr-165) | RMM | UI014 | หน้าสิ่งอำนวยความสะดวกแสดงรายการที่ปิดใช้และใช้งาน | Positive | รายการปิดใช้ 1 ใช้งาน 1 | E2E CHG facility | 1. Room Administrator เปิด UI-mrr-014 | แสดงทั้งสอง · ช่อง "ใช้งาน" ของรายการปิดใช้ไม่ถูกเลือก อีกรายการถูกเลือก | Medium | E2E | real | Yes | AI-generated | AI-generated · ยังไม่ผ่าน QA review · Priority [Recommended] · EX อยู่ใต้ BR-mrr-005 (ตรวจคู่กับ AC-mrr-165) |
+| TC-RMM-UI014-204 | BR-mrr-005@v3 / EX-mrr-170 (AC-mrr-170) | RMM | UI014 | System Administrator ขอรายการทั้งหมดรวมที่ปิดใช้ | Negative | ล็อกอิน System Administrator | — | 1. GET /facilities?active=all | 403 "เฉพาะผู้ดูแลห้องเท่านั้นที่จัดการข้อมูลห้องได้" · ไม่ได้รายการ | Critical | E2E | real | Yes | AI-generated | AI-generated · ยังไม่ผ่าน QA review · Priority [Recommended] |
+| TC-RMM-UI012-103 | BR-mrr-005@v3 / EX-mrr-167 (AC-mrr-167) | RMM | UI012 | กดลบห้องแล้วยกเลิกในกล่องยืนยัน | Negative | ห้องของเคสเปิดใช้งาน | E2E CHG room | 1. กดลบ 2. กดยกเลิก | ถามด้วย "ลบห้อง <ชื่อ>" และข้อความยืนยัน · ไม่ส่งคำขอลบ · ห้องและข้อมูลไม่เปลี่ยน | High | E2E | real | Yes | AI-generated | AI-generated · ยังไม่ผ่าน QA review · Priority [Recommended] |
+| TC-RMM-UI012-104 | BR-mrr-005@v3 / EX-mrr-168 (AC-mrr-168) | RMM | UI012 | ลบห้องที่มีการจอง CONFIRMED | Boundary | การจองพรุ่งนี้ 10:00–11:00 CONFIRMED · mailpit ว่าง | ห้องของเคส · tester@mrr.local | 1. ลบแล้วยืนยัน 2. อ่านห้อง การจอง mailpit | "ลบห้องแล้ว" · ARCHIVED · การจองสถานะและเวลาเดิม · ไม่มี Email | High | E2E | real | Yes | AI-generated | AI-generated · ยังไม่ผ่าน QA review · Priority [Recommended] · มีตัวควบคุมว่าตัวกรองเห็น Email การจองก่อนล้างกล่อง |
+| TC-RMM-UI012-105 | BR-mrr-005@v3 / EX-mrr-171 (AC-mrr-171) | RMM | UI012 | ลบห้องที่มีการจองรออนุมัติ | Boundary | การจองพรุ่งนี้ 10:00–11:00 PENDING_APPROVAL · mailpit ว่าง | ห้องของเคส · tester@mrr.local | 1. ลบแล้วยืนยัน 2. อ่านห้อง การจอง mailpit | "ลบห้องแล้ว" · ARCHIVED · การจองสถานะและเวลาเดิม · ไม่มี Email | High | E2E | real | Yes | AI-generated | AI-generated · ยังไม่ผ่าน QA review · Priority [Recommended] · การจองรออนุมัติไม่มี Email ตอนจอง จึงไม่มีตัวควบคุมของตัวกรองในเคสนี้ ใช้ตัวกรองเดียวกับ 104 |
+| TC-APR-UI009-108 | BR-mrr-005@v3 / EX-mrr-172 (AC-mrr-172) | APR | UI009 | อนุมัติการจองรออนุมัติของห้องที่ถูกลบ | Exception | ห้องถูกลบ · การจอง PENDING_APPROVAL | ra1 | 1. POST approve | "ห้องนี้เลิกใช้งานแล้ว อนุมัติการจองไม่ได้" · สถานะเดิม · ไม่มี Email | High | E2E | real | Yes | AI-generated | AI-generated · ยังไม่ผ่าน QA review · Priority [Recommended] · สั่งผ่าน API จริง |
+| TC-APR-JOB-104 | BR-mrr-005@v3 / BR-mrr-016@v2 / EX-mrr-173 (AC-mrr-173) | APR | JOB | ยกเลิกอัตโนมัติส่ง Email ไม่สำเร็จ แล้วอนุมัติก่อนรอบถัดไป | Boundary | ห้องถูกลบ · mailpit หยุดตอนงานรอบแรก | นาฬิกาแอป: เวลาเริ่ม และ +3 นาที | 1. หยุด mailpit รันงาน 2. เปิด mailpit อนุมัติ 3. รันงานอีกรอบ | อนุมัติไม่ได้ "ห้องนี้เลิกใช้งานแล้ว อนุมัติการจองไม่ได้" · รอบถัดไป CANCELLED และส่ง Email | High | E2E | real | Yes | AI-generated | AI-generated · ยังไม่ผ่าน QA review · Priority [Recommended] · สั่งผ่าน API จริง · หยุด container mailpit จริง |
+| TC-APR-UI010-113 | BR-mrr-005@v3 / BR-mrr-011@v2 / EX-mrr-174 (AC-mrr-174) | APR | UI010 | เปลี่ยนผลจากปฏิเสธเป็นอนุมัติของห้องที่ถูกลบ | Exception | การจอง REJECTED · ห้องถูกลบ | เหตุผล "ปฏิเสธผิดคน" | 1. POST decision APPROVED | ไม่เปลี่ยนผล ข้อความเดียวกับ 108 · ยัง REJECTED · ไม่มี Email | High | E2E | real | Yes | AI-generated | AI-generated · ยังไม่ผ่าน QA review · Priority [Recommended] · สั่งผ่าน API จริง |
+| TC-APR-UI009-109 | BR-mrr-005@v3 / EX-mrr-175 (AC-mrr-175) | APR | UI009 | ปฏิเสธการจองรออนุมัติของห้องที่ถูกลบ | Positive | ห้องถูกลบ · การจอง PENDING_APPROVAL | เหตุผล "ห้องเลิกใช้งาน" | 1. POST reject | "ปฏิเสธการจองสำเร็จ" · REJECTED | High | E2E | real | Yes | AI-generated | AI-generated · ยังไม่ผ่าน QA review · Priority [Recommended] · สั่งผ่าน API จริง |
+| TC-APR-UI010-114 | BR-mrr-005@v3 / EX-mrr-176 (AC-mrr-176) | APR | UI010 | เปลี่ยนผลจากอนุมัติเป็นปฏิเสธของห้องที่ถูกลบ | Positive | ห้องถูกลบ · การจอง APPROVED | เหตุผล "ห้องเลิกใช้งาน" | 1. POST decision REJECTED | "เปลี่ยนผลการอนุมัติสำเร็จ" · REJECTED | High | E2E | real | Yes | AI-generated | AI-generated · ยังไม่ผ่าน QA review · Priority [Recommended] · สั่งผ่าน API จริง |
+
+เคสเดิมที่ผูกกับ EX (ไม่สร้างซ้ำ)
+
+| TC ID | Requirement ID เดิม | Requirement ID ใหม่ | แก้สคริปต์ | Tag |
+|---|---|---|---|---|
+| TC-BKG-UI006-205 | BR-mrr-001@v1 | BR-mrr-001@v2 / EX-mrr-152 (AC-mrr-152) | ใส่ TC ID และตรวจว่าไม่ส่งคำขอ | [Recommended] |
+| TC-BKG-UI006-106 | BR-mrr-002@v2 ([Recommended]) · OQ-T1-13 · TBD - Require Business Confirmation | BR-mrr-002@v4 / EX-mrr-162 (AC-mrr-162) | ชื่อเคส | [Recommended] |
+| TC-BKG-UI004-104 | OQ-T1-11 · TBD - Require Business Confirmation | BR-mrr-001@v2 / EX-mrr-155 (AC-mrr-155) | ชื่อเคส | [Recommended] |
+| TC-BKG-UI004-105 | OQ-T1-11 · TBD - Require Business Confirmation | BR-mrr-001@v2 / EX-mrr-151 (AC-mrr-151) | ชื่อเคส | [Recommended] |
+| TC-BKG-UI004-106 | OQ-T1-11 · TBD - Require Business Confirmation | BR-mrr-001@v2 / EX-mrr-156 (AC-mrr-156) | เพิ่มข้อมูลและ assertion ตาม AC-156 | [Recommended] |
+| TC-RMM-UI013-112 | OQ-T1-12 · TBD - Require Business Confirmation | BR-mrr-005@v3 / EX-mrr-167 (เฉพาะข้อความถาม) | หัวไฟล์ (เนื้อเคสไม่เปลี่ยน) | [Recommended] |
+| TC-RMM-UI014-201 | ADR-007 (4) / ACL-041 (ข้อยกเว้นชั่วคราว · รอกฎหรือ EX จาก req · ไม่มี BR) | BR-mrr-005@v3 / EX-mrr-166 (AC-mrr-166) | ใส่ TC ID ในชื่อเคส | [Recommended] |
+
+negative check [Inferred จากผลรันในเครื่อง ไม่ได้เก็บใน repo]: ใส่ค่าคาดหวังผิดในสำเนาชั่วคราว เคสใหม่ล้ม 20/20 ที่ assertion ที่แก้ · TC-BKG-UI004-106 และ TC-BKG-UI006-205 ล้มตามคาด · เป็นการยืนยันว่า assertion อ่านค่าจริง ไม่ใช่การทำให้โค้ดแอปผิด · เคส 104/105 ใช้ assertion "ไม่มี Email" ร่วมกัน และตัวควบคุมของตัวกรองมีเฉพาะ 104
+
+### C) Test Data Requirement
+
+| ข้อมูล | วิธีเตรียม | Tag |
+|---|---|---|
+| ห้องและอุปกรณ์ของแต่ละเคส ขึ้นต้น `E2E CHG` | สร้างผ่าน API โดย Room Administrator | [Recommended] |
+| การเก็บกวาด | การจองที่มีร่องรอยลบไม่ได้ (BR-mrr-018) จึงปฏิเสธรายการที่ค้าง ลบ (archive) ห้อง และปิดใช้อุปกรณ์ · แถวเหล่านี้ค้างใน DB dev | [Explicit] BR-mrr-018 |
+| นาฬิกาแอปและ mailpit | `support/clock.ts`, `support/mail.ts` · คืนค่าหลังทุกเคส | [Inferred] |
+
+### D) Open Questions (TBD)
+
+| ID | คำถาม | ผู้ตอบที่เสนอ |
+|---|---|---|
+| T1R-Q1 | TBD - Require Business Confirmation: EX-mrr-164 ให้ Room Administrator เพิ่มอุปกรณ์หลังจบประชุม แต่ UI-mrr-010 ไม่ประกาศช่องอุปกรณ์เสริม และหน้าจอส่งเฉพาะหัวข้อกับเหตุผล ผู้ใช้ต้องทำผ่านหน้าจอได้หรือไม่ (เกี่ยวข้อง: EX-mrr-161 · GAP-mrr-027 เป็นเรื่องแก้แทนระหว่างประชุม) | design / BA |
+
+OQ-T1-11 (EX-151, 155, 156 ตอบแล้ว) · OQ-T1-12 (EX-167, 168, 171 ตอบแล้ว) · OQ-T1-13 (ข้อความของอุปกรณ์ที่ไม่มีอยู่ ตอบโดย EX-162 · TC-BKG-UI006-106): [Recommended] เสนอให้ QA ปิด · AI ไม่ได้ปิดเอง

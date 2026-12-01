@@ -92,12 +92,17 @@ test.describe('ตรวจข้อมูลก่อนจอง (BR-mrr-002)'
     expect(posted).toBe(false);
   });
 
-  test('[real] เวลาสิ้นสุดไม่หลังเวลาเริ่ม → แจ้งที่ช่องเวลาสิ้นสุด', async ({ page }) => {
+  test('[real] TC-BKG-UI006-205 เวลาสิ้นสุดไม่หลังเวลาเริ่ม → แจ้งที่ช่องเวลาสิ้นสุด ไม่ส่งคำขอจอง (EX-mrr-152)', async ({ page }) => {
     const s = freeSlot(9);
+    let posted = false;
+    page.on('request', (r) => {
+      if (r.method() === 'POST' && r.url().endsWith('/bookings')) posted = true;
+    });
     await openForm(page, open.id);
     await fillForm(page, { start: s.end, end: s.start }, 'เวลากลับด้าน');
     await page.getByTestId(T.confirm).click();
     await expect(page.getByText('เวลาสิ้นสุดต้องหลังเวลาเริ่ม')).toBeVisible();
+    expect(posted).toBe(false); // ระบบไม่รับการจอง
   });
 
   test('[real] หัวข้อเกิน 200 ตัวอักษรไม่รับ (overflow)', async ({ page }) => {

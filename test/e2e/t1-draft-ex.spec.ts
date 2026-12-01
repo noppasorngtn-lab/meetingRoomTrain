@@ -4,16 +4,17 @@ import { as, nearSlot, stateOf } from './support/world';
 import { uiDate } from './support/ui-format';
 
 /**
- * ร่าง EX A, B, C ใน docs/qa/req-request-ex-validation-delete-2026-11-18.md — ทุกเคส [Recommended]: req ยังไม่ได้ออก EX
- * ประโยคมาจากคำตัดสินของ PO/BA 2026-11-18 (ใช้ตามโค้ด) ไม่ใช่ BR/EX จึงยังไม่ใช่ [Explicit] · เมื่อ req ออก EX ให้ผูก TC เข้ากับ EX นั้น
- * D (กดไม่ยืนยันตอนลบ) และ E (ลบห้องที่มีการจอง) ยังไม่มีคำตอบ จึงไม่มีเคส — ห้ามเดาผล
+ * เคสเขียนจากร่าง EX A, B, C ใน docs/qa/req-request-ex-validation-delete-2026-11-18.md ตอนที่ req ยังไม่ได้ออก EX
+ * 2026-12-01 ผูกกับ EX จริงแล้ว (t1-test-cases.md §B25): 104 → EX-mrr-155 · 105 → EX-mrr-151 · 106 → EX-mrr-156 (BR-mrr-001@v2)
+ * TC-RMM-UI013-112 (ร่าง C) ตรงข้อความถามของ EX-mrr-167 แต่เดินทางกดยืนยัน · ร่าง D และ E ได้คำตอบแล้วใน EX-mrr-167, 168, 171
+ * เคสของสามข้อนั้นอยู่ใน t1-chg009.spec.ts · การปิด OQ-T1-11 / OQ-T1-12 เป็นของ QA
  */
 const MESSAGE = 'เวลาสิ้นสุดต้องหลังเวลาเริ่ม';
 const CONFIRM = 'การลบจะเลิกใช้ห้องถาวรและเปิดกลับไม่ได้ การจองเดิมคงไว้ ยืนยันลบหรือไม่';
 const psql = (sql: string) =>
   execFileSync('docker', ['exec', 'mrr-db-1', 'psql', '-U', 'mrr', '-d', 'mrr', '-At', '-c', sql], { encoding: 'utf8' }).trim();
 
-test.describe('ค้นหาห้องว่าง: ตรวจเวลา · ร่าง EX A/B', () => {
+test.describe('ค้นหาห้องว่าง: ตรวจเวลา · EX-mrr-151, 155, 156', () => {
   test.use({ storageState: stateOf('u1') });
 
   async function fill(page: import('@playwright/test').Page, date: string, start: string, end: string) {
@@ -30,10 +31,10 @@ test.describe('ค้นหาห้องว่าง: ตรวจเวลา
   };
 
   for (const [tc, label, start, end] of [
-    ['104', 'เวลาสิ้นสุดก่อนเวลาเริ่ม (14:00 → 13:00) · ร่าง EX A', '14:00', '13:00'],
-    ['105', 'เวลาเริ่มเท่ากับเวลาสิ้นสุด (14:00 → 14:00) · ร่าง EX B · ขอบ [start, end)', '14:00', '14:00'],
+    ['104', 'เวลาสิ้นสุดก่อนเวลาเริ่ม (14:00 → 13:00) · EX-mrr-155', '14:00', '13:00'],
+    ['105', 'เวลาเริ่มเท่ากับเวลาสิ้นสุด (14:00 → 14:00) · EX-mrr-151 · ขอบ [start, end)', '14:00', '14:00'],
   ] as const) {
-    test(`[real] TC-BKG-UI004-${tc} ${label} → ไม่ค้นหา แสดง "${MESSAGE}" ([Recommended] · BR [TBD] OQ-T1-11)`, async ({ page }) => {
+    test(`[real] TC-BKG-UI004-${tc} ${label} → ไม่ค้นหา แสดง "${MESSAGE}" (BR-mrr-001@v2)`, async ({ page }) => {
       const slot = nearSlot(13);
       const seen = searches(page);
       await fill(page, slot.date!, start, end);
@@ -52,13 +53,34 @@ test.describe('ค้นหาห้องว่าง: ตรวจเวลา
     });
   }
 
-  test('[real] TC-BKG-UI004-106 สิ้นสุดมากกว่าเริ่ม 1 นาที (14:00 → 14:01) → ค้นหาได้ ไม่มีข้อความตรวจเวลา · ขอบ BVA ฝั่งผ่าน ([Recommended] · OQ-T1-11)', async ({ page }) => {
-    const slot = nearSlot(14);
-    await fill(page, slot.date!, '14:00', '14:01');
-    await page.getByTestId('ui-mrr-004-search').click();
+  test('[real] TC-BKG-UI004-106 สิ้นสุดมากกว่าเริ่ม 1 นาที (14:00 → 14:01) ผู้เข้าร่วม 6 คน → ค้นหาได้ ไม่มีข้อความตรวจเวลา แสดงห้องพร้อมปุ่มไปหน้าจอง (EX-mrr-156 · BR-mrr-001@v2)', async ({ page }) => {
+    // ห้องของเคสเอง ความจุ 10 ตามตัวอย่าง · สิ่งอำนวยความสะดวกของเคสเองใช้กรองผล ให้ห้องไม่ตกไปหน้าถัดไป
+    const run = Date.now().toString(36).toUpperCase();
+    const ra1 = await as('ra1');
+    const made = await ra1.post('/facilities', { data: { name: `E2E CHG S156 ${run}` } });
+    expect(made.status(), await made.text()).toBe(201);
+    const facility = ((await made.json()) as { facility: { id: string; name: string } }).facility;
+    const name = `E2E CHG Search ${run}`;
+    const room = await ra1.post('/rooms', { data: { code: `E2E-CHG-S-${run}`, name, capacity: 10, photos: [], facilityIds: [facility.id], requiresApproval: false, approverId: null } });
+    expect(room.status(), await room.text()).toBe(201);
+    const roomId = ((await room.json()) as { id: string }).id;
+    try {
+      const slot = nearSlot(14);
+      await fill(page, slot.date!, '14:00', '14:01');
+      await page.getByTestId('ui-mrr-004-attendee-count').fill('6');
+      await page.getByTestId('ui-mrr-004-ent-004-name').getByLabel(facility.name, { exact: true }).check();
+      await page.getByTestId('ui-mrr-004-search').click();
 
-    await expect(page.getByRole('heading', { name: 'ผลการค้นหา' })).toBeVisible();
-    await expect(page.getByText(MESSAGE, { exact: true })).toHaveCount(0);
+      await expect(page.getByRole('heading', { name: 'ผลการค้นหา' })).toBeVisible();
+      await expect(page.getByText(MESSAGE, { exact: true })).toHaveCount(0);
+      const row = page.locator(`tr[data-row-key="${name}"]`);
+      await expect(row.getByTestId('ui-mrr-004-ent-003-capacity')).toHaveText('10 คน');
+      await expect(row.getByTestId('ui-mrr-004-book')).toHaveText('ไปหน้าจอง');
+    } finally {
+      await ra1.post(`/rooms/${roomId}/archive`);
+      await ra1.patch(`/facilities/${facility.id}`, { data: { active: false } });
+      await ra1.dispose();
+    }
   });
 });
 

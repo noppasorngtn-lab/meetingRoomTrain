@@ -101,7 +101,7 @@ test.describe('สิ่งอำนวยความสะดวก (UI-mrr-01
       has: page.locator(`input[value="${name}"]`),
     });
 
-  test('[real] ADR7-018a API-036: ผู้ดูแลห้องเห็นทุกรายการรวมที่ปิดใช้ · ผู้ใช้ทั่วไปถูกปฏิเสธ · API-002 เห็นเฉพาะที่ใช้งาน (GAP-mrr-018)', async () => {
+  test('[real] TC-RMM-UI014-201 (EX-mrr-166 · BR-mrr-005@v3) ADR7-018a API-036: ผู้ดูแลห้องเห็นทุกรายการรวมที่ปิดใช้ · ผู้ใช้ทั่วไปถูกปฏิเสธ · API-002 เห็นเฉพาะที่ใช้งาน (GAP-mrr-018)', async () => {
     const on = NAME('เปิด'), off = NAME('ปิด');
     await make(on);
     await make(off, false);
