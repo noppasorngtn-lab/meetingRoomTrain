@@ -266,3 +266,104 @@ describe('FE-mrr-009 edit or cancel on behalf of the booker (UI-mrr-010)', () =>
     expect(await screen.findByRole('heading', { level: 1, name: 'ขอรหัสเข้าสู่ระบบ' })).toBeInTheDocument();
   });
 });
+
+describe('ADR-028 the new end time on behalf of the booker (UI-mrr-010)', () => {
+  const END = 'ui-mrr-010-ent-007-end-at';
+  const MAILED = 'เปลี่ยนเวลาแล้ว ระบบจะส่ง Email แจ้งผู้จองและผู้เข้าร่วมทุกคน';
+  const setEnd = (value: string) => fireEvent.change(screen.getByTestId(END), { target: { value } });
+  const press = () => fireEvent.click(screen.getByTestId('ui-mrr-010-edit-on-behalf'));
+
+  it('AC-mrr-141 10:30 the end opens as 18/10/2026 11:00 with its help; 11:30 with a reason is sent, attendees are not — บันทึกการแก้ไขสำเร็จ and the slot reads 10:00–11:30', async () => {
+    replies[`POST ${ADMIN_EDIT}`] = () => {
+      booking = { ...booking, endAt: '2026-10-18T04:30:00.000Z' };
+      return { status: 200, body: { message: EDITED } };
+    };
+    open();
+    expect(await screen.findByTestId(END)).toHaveValue('18/10/2026 11:00');
+    expect(screen.getByText(MAILED)).toBeInTheDocument();
+    setEnd('18/10/2026 11:30');
+    type('ประชุมต่อเวลา');
+
+    press();
+
+    await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent(EDITED));
+    expect(posts()).toEqual([
+      { method: 'POST', url: ADMIN_EDIT, body: { title: 'ประชุมทีม', reason: 'ประชุมต่อเวลา', endAt: '2026-10-18T11:30:00+07:00' } },
+    ]);
+    await waitFor(() => expect(screen.getByTestId('ui-mrr-010-ent-007-start-at')).toHaveTextContent('18/10 10:00–11:30'));
+    await waitFor(() => expect(screen.getByTestId(END)).toHaveValue('18/10/2026 11:30'));
+  });
+
+  it('an end typed back to what it was is not sent', async () => {
+    replies[`POST ${ADMIN_EDIT}`] = { status: 200, body: { message: EDITED } };
+    open();
+    await screen.findByTestId(END);
+    setEnd('18/10/2026 11:30');
+    setEnd('18/10/2026 11:00');
+    type('ประชุมต่อเวลา');
+
+    press();
+
+    await waitFor(() => expect(posts()).toHaveLength(1));
+    expect(posts()[0].body).not.toHaveProperty('endAt');
+  });
+
+  it('an emptied end is asked for at the field and nothing is sent', async () => {
+    open();
+    await screen.findByTestId(END);
+    setEnd('');
+    type('ประชุมต่อเวลา');
+
+    press();
+
+    expect(await screen.findByText('กรุณาระบุเวลาสิ้นสุด')).toHaveAttribute('id', `${END}-error`);
+    expect(posts()).toEqual([]);
+  });
+
+  it.each(['เวลาสิ้นสุดต้องหลังเวลาเริ่ม', 'เวลาสิ้นสุดต้องเป็นเวลาในอนาคต'])(
+    'the api refuses the end — %s at the field, and what was typed stays', async (words) => {
+      replies[`POST ${ADMIN_EDIT}`] = { status: 400, body: { message: words, field: 'end' } };
+      open();
+      await screen.findByTestId(END);
+      setEnd('18/10/2026 10:15');
+      type('ประชุมต่อเวลา');
+
+      press();
+
+      expect(await screen.findByText(words)).toHaveAttribute('id', `${END}-error`);
+      expect(screen.getByTestId(END)).toHaveValue('18/10/2026 10:15');
+    },
+  );
+
+  it.each(['ห้องนี้ไม่ว่างในช่วงเวลาที่เลือก กรุณาเลือกเวลาอื่น', 'ห้องนี้ปิดปรับปรุง ไม่สามารถจองได้'])(
+    'the api answers %s — said on the page, the booking and what was typed stay', async (words) => {
+      replies[`POST ${ADMIN_EDIT}`] = { status: 409, body: { message: words } };
+      open();
+      await screen.findByTestId(END);
+      setEnd('18/10/2026 11:30');
+      type('ประชุมต่อเวลา');
+
+      press();
+
+      expect(await screen.findByRole('alert')).toHaveTextContent(words);
+      expect(screen.getByTestId(END)).toHaveValue('18/10/2026 11:30');
+      expect(screen.getByTestId('ui-mrr-010-ent-007-start-at')).toHaveTextContent('18/10 10:00–11:00');
+    },
+  );
+
+  it.each([
+    ['before the start', '2026-10-18T09:59:00+07:00', 'ROOM_ADMINISTRATOR'],
+    ['once the meeting has ended, when the edit is a request', '2026-10-18T11:00:00+07:00', 'ROOM_ADMINISTRATOR'],
+    ['to a System Administrator', '2026-10-18T10:30:00+07:00', 'SYSTEM_ADMINISTRATOR'],
+  ])('no end-time field %s', async (_what, now, role) => {
+    vi.setSystemTime(new Date(now));
+    replies['GET /auth/me'] = { status: 200, body: { fullName: 'X', role } };
+    open();
+    await loaded();
+    await waitFor(() => expect(calls.some((c) => c.url === '/auth/me')).toBe(true));
+    await screen.findByTestId('ui-mrr-010-back');
+
+    expect(screen.queryByTestId(END)).not.toBeInTheDocument();
+    expect(screen.queryByText(MAILED)).not.toBeInTheDocument();
+  });
+});

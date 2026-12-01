@@ -311,6 +311,32 @@ test.describe('อุปกรณ์เสริมที่ปิดใช้ (
     expect(equipmentOf(b.id)).toEqual([]);
     expect(trailOf(b.id)).toEqual(before);
   });
+
+  test('[real] TC-APR-UI010-117 ระหว่างประชุม RA เลื่อนเวลาสิ้นสุดบนหน้าจอพร้อมเหตุผล → บันทึกสำเร็จ ผู้เข้าร่วมเดิม มีร่องรอย และส่ง Email (AC-mrr-141 · ADR-028)', async ({ browser }) => {
+    const room = await makeRoom();
+    const slot = nearSlot(10, 2); // เผื่อชั่วโมงถัดไปไว้ให้เวลาสิ้นสุดใหม่
+    const title = `E2E CHG extend ${RUN}`;
+    const b = await bookIn(room.id, slot, title);
+    await settle();
+    const mailsBefore = (await mailsWith(title)).length;
+    const attendeesOf = () => psql(`select user_id from booking_attendees where booking_id = '${b.id}' order by user_id`);
+    const attendees = attendeesOf();
+    const now = later(slot.startAt, 30 * 60_000);
+    await setClock(now);
+    const v = await openAt(browser, 'ra1', `/UI-mrr-010?booking=${b.id}`, now);
+    const newEnd = later(slot.endAt, 30 * 60_000);
+    const local = new Date(newEnd.getTime() + 7 * 3_600_000).toISOString().slice(0, 16); // เวลาไทย
+    await v.page.getByTestId('ui-mrr-010-ent-007-end-at').fill(uiDateTime(local));
+    await v.page.getByTestId('ui-mrr-010-ent-010-reason').fill('ประชุมต่อเวลา');
+    await v.page.getByTestId('ui-mrr-010-edit-on-behalf').click();
+    await expect(v.page.getByText('บันทึกการแก้ไขสำเร็จ', { exact: true })).toBeVisible();
+    expect(psql(`select extract(epoch from end_at)::bigint from bookings where id = '${b.id}'`)).toBe(String(newEnd.getTime() / 1000));
+    expect(attendeesOf()).toBe(attendees);
+    expect(trailOf(b.id)).toEqual(['EDIT_ON_BEHALF|ประชุมต่อเวลา']);
+    await settle();
+    expect((await mailsWith(title)).length).toBe(mailsBefore + 1);
+    await v.close();
+  });
 });
 
 // ------------------------------------------------------------------ สิ่งอำนวยความสะดวกของห้อง (BR-mrr-002@v4 · BR-mrr-005@v3)

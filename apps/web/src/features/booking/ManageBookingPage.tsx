@@ -3,9 +3,9 @@ import { Navigate, useLocation, useNavigate, useSearchParams } from 'react-route
 import { ApiError, getJson, postJson } from '../../shared/api';
 import { getMe, Role } from '../../shared/me';
 import { routeOf } from '../../shared/sitemap';
-import { slotLabel } from '../../shared/time';
+import { bangkokInstant, bangkokLocal, slotLabel } from '../../shared/time';
 import { AuditTrail } from './AuditTrail';
-import { checkTitle, EquipmentChecks, Option, TitleField } from './fields';
+import { checkTitle, EquipmentChecks, Option, TimeField, TitleField } from './fields';
 import { BookingStatus, STATUS_LABEL } from './status';
 
 interface Booking {
@@ -55,7 +55,7 @@ const meetingUnderWay = (b: Booking): boolean =>
  * UI-mrr-010 — a Room Administrator's page for one booking, opened with ?booking=<id> from the
  * pending queue. The booking is read through API-007, which shows any booking to an administrator.
  * It carries the change of decision (API-013 · UC-mrr-008); while the meeting is under way, the edit
- * (API-014) and the cancellation (API-015) on behalf of the booker (UC-mrr-009); once it has ended,
+ * (API-014 — title, end time and equipment) and the cancellation (API-015) on behalf of the booker (UC-mrr-009); once it has ended,
  * the adjustment request (API-014 · UC-mrr-010) — the title and the equipment, both ways — and the booking's
  * trail (API-016 · UC-mrr-012), read again after each action here.
  */
@@ -71,6 +71,8 @@ export function ManageBookingPage() {
   const [title, setTitle] = useState('');
   const [titleError, setTitleError] = useState<string | null>(null);
   const [equipment, setEquipment] = useState<string[]>([]);
+  const [end, setEnd] = useState('');
+  const [endError, setEndError] = useState<string | null>(null);
   const [choices, setChoices] = useState<Option[] | 'loading' | 'failed'>('loading');
   const [failure, setFailure] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
@@ -82,6 +84,7 @@ export function ManageBookingPage() {
       .then((booking) => {
         setTitle(booking.title);
         setEquipment(booking.equipment.map((e) => e.id));
+        setEnd(bangkokLocal(booking.endAt));
         setLoad({ kind: 'ready', booking });
       })
       .catch((err) => {
@@ -156,15 +159,20 @@ export function ManageBookingPage() {
     setFailure(null);
     const titleProblem = checkTitle(title);
     const reasonProblem = reason.trim() ? null : 'กรุณาระบุเหตุผล';
+    // The end is the page's to change only while the meeting is under way (ADR-028).
+    const endProblem = !request && !end ? 'กรุณาระบุเวลาสิ้นสุด' : null;
     setTitleError(titleProblem);
     setReasonError(reasonProblem);
-    if (titleProblem || reasonProblem) return;
+    setEndError(endProblem);
+    if (titleProblem || reasonProblem || endProblem) return;
     setSaving(true);
     try {
       const before = load.kind === 'ready' ? load.booking.equipment.map((x) => x.id) : [];
       const done = await postJson<{ message: string }>(`/bookings/${bookingId}/admin-edit`, {
         title: title.trim(),
         reason: reason.trim(),
+        // A new time mails everyone (BR-mrr-007), so the end goes only when it moved.
+        ...(!request && load.kind === 'ready' && end !== bangkokLocal(load.booking.endAt) ? { endAt: bangkokInstant(end) } : {}),
         // Sent only when changed: equipment no longer offered stays on the booking untouched (BR-mrr-002@v4).
         ...(sameIds(equipment, before) ? {} : { equipmentIds: equipment }),
       });
@@ -177,6 +185,7 @@ export function ManageBookingPage() {
       if (err instanceof ApiError && err.status === 401) return setLoad({ kind: 'unauthorized' });
       if (err instanceof ApiError && err.status === 400 && err.field === 'reason') return setReasonError(err.message);
       if (err instanceof ApiError && err.status === 400 && err.field === 'title') return setTitleError(err.message);
+      if (err instanceof ApiError && err.status === 400 && (err.field === 'end' || err.field === 'endAt')) return setEndError(err.message);
       const fallback = request ? 'ส่งคำขอแก้ไขไม่สำเร็จ กรุณากดอีกครั้ง' : 'บันทึกการแก้ไขไม่สำเร็จ กรุณากดอีกครั้ง';
       setFailure(err instanceof ApiError && err.status !== 500 ? err.message : fallback);
     } finally {
@@ -191,6 +200,7 @@ export function ManageBookingPage() {
   const cancelOnBehalf = async () => {
     setFailure(null);
     setTitleError(null);
+    setEndError(null);
     // AC-mrr-029 · AC-mrr-055 — no reason, nothing is sent and the trail gets no entry.
     if (!reason.trim()) return setReasonError('กรุณาระบุเหตุผล');
     setReasonError(null);
@@ -309,7 +319,13 @@ export function ManageBookingPage() {
       {!acts && <div className="actions">{back}</div>}
       {acts && (
         <form className="card" noValidate onSubmit={onSubmit}>
-          {/* The admin-actions zone's order: equipment · reason. */}
+          {/* The admin-actions zone's order: end · equipment · reason. */}
+          {underWay && (
+            <>
+              <TimeField id="ui-mrr-010-ent-007-end-at" label="เวลาสิ้นสุด" value={end} onChange={setEnd} error={endError ?? undefined} />
+              <span className="help">เปลี่ยนเวลาแล้ว ระบบจะส่ง Email แจ้งผู้จองและผู้เข้าร่วมทุกคน</span>
+            </>
+          )}
           {editable && (
             <EquipmentChecks
               id="ui-mrr-010-ent-009-facility"
