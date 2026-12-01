@@ -9,7 +9,7 @@ status: validated
 kind: boundary
 proves: [BR-mrr-024@v1]
 has_ui: false
-timestamp: 2026-11-30T14:45:00+07:00
+timestamp: 2026-12-01T13:00:00+07:00
 spec_hash: sha256:3d90c5b2686b485ad5e4f5bf38bb2ecc87801702822d1958189f9b75efd74870
 ---
 

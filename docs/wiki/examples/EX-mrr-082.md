@@ -9,7 +9,7 @@ status: validated
 kind: alternate
 proves: [BR-mrr-012@v1]
 has_ui: true
-timestamp: 2026-11-30T14:45:00+07:00
+timestamp: 2026-12-01T13:00:00+07:00
 spec_hash: sha256:6feffacb9c06059371c7af3f3f5adef798b64d84e901cf1aca40e8c5394dc26d
 ---
 

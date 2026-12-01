@@ -12,7 +12,7 @@ numeric_type: decimal
 rounding_mode: HALF_UP
 golden: [GD-mrr-001]
 superseded_by: CALC-mrr-001@v2
-timestamp: 2026-11-30T14:45:00+07:00
+timestamp: 2026-12-01T13:00:00+07:00
 spec_hash: sha256:914f4db169de4e1ba70585821fd5bf981ad27388bd5de984c61653bb0930e220
 ---
 

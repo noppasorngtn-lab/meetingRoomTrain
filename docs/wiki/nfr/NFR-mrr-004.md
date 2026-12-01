@@ -8,7 +8,7 @@ id: NFR-mrr-004
 kind: availability
 belongs_to: REQ-mrr-001
 verified_by: log_analysis
-timestamp: 2026-11-30T14:45:00+07:00
+timestamp: 2026-12-01T13:00:00+07:00
 spec_hash: sha256:dcc277187bacb6fbb584d9ec9f217c048be65b9be4037aef6a70136d57e70c28
 ---
 

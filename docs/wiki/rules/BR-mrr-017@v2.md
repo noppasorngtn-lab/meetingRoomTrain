@@ -16,7 +16,7 @@ golden: []
 supersedes: BR-mrr-017@v1
 superseded_by: BR-mrr-017@v3
 provenance: [SRC-009, SRC-009, SRC-030, SRC-030, SRC-030, SRC-031, SRC-031, SRC-031]
-timestamp: 2026-11-30T14:45:00+07:00
+timestamp: 2026-12-01T13:00:00+07:00
 spec_hash: sha256:fbbe343391da9b50a0e9e5c86d48c783bdcbf1eb21dcb2e1ab92449a84526ca3
 ---
 

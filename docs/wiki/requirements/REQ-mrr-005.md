@@ -8,7 +8,7 @@ status: draft
 actor: General User · งานแจ้งเตือนตามเวลา (ระบบ)
 rules: [BR-mrr-007, BR-mrr-008, BR-mrr-019, BR-mrr-020, BR-mrr-023]
 domain_concepts: [UL-mrr-002, UL-mrr-006, UL-mrr-009]
-timestamp: 2026-11-30T14:45:00+07:00
+timestamp: 2026-12-01T13:00:00+07:00
 spec_hash: sha256:c78a200d2664212ded8bb91bbadd43fdb5eb10031b1f4eb0ac3fc3615d93b76b
 ---
 
