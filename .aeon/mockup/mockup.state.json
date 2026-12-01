@@ -267,7 +267,7 @@
         "trace.mockup.json"
       ],
       "attempts": 1,
-      "updatedAt": "2026-12-01T03:12:20Z"
+      "updatedAt": "2026-12-01T03:27:07Z"
     },
     {
       "id": "theme",
@@ -295,7 +295,7 @@
         "../../mockups/<UI-id>/<state>.html"
       ],
       "attempts": 1,
-      "updatedAt": "2026-12-01T03:12:33Z"
+      "updatedAt": "2026-12-01T03:27:08Z"
     },
     {
       "id": "handoff",
