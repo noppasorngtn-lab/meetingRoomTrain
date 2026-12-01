@@ -3,7 +3,7 @@
   "producedBy": "design · scripts/interfaces.mjs",
   "project": "mrr",
   "status": "approved",
-  "approvedAt": "2026-11-30T08:38:52Z",
+  "approvedAt": "2026-12-01T05:07:18Z",
   "approvedBy": "Noppasorn",
   "integrations": [
     {
@@ -126,7 +126,7 @@
       "id": "API-017",
       "name": "รายการคำขอแก้ไข",
       "operation": "GET /adjustment-requests?status=PENDING&page={n}",
-      "purpose": "คำขอแก้ไขการจองที่รออนุมัติ"
+      "purpose": "คำขอแก้ไขการจองที่รออนุมัติ · คำขอที่เปลี่ยนอุปกรณ์เสริมส่งชื่อของทุกรายการที่ขอมาด้วย รวมรายการที่ปิดใช้แล้ว"
     },
     {
       "id": "API-018",
