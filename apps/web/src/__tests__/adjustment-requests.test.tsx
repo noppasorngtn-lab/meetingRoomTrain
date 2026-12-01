@@ -203,6 +203,32 @@ describe('FE-mrr-011 adjustment requests page (UI-mrr-011)', () => {
     expect(screen.queryByRole('alert')).not.toBeInTheDocument();
   });
 
+  // BR-mrr-002@v4 — what the request ADDS is checked when it is approved; the api answers 400 with its words.
+  it.each([
+    [
+      'AC-mrr-143 the request adds U3, inactive by now',
+      { proposedChanges: { attendeeIds: ['u2', 'u3'] } },
+      'attendeeIds', 'ไม่พบผู้เข้าร่วมบางคนในรายชื่อผู้ใช้', 'ผู้เข้าร่วม: 2 คน',
+    ],
+    [
+      'AC-mrr-161 the request adds ไมโครโฟน, retired by now',
+      { proposedChanges: { equipmentIds: ['m'] }, proposedEquipment: [{ id: 'm', name: 'ไมโครโฟน' }] },
+      'equipmentIds', 'ไม่พบอุปกรณ์เสริมบางรายการ', 'อุปกรณ์: ไมโครโฟน',
+    ],
+  ])('%s: RA2 presses อนุมัติคำขอ — the api words show, no success, the request still รออนุมัติ', async (_, asked, field, message, line) => {
+    replies[LIST] = pageOf([row(asked)]);
+    replies[`POST /adjustment-requests/${REQUEST}/approve`] = { status: 400, body: { message, field } };
+    open();
+
+    fireEvent.click(await screen.findByTestId('ui-mrr-011-approve'));
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(message);
+    expect(screen.queryByRole('status')).not.toBeInTheDocument();
+    expect(screen.getByTestId('ui-mrr-011-ent-011-proposed-changes')).toHaveTextContent(line);
+    expect(screen.getByTestId('ui-mrr-011-ent-011-status')).toHaveTextContent('รออนุมัติ');
+    expect(screen.getByTestId('ui-mrr-011-approve')).toBeEnabled();
+  });
+
   it('a decision with no reason from the api still says it did not happen', async () => {
     replies[`POST /adjustment-requests/${REQUEST}/reject`] = { status: 500 };
     open();
