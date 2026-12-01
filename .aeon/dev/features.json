@@ -1241,9 +1241,9 @@
           "hash": "sha256:ffb5ba06c80f1dea9e2beed5ee5491ebd51820612404a999705cb16061d314a6"
         }
       ],
-      "status": "draft",
+      "status": "validated",
       "build": {
-        "iterations": 0,
+        "iterations": 1,
         "proof": [
           {
             "cmd": "powershell -File scripts/dev-build.ps1 -App frontend-web",
@@ -1304,11 +1304,31 @@
             "cmd": "cd test && npx playwright test e2e/t1-round2.spec.ts e2e/t1-equipment.spec.ts --project=chromium -g \"TC-BKG-UI006-107|TC-NTF-UI006-102|TC-BKG-UI006-104\" --reporter=list",
             "result": "3 passed (14.6s) · [real] TC-BKG-UI006-107 (EX-mrr-113) · TC-NTF-UI006-102 (EX-mrr-114) · TC-BKG-UI006-104 (EX-mrr-119) against docker stack mrr-* rebuilt from HEAD",
             "at": "2026-11-24"
+          },
+          {
+            "cmd": "powershell -NoProfile -File scripts/dev-test.ps1 -App frontend-web -Filter FE-mrr-003 (new cases, application code unchanged)",
+            "result": "Tests 39 passed | 354 skipped (393)",
+            "at": "2026-12-01"
+          },
+          {
+            "cmd": "powershell -NoProfile -File scripts/dev-test.ps1 -App frontend-web -Filter AC-mrr-001, 004, 154, 031, 003, 152, 157, 153, 158, 169 (negative checks, one temporary edit each: notice replaced, api words hidden on 409, end check removed, field error words dropped, inactive-inclusive facility list asked)",
+            "result": "red in each of the 10 runs: 1 failed, 392 skipped (393) · sources restored",
+            "at": "2026-12-01"
+          },
+          {
+            "cmd": "powershell -NoProfile -File scripts/dev-build.ps1 -App frontend-web",
+            "result": "tsc --noEmit && vite build · built in 903ms · exit 0",
+            "at": "2026-12-01"
+          },
+          {
+            "cmd": "powershell -NoProfile -File scripts/dev-test.ps1 -App frontend-web",
+            "result": "Test Files 22 passed (22) · Tests 393 passed (393)",
+            "at": "2026-12-01"
           }
         ],
         "last_error": null,
         "recorded_by": "Noppasorn",
-        "recorded_at": "2026-11-24"
+        "recorded_at": "2026-12-01"
       },
       "manifest": {
         "files": [
@@ -9386,8 +9406,8 @@
   "rollup": {
     "features_total": 42,
     "by_status": {
-      "validated": 38,
-      "draft": 4
+      "validated": 39,
+      "draft": 3
     },
     "by_origin": {
       "new": 12,
