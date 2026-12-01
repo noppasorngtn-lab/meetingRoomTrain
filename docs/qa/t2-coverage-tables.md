@@ -6,14 +6,15 @@ AC in design: **178** · EX in wiki: **178**
 
 | layers citing the AC | ACs |
 |---|---|
-| api + web + e2e | 109 |
-| api + e2e | 54 |
-| e2e | 14 |
+| api + web + e2e | 142 |
+| api + e2e | 27 |
+| e2e | 4 |
+| web + e2e | 4 |
 | api | 1 |
 
 ACs with no test citing them: none
 
-ACs with no API-layer test citing them: AC-mrr-135 (e2e), AC-mrr-136 (e2e), AC-mrr-138 (e2e), AC-mrr-144 (e2e), AC-mrr-146 (e2e), AC-mrr-147 (e2e), AC-mrr-148 (e2e), AC-mrr-149 (e2e), AC-mrr-151 (e2e), AC-mrr-155 (e2e), AC-mrr-156 (e2e), AC-mrr-167 (e2e), AC-mrr-168 (e2e), AC-mrr-171 (e2e)
+ACs with no API-layer test citing them: AC-mrr-135 (e2e), AC-mrr-136 (e2e), AC-mrr-138 (e2e), AC-mrr-144 (e2e), AC-mrr-146 (web+e2e), AC-mrr-147 (web+e2e), AC-mrr-149 (web+e2e), AC-mrr-167 (web+e2e)
 
 EX with no AC (expected only for superseded rules, e.g. BR-mrr-010@v1): none
 
@@ -67,10 +68,10 @@ EX with no AC (expected only for superseded rules, e.g. BR-mrr-010@v1): none
 | EX-mrr-010 | exception | TC-MYB-UI007-102 | ผู้ใช้อื่นยกเลิกการจองของคนอื่น (ยิงตรง) → ปฏิเสธ การจองคงเดิม · real |
 | EX-mrr-011 | alternate | TC-MYB-UI007-103 | การจองของฉันแสดงเฉพาะที่ตัวเองสร้าง · real |
 | EX-mrr-012 | happy | 10, 25 | approval room: PENDING_APPROVAL and its message, real |
-| EX-mrr-013 | happy | TC-APR-UI009-101 | Room Administrator อนุมัติ → อนุมัติแล้ว · real |
+| EX-mrr-013 | happy | TC-APR-UI009-101, TC-APR-UI009-110 | Room Administrator อนุมัติ → อนุมัติแล้ว · real; TC-APR-UI009-110 added in t1-screen-clicks.spec.ts (screen click, real; mapping by AI 2026-12-01, reviewed by QA_Noppasorn 2026-12-01, as the user reported; B41, B43) |
 | EX-mrr-014 | exception | TC-APR-UI009-102 | ผู้จองอนุมัติของตัวเอง (ยิงตรง) → ปฏิเสธ ยังรออนุมัติ · real |
 | EX-mrr-015 | happy | TC-RMM-UI013-101 | RA เพิ่มห้อง C ความจุ 10 ผ่านหน้าจอ → ข้อความสำเร็จ + ห้องถูกสร้าง · real (ห้องลบผ่าน API ไม่ได้ DQ-mrr-003 → ใช้รหัสคงที่แล้วลบด้วย SQL ก่อน/หลังเคส) |
-| EX-mrr-016 | happy | TC-RMM-UI012-101 | RA ตั้งห้องเป็นปิดปรับปรุง → การจองที่มีอยู่คงเดิม · real |
+| EX-mrr-016 | happy | TC-RMM-UI012-101, TC-RMM-UI012-106 | RA ตั้งห้องเป็นปิดปรับปรุง → การจองที่มีอยู่คงเดิม · real; TC-RMM-UI012-106 added in t1-screen-clicks.spec.ts (screen click, real; mapping by AI 2026-12-01, reviewed by QA_Noppasorn 2026-12-01, as the user reported; B41, B43) |
 | EX-mrr-017 | exception | TC-RMM-UI013-102 | General User POST /rooms/:id/versions -> 403, capacity unchanged, real |
 | EX-mrr-018 | exception | TC-RMM-UI013-103 | SA แก้ความจุห้อง (ยิงตรง) → ปฏิเสธ ความจุเดิม · real |
 | EX-mrr-019 | happy | TC-BKG-UI006-026, TC-BKG-UI006-108 | booker alone gets the booking mail; attendees get none (extension), real · negative check 2026-11-20: expecting u1+u2 as recipients fails with Received only tester@mrr.local (TC-BKG-UI006-108) |
@@ -99,7 +100,7 @@ EX with no AC (expected only for superseded rules, e.g. BR-mrr-010@v1): none
 | EX-mrr-042 | happy | TC-RMM-UI013-104 | RA กำหนดผู้อนุมัติประจำห้อง → บันทึกสำเร็จ กำหนดทีหลังได้ · real |
 | EX-mrr-043 | boundary | TC-APR-UI010-107 | edit after the end becomes an adjustment request (clock moved), real |
 | EX-mrr-044 | boundary | TC-APR-UI010-108 | edit during the meeting applies at once (clock moved), real |
-| EX-mrr-045 | happy | TC-APR-UI011-101 | another RA approves the request, real |
+| EX-mrr-045 | happy | TC-APR-UI011-101, TC-APR-UI011-107 | another RA approves the request, real; TC-APR-UI011-107 added in t1-screen-clicks.spec.ts (screen click, real; mapping by AI 2026-12-01, reviewed by QA_Noppasorn 2026-12-01, as the user reported; B41, B43) |
 | EX-mrr-046 | exception | TC-APR-UI011-102 | requester cannot approve own request, real |
 | EX-mrr-047 | happy | TC-RPT-RPT001-101 | ออกรายงานเดือนเดิมซ้ำหลังข้อมูลการจองเปลี่ยน → ฉบับใหม่ + ข้อความ · ฉบับเดิมยังอยู่ · real (เปลี่ยนข้อมูลด้วย SQL ไม่ผ่านคำขอแก้ไข) |
 | EX-mrr-048 | exception | TC-RPT-RPT001-102 | สั่งแก้ตัวเลขรายงานที่ออกแล้ว (ยิงตรง) → 409 + ข้อความ ตัวเลขคงเดิม · trigger append-only ของตารางก็ปฏิเสธ · real |
@@ -221,7 +222,7 @@ EX with no AC (expected only for superseded rules, e.g. BR-mrr-010@v1): none
 | EX-mrr-165 | happy | TC-RMM-UI014-203 | t1-chg009.spec.ts · real · AC-mrr-165 · mapping by AI 2026-12-01, reviewed by QA_Noppasorn 2026-12-01 (as the user reported; t1-test-cases.md B26) |
 | EX-mrr-166 | exception | TC-RMM-UI014-201 | existing case bound · real · AC-mrr-166 · mapping by AI 2026-12-01, reviewed by QA_Noppasorn 2026-12-01 (as the user reported; t1-test-cases.md B26) |
 | EX-mrr-167 | alternate | TC-RMM-UI012-103 | t1-chg009.spec.ts · real · AC-mrr-167 · mapping by AI 2026-12-01, reviewed by QA_Noppasorn 2026-12-01 (as the user reported; t1-test-cases.md B26) |
-| EX-mrr-168 | boundary | TC-RMM-UI012-104 | t1-chg009.spec.ts · real · AC-mrr-168 · mapping by AI 2026-12-01, reviewed by QA_Noppasorn 2026-12-01 (as the user reported; t1-test-cases.md B26) |
+| EX-mrr-168 | boundary | TC-RMM-UI012-104, TC-RMM-UI012-107 | t1-chg009.spec.ts · real · AC-mrr-168 · mapping by AI 2026-12-01, reviewed by QA_Noppasorn 2026-12-01 (as the user reported; t1-test-cases.md B26); TC-RMM-UI012-107 added in t1-screen-clicks.spec.ts (screen click, real; mapping by AI 2026-12-01, reviewed by QA_Noppasorn 2026-12-01, as the user reported; B41, B43) |
 | EX-mrr-169 | alternate | TC-BKG-UI006-223 | t1-chg009.spec.ts · real · AC-mrr-169 · mapping by AI 2026-12-01, reviewed by QA_Noppasorn 2026-12-01 (as the user reported; t1-test-cases.md B26) |
 | EX-mrr-170 | exception | TC-RMM-UI014-204 | t1-chg009.spec.ts · real · AC-mrr-170 · mapping by AI 2026-12-01, reviewed by QA_Noppasorn 2026-12-01 (as the user reported; t1-test-cases.md B26) |
 | EX-mrr-171 | boundary | TC-RMM-UI012-105 | t1-chg009.spec.ts · real · AC-mrr-171 · mapping by AI 2026-12-01, reviewed by QA_Noppasorn 2026-12-01 (as the user reported; t1-test-cases.md B26) |
