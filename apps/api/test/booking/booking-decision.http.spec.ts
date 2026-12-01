@@ -145,6 +145,21 @@ describe('FE-mrr-029 POST /bookings/:id/decision', () => {
     expect(await status()).toBe('REJECTED');
   });
 
+  it('AC-mrr-087 a System Administrator before the start reads the booking and its trail, is refused changing the decision, and it stays approved', async () => {
+    const sa = await seedUser(db, 'SA', 'SYSTEM_ADMINISTRATOR');
+    const read = (path: string) => request(app.getHttpServer()).get(path).set('x-test-user', sa);
+
+    const seen = await read(`/bookings/${booking}`);
+    const trail = await read(`/bookings/${booking}/audit`);
+    const res = await decide({ decision: 'REJECTED', reason: 'อนุมัติผิดห้อง' }, sa);
+
+    expect([seen.status, seen.body.title, seen.body.status]).toEqual([200, 'ประชุมลูกค้า', 'APPROVED']);
+    expect([trail.status, trail.body]).toEqual([200, []]);
+    expect([res.status, res.body.message]).toEqual([403, 'เฉพาะผู้ดูแลห้องเท่านั้นที่เปลี่ยนผลการอนุมัติได้']);
+    expect(await status()).toBe('APPROVED');
+    expect(mail.sent).toEqual([]);
+  });
+
   it('403 for a General User', async () => {
     const res = await decide({ decision: 'REJECTED', reason: 'อนุมัติผิดห้อง' }, u1);
 

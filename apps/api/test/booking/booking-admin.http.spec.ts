@@ -67,6 +67,24 @@ describe('FE-mrr-030 POST /bookings/:id/admin-edit · /admin-cancel', () => {
   };
   const row = () => db.selectFrom('bookings').select(['status', 'title', 'end_at']).where('id', '=', booking).executeTakeFirstOrThrow();
 
+  it('AC-mrr-086 at 10:30 a System Administrator reads the booking and its trail, is refused both commands on behalf, and the booking stays', async () => {
+    const sa = await seedUser(db, 'SA', 'SYSTEM_ADMINISTRATOR');
+    const read = (path: string) => request(app.getHttpServer()).get(path).set('x-test-user', sa);
+    const before = await row();
+
+    const seen = await read(`/bookings/${booking}`);
+    const trail = await read(`/bookings/${booking}/audit`);
+    const edited = await post('admin-edit', { title: 'ประชุมวางแผน', reason: 'ผู้จองพิมพ์หัวข้อผิด' }, sa);
+    const cancelled = await post('admin-cancel', { reason: 'ห้องต้องใช้จัดงานด่วน' }, sa);
+
+    expect([seen.status, seen.body.title, seen.body.status]).toEqual([200, 'ประชุมทีม', 'CONFIRMED']);
+    expect([trail.status, trail.body]).toEqual([200, []]);
+    expect([edited.status, edited.body.message]).toEqual([403, 'เฉพาะผู้ดูแลห้องเท่านั้นที่แก้แทนผู้จองได้']);
+    expect([cancelled.status, cancelled.body.message]).toEqual([403, 'เฉพาะผู้ดูแลห้องเท่านั้นที่ยกเลิกแทนผู้จองได้']);
+    expect(await row()).toEqual(before);
+    expect(mail.sent).toEqual([]);
+  });
+
   describe('admin-cancel (API-015)', () => {
     it('AC-mrr-028 200 ยกเลิกการจองสำเร็จ', async () => {
       const res = await post('admin-cancel', { reason: 'ห้องต้องใช้จัดงานด่วน' }, ra1);

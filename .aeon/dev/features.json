@@ -3161,11 +3161,26 @@
             "cmd": "powershell -NoProfile -File scripts/dev-test.ps1 -App api -Filter FE-mrr-029 (after a blank-line-only edit to booking-decision.spec.ts)",
             "result": "Tests: 537 skipped, 37 passed, 574 total",
             "at": "2026-11-30"
+          },
+          {
+            "cmd": "npx jest test/booking/booking-admin.http.spec.ts test/booking/booking-decision.http.spec.ts -t \"AC-mrr-08[67]\"  (in apps/api)",
+            "result": "2 passed on the unchanged source. AC-mrr-087 (this unit's file booking-decision.http.spec.ts) over HTTP: a System Administrator reads the booking and its trail ([] as in the example: this proves the read is allowed; AC-mrr-057 proves the entries are seen), gets 403 on the decision, the booking stays APPROVED, no mail. AC-mrr-086 is in booking-admin.http.spec.ts, a file of FE-mrr-030, which is draft (GAP-mrr-027) and is not recorded",
+            "at": "2026-12-01"
+          },
+          {
+            "cmd": "negative checks: one temporary edit per run, same command, source restored from a byte copy after each (cmp equal)",
+            "result": "both cases failed in each of the three runs: System Administrator passes assertRoomAdministrator · SYSTEM_ADMINISTRATOR removed from SEES_ALL (booking read) · SYSTEM_ADMINISTRATOR removed from READS_TRAIL (trail read)",
+            "at": "2026-12-01"
+          },
+          {
+            "cmd": "npx jest  (in apps/api)",
+            "result": "Test Suites: 40 passed, 40 total · Tests: 586 passed, 586 total",
+            "at": "2026-12-01"
           }
         ],
         "last_error": null,
         "recorded_by": "Noppasorn",
-        "recorded_at": "2026-11-30"
+        "recorded_at": "2026-12-01"
       },
       "manifest": {
         "files": [
