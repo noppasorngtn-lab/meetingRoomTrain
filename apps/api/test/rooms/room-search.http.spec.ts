@@ -199,12 +199,21 @@ describe('FE-mrr-041 GET /rooms/available (API-001 · UC-mrr-001)', () => {
   });
 
   describe('the request is checked before anything is looked up', () => {
-    it('answers 400 when the end is not after the start', async () => {
-      const equal = await search('/rooms/available?date=2026-10-18&start=14:00&end=14:00').expect(400);
-      const before = await search('/rooms/available?date=2026-10-18&start=14:00&end=13:00').expect(400);
+    it.each([
+      ['AC-mrr-151 the end equal to the start', '14:00'],
+      ['AC-mrr-155 the end before the start', '13:00'],
+    ])('%s: 400 เวลาสิ้นสุดต้องหลังเวลาเริ่ม', async (_what, end) => {
+      const res = await search(`/rooms/available?date=2026-10-18&start=14:00&end=${end}`).expect(400);
 
-      expect(equal.body.message).toBe('เวลาสิ้นสุดต้องหลังเวลาเริ่ม');
-      expect(before.body.message).toBe('เวลาสิ้นสุดต้องหลังเวลาเริ่ม');
+      expect(res.body.message).toBe('เวลาสิ้นสุดต้องหลังเวลาเริ่ม');
+    });
+
+    it('AC-mrr-156 14:00–14:01 for 6 people is searched, and room A (capacity 10) is listed', async () => {
+      await seedRoom(db, 'ห้อง A', admin, { capacity: 10 });
+
+      const res = await search('/rooms/available?date=2026-10-18&start=14:00&end=14:01&attendees=6').expect(200);
+
+      expect(res.body).toEqual([expect.objectContaining({ name: 'ห้อง A' })]);
     });
 
     it.each([

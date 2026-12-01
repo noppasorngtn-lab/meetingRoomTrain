@@ -8127,9 +8127,9 @@
           "hash": "sha256:3cd92386ed81d6fd2a7c1a7d0acda60853b6a94ef5ad0679c768b6b3fdf885a1"
         }
       ],
-      "status": "draft",
+      "status": "validated",
       "build": {
-        "iterations": 0,
+        "iterations": 1,
         "proof": [
           {
             "cmd": "powershell -File scripts/dev-build.ps1 -App api",
@@ -8160,11 +8160,31 @@
             "cmd": "cd test && npx playwright test e2e/t1-search-delete.spec.ts --project=chromium -g \"TC-BKG-UI004-10[123]\" --reporter=list",
             "result": "3 passed · [real] TC-BKG-UI004-101..103 (EX-mrr-106..108) against docker stack mrr-*",
             "at": "2026-11-24"
+          },
+          {
+            "cmd": "powershell -NoProfile -File scripts/dev-test.ps1 -App api -Filter AC-mrr-151, AC-mrr-155, AC-mrr-156 (negative checks, one temporary edit each: equal end let through, end check removed, a one-minute slot refused)",
+            "result": "red in each of the 3 runs: 1 failed, 595 skipped, 596 total · source restored",
+            "at": "2026-12-01"
+          },
+          {
+            "cmd": "powershell -NoProfile -File scripts/dev-build.ps1 -App api",
+            "result": "tsc -p tsconfig.build.json · exit 0",
+            "at": "2026-12-01"
+          },
+          {
+            "cmd": "powershell -NoProfile -File scripts/dev-test.ps1 -App api -Filter FE-mrr-041",
+            "result": "Test Suites: 39 skipped, 1 passed, 1 of 40 total · Tests: 567 skipped, 29 passed, 596 total",
+            "at": "2026-12-01"
+          },
+          {
+            "cmd": "powershell -NoProfile -File scripts/dev-test.ps1 -App api",
+            "result": "Test Suites: 40 passed, 40 total · Tests: 596 passed, 596 total",
+            "at": "2026-12-01"
           }
         ],
         "last_error": null,
         "recorded_by": "Noppasorn",
-        "recorded_at": "2026-11-24"
+        "recorded_at": "2026-12-01"
       },
       "manifest": {
         "files": [
@@ -9428,8 +9448,8 @@
   "rollup": {
     "features_total": 42,
     "by_status": {
-      "validated": 40,
-      "draft": 2
+      "validated": 41,
+      "draft": 1
     },
     "by_origin": {
       "new": 12,
