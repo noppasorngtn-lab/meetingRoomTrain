@@ -136,6 +136,41 @@ describe('FE-mrr-034 /rooms · /facilities (API-020 · API-021 · API-023 · API
     expect(await pending()).toEqual([]);
   });
 
+  /** U1 books ห้อง A 18/10 10:00–11:00 through API-006, as the examples' U1 does at 16/10 09:00. */
+  const u1Books = () =>
+    http().post('/bookings').set('x-test-user', u1).send({
+      roomId: roomA.roomId, startAt: '2026-10-18T10:00:00+07:00', endAt: '2026-10-18T11:00:00+07:00', title: 'ประชุมทีม', attendeeIds: [u3],
+    });
+  const statusOf = async (id: string) => (await db.selectFrom('bookings').select('status').where('id', '=', id).executeTakeFirstOrThrow()).status;
+
+  it('AC-mrr-104 U1 booked at 09:00 with no approval needed, ห้อง A made to need approval at 10:00 — the booking now waits and is in the pending queue', async () => {
+    now = at(16, '09:00');
+    const booked = await u1Books();
+    expect([booked.status, booked.body.status, booked.body.message]).toEqual([201, 'CONFIRMED', 'จองห้องสำเร็จ']);
+    expect(await pending()).toEqual([]);
+
+    now = at(16, '10:00');
+    expect((await save(ra1, version({ requiresApproval: true }))).body.message).toBe(SAVED);
+
+    expect(await pending()).toEqual([booked.body.id]);
+    expect(await statusOf(booked.body.id)).toBe('PENDING_APPROVAL');
+  });
+
+  it('AC-mrr-105 the booking of U1 waits at 09:00, approval turned off at 10:00 — at 11:00 it is not in the pending queue and is CONFIRMED, not APPROVED', async () => {
+    await db.updateTable('meeting_room_versions').set({ requires_approval: true }).where('id', '=', roomA.versionId).execute();
+    now = at(16, '09:00');
+    const booked = await u1Books();
+    expect([booked.status, booked.body.status]).toEqual([201, 'PENDING_APPROVAL']);
+    expect(await pending()).toEqual([booked.body.id]);
+
+    now = at(16, '10:00');
+    expect((await save(ra1, version({ requiresApproval: false }))).body.message).toBe(SAVED);
+    now = at(16, '11:00');
+
+    expect(await pending()).toEqual([]);
+    expect(await statusOf(booked.body.id)).toBe('CONFIRMED');
+  });
+
   it('503 when the จองสำเร็จ mail does not go — ส่ง Email แจ้งเตือนไม่สำเร็จ กรุณากดใหม่อีกครั้ง, and the booking still waits', async () => {
     await db.updateTable('meeting_room_versions').set({ requires_approval: true }).where('id', '=', roomA.versionId).execute();
     const waiting = await seedBooking(db, { room: roomA, bookedBy: u1, title: 'ประชุมทีม', startAt: at(18, '10:00'), endAt: at(18, '11:00'), status: 'PENDING_APPROVAL' });
