@@ -6,17 +6,15 @@ AC in design: **176** · EX in wiki: **176**
 
 | layers citing the AC | ACs |
 |---|---|
-| api + web + e2e | 100 |
-| api + e2e | 36 |
-| api | 19 |
-| e2e | 10 |
-| **none** | 6 |
-| web + e2e | 3 |
-| api + web | 2 |
+| api + web + e2e | 103 |
+| api + e2e | 54 |
+| e2e | 16 |
+| web + e2e | 2 |
+| api | 1 |
 
-ACs with no test citing them: AC-mrr-151, AC-mrr-155, AC-mrr-156, AC-mrr-167, AC-mrr-168, AC-mrr-171
+ACs with no test citing them: none
 
-ACs with no API-layer test citing them: AC-mrr-086 (web+e2e), AC-mrr-087 (web+e2e), AC-mrr-088 (web+e2e), AC-mrr-135 (e2e), AC-mrr-136 (e2e), AC-mrr-137 (e2e), AC-mrr-138 (e2e), AC-mrr-144 (e2e), AC-mrr-145 (e2e), AC-mrr-146 (e2e), AC-mrr-147 (e2e), AC-mrr-148 (e2e), AC-mrr-149 (e2e), AC-mrr-151 (), AC-mrr-155 (), AC-mrr-156 (), AC-mrr-167 (), AC-mrr-168 (), AC-mrr-171 ()
+ACs with no API-layer test citing them: AC-mrr-086 (web+e2e), AC-mrr-087 (web+e2e), AC-mrr-135 (e2e), AC-mrr-136 (e2e), AC-mrr-137 (e2e), AC-mrr-138 (e2e), AC-mrr-144 (e2e), AC-mrr-145 (e2e), AC-mrr-146 (e2e), AC-mrr-147 (e2e), AC-mrr-148 (e2e), AC-mrr-149 (e2e), AC-mrr-151 (e2e), AC-mrr-155 (e2e), AC-mrr-156 (e2e), AC-mrr-167 (e2e), AC-mrr-168 (e2e), AC-mrr-171 (e2e)
 
 EX with no AC (expected only for superseded rules, e.g. BR-mrr-010@v1): none
 
@@ -24,11 +22,11 @@ EX with no AC (expected only for superseded rules, e.g. BR-mrr-010@v1): none
 
 | BR | AC covered | kinds covered | kinds in EX but not covered | uncovered AC |
 |---|---|---|---|---|
-| BR-mrr-001@v2 | 11/14 | alternate, boundary, exception, happy | — | AC-mrr-151, AC-mrr-155, AC-mrr-156 |
+| BR-mrr-001@v2 | 14/14 | alternate, boundary, exception, happy | — | — |
 | BR-mrr-002@v4 | 16/16 | alternate, boundary, exception, happy | — | — |
 | BR-mrr-003@v1 | 4/4 | alternate, exception, happy | — | — |
 | BR-mrr-004@v1 | 4/4 | exception, happy | — | — |
-| BR-mrr-005@v3 | 16/19 | alternate, boundary, exception, happy | — | AC-mrr-167, AC-mrr-168, AC-mrr-171 |
+| BR-mrr-005@v3 | 19/19 | alternate, boundary, exception, happy | — | — |
 | BR-mrr-006@v2 | 8/8 | alternate, boundary, exception, happy | — | — |
 | BR-mrr-007@v3 | 16/16 | alternate, boundary, exception, happy | — | — |
 | BR-mrr-008@v1 | 5/5 | boundary, exception, happy | — | — |
@@ -207,6 +205,32 @@ EX with no AC (expected only for superseded rules, e.g. BR-mrr-010@v1): none
 | EX-mrr-148 | happy | TC-AUTH-UI003-101 | signed-in user clicks sign out: 'ออกจากระบบแล้ว' + sign-in-again link, the old session gets 401 on /auth/me from the browser and from a copied cookie · real · AC-mrr-111 · BR-mrr-029@v1 (ADR-023) · PASS 2026-11-27 (chromium, logout spec only) · mapping by AI 2026-11-27, reviewed by QA_Noppasorn 2026-11-27 (as the user reported; t1-test-cases.md B22) |
 | EX-mrr-149 | exception | TC-AUTH-UI003-102 | session cancel fails: 'ออกจากระบบไม่สำเร็จ กรุณาลองอีกครั้ง', no 'ออกจากระบบแล้ว' · STUB (the browser answers /auth/logout with 500), does not prove the real API; 'still signed in' asserted after review (/auth/me 200 before and after, tester session; B22.1, reviewed by QA_Noppasorn 2026-11-27 as the user reported) · AC-mrr-112 · BR-mrr-029@v1 (ADR-023) · PASS 2026-11-27 (chromium, logout spec only) · mapping by AI 2026-11-27, reviewed by QA_Noppasorn 2026-11-27 (as the user reported; t1-test-cases.md B22) |
 | EX-mrr-150 | boundary | TC-AUTH-UI003-103 | no session, open the sign-out page: 'ออกจากระบบแล้ว' + sign-in-again link · real; 'no error shown' asserted after review (B22.1, reviewed by QA_Noppasorn 2026-11-27 as the user reported) · AC-mrr-113 · BR-mrr-029@v1 (ADR-023) · PASS 2026-11-27 (chromium, logout spec only) · mapping by AI 2026-11-27, reviewed by QA_Noppasorn 2026-11-27 (as the user reported; t1-test-cases.md B22) |
+| EX-mrr-151 | boundary | TC-BKG-UI004-105 | existing case bound · real · AC-mrr-151 · mapping by AI 2026-12-01, not yet reviewed by QA (t1-test-cases.md B25) |
+| EX-mrr-152 | exception | TC-BKG-UI006-205 | existing case bound · real · AC-mrr-152 · mapping by AI 2026-12-01, not yet reviewed by QA (t1-test-cases.md B25) |
+| EX-mrr-153 | boundary | TC-BKG-UI006-220 | t1-chg009.spec.ts · real · AC-mrr-153 · mapping by AI 2026-12-01, not yet reviewed by QA (t1-test-cases.md B25) |
+| EX-mrr-154 | happy | TC-BKG-UI006-221 | t1-chg009.spec.ts · real · AC-mrr-154 · mapping by AI 2026-12-01, not yet reviewed by QA (t1-test-cases.md B25) |
+| EX-mrr-155 | exception | TC-BKG-UI004-104 | existing case bound · real · AC-mrr-155 · mapping by AI 2026-12-01, not yet reviewed by QA (t1-test-cases.md B25) |
+| EX-mrr-156 | boundary | TC-BKG-UI004-106 | existing case bound · real · AC-mrr-156 · mapping by AI 2026-12-01, not yet reviewed by QA (t1-test-cases.md B25) |
+| EX-mrr-157 | boundary | TC-BKG-UI006-219 | t1-chg009.spec.ts · real · AC-mrr-157 · mapping by AI 2026-12-01, not yet reviewed by QA (t1-test-cases.md B25) |
+| EX-mrr-158 | exception | TC-BKG-UI006-222 | t1-chg009.spec.ts · real · AC-mrr-158 · mapping by AI 2026-12-01, not yet reviewed by QA (t1-test-cases.md B25) |
+| EX-mrr-159 | happy | TC-BKG-UI008-102 | t1-chg009.spec.ts · real · AC-mrr-159 · mapping by AI 2026-12-01, not yet reviewed by QA (t1-test-cases.md B25) |
+| EX-mrr-160 | boundary | TC-BKG-UI008-103 | t1-chg009.spec.ts · real · AC-mrr-160 · mapping by AI 2026-12-01, not yet reviewed by QA (t1-test-cases.md B25) |
+| EX-mrr-161 | exception | TC-APR-UI011-106 | t1-chg009.spec.ts · real · AC-mrr-161 · mapping by AI 2026-12-01, not yet reviewed by QA (t1-test-cases.md B25) |
+| EX-mrr-162 | exception | TC-BKG-UI006-106 | existing case bound · real · AC-mrr-162 · mapping by AI 2026-12-01, not yet reviewed by QA (t1-test-cases.md B25) |
+| EX-mrr-163 | alternate | TC-RMM-UI013-114 | t1-chg009.spec.ts · real · AC-mrr-163 · mapping by AI 2026-12-01, not yet reviewed by QA (t1-test-cases.md B25) |
+| EX-mrr-164 | happy | TC-APR-UI010-112 | t1-chg009.spec.ts · real · AC-mrr-164 · mapping by AI 2026-12-01, not yet reviewed by QA (t1-test-cases.md B25) |
+| EX-mrr-165 | happy | TC-RMM-UI014-203 | t1-chg009.spec.ts · real · AC-mrr-165 · mapping by AI 2026-12-01, not yet reviewed by QA (t1-test-cases.md B25) |
+| EX-mrr-166 | exception | TC-RMM-UI014-201 | existing case bound · real · AC-mrr-166 · mapping by AI 2026-12-01, not yet reviewed by QA (t1-test-cases.md B25) |
+| EX-mrr-167 | alternate | TC-RMM-UI012-103 | t1-chg009.spec.ts · real · AC-mrr-167 · mapping by AI 2026-12-01, not yet reviewed by QA (t1-test-cases.md B25) |
+| EX-mrr-168 | boundary | TC-RMM-UI012-104 | t1-chg009.spec.ts · real · AC-mrr-168 · mapping by AI 2026-12-01, not yet reviewed by QA (t1-test-cases.md B25) |
+| EX-mrr-169 | alternate | TC-BKG-UI006-223 | t1-chg009.spec.ts · real · AC-mrr-169 · mapping by AI 2026-12-01, not yet reviewed by QA (t1-test-cases.md B25) |
+| EX-mrr-170 | exception | TC-RMM-UI014-204 | t1-chg009.spec.ts · real · AC-mrr-170 · mapping by AI 2026-12-01, not yet reviewed by QA (t1-test-cases.md B25) |
+| EX-mrr-171 | boundary | TC-RMM-UI012-105 | t1-chg009.spec.ts · real · AC-mrr-171 · mapping by AI 2026-12-01, not yet reviewed by QA (t1-test-cases.md B25) |
+| EX-mrr-172 | exception | TC-APR-UI009-108 | t1-chg009.spec.ts · real · AC-mrr-172 · mapping by AI 2026-12-01, not yet reviewed by QA (t1-test-cases.md B25) |
+| EX-mrr-173 | boundary | TC-APR-JOB-104 | t1-chg009.spec.ts · real · AC-mrr-173 · mapping by AI 2026-12-01, not yet reviewed by QA (t1-test-cases.md B25) |
+| EX-mrr-174 | exception | TC-APR-UI010-113 | t1-chg009.spec.ts · real · AC-mrr-174 · mapping by AI 2026-12-01, not yet reviewed by QA (t1-test-cases.md B25) |
+| EX-mrr-175 | happy | TC-APR-UI009-109 | t1-chg009.spec.ts · real · AC-mrr-175 · mapping by AI 2026-12-01, not yet reviewed by QA (t1-test-cases.md B25) |
+| EX-mrr-176 | happy | TC-APR-UI010-114 | t1-chg009.spec.ts · real · AC-mrr-176 · mapping by AI 2026-12-01, not yet reviewed by QA (t1-test-cases.md B25) |
 
 ## NFR cited by a test
 
