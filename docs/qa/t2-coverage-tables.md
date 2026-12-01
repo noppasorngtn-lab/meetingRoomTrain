@@ -6,15 +6,14 @@ AC in design: **176** · EX in wiki: **176**
 
 | layers citing the AC | ACs |
 |---|---|
-| api + web + e2e | 103 |
+| api + web + e2e | 105 |
 | api + e2e | 54 |
 | e2e | 16 |
-| web + e2e | 2 |
 | api | 1 |
 
 ACs with no test citing them: none
 
-ACs with no API-layer test citing them: AC-mrr-086 (web+e2e), AC-mrr-087 (web+e2e), AC-mrr-135 (e2e), AC-mrr-136 (e2e), AC-mrr-137 (e2e), AC-mrr-138 (e2e), AC-mrr-144 (e2e), AC-mrr-145 (e2e), AC-mrr-146 (e2e), AC-mrr-147 (e2e), AC-mrr-148 (e2e), AC-mrr-149 (e2e), AC-mrr-151 (e2e), AC-mrr-155 (e2e), AC-mrr-156 (e2e), AC-mrr-167 (e2e), AC-mrr-168 (e2e), AC-mrr-171 (e2e)
+ACs with no API-layer test citing them: AC-mrr-135 (e2e), AC-mrr-136 (e2e), AC-mrr-137 (e2e), AC-mrr-138 (e2e), AC-mrr-144 (e2e), AC-mrr-145 (e2e), AC-mrr-146 (e2e), AC-mrr-147 (e2e), AC-mrr-148 (e2e), AC-mrr-149 (e2e), AC-mrr-151 (e2e), AC-mrr-155 (e2e), AC-mrr-156 (e2e), AC-mrr-167 (e2e), AC-mrr-168 (e2e), AC-mrr-171 (e2e)
 
 EX with no AC (expected only for superseded rules, e.g. BR-mrr-010@v1): none
 

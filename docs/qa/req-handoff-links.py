@@ -61,13 +61,23 @@ ac_files = {}
 for p in unit_files:
     for a in set(re.findall(r'AC-mrr-\d+', rd(p))): ac_files.setdefault(a, set()).add(p.name)
 
+# a [stub] case is not proof of the real api (test/CLAUDE.md rule 7): it stays in the list, marked
+stubs = {r['TC ID'] for r in csv.DictReader(open(ROOT / 'docs/qa/t1-test-cases.csv', encoding='utf-8-sig')) if r['Data Source'].strip() != 'real'}
+for p in (ROOT / 'test/e2e').glob('*.spec.ts'):
+    for line in rd(p).splitlines():
+        if re.search(r'\btest(\.\w+)?\(.*\[stub\]', line): stubs.update(re.findall(r'TC-[A-Z]+-[A-Z0-9]+-\d+', line))
+# the old numbered cases of booking.spec.ts have no TC id: their kind is the third column of the table in test/README.md
+stubs.update(f'booking.spec.ts #{n}' for n in re.findall(r'^\|\s*(\d+)\s*\|[^|]*\|\s*stub\s*\|', rd(ROOT / 'test/README.md'), re.M))
+mark = lambda tc: tc + ' [stub]' if tc in stubs else tc
 def key(tc): return (0, tc) if tc.startswith('TC-') else (1, int(tc.split('#')[1]))
 out = []; w = out.append
 w('# ข้อมูลสำหรับ req: เคสทดสอบของแต่ละ BR (ไว้เติมช่อง "เทสต์" ใน REQ wiki)\n')
 w('สร้างโดย `docs/qa/req-handoff-links.py` (อย่าแก้ด้วยมือ) · แหล่ง: `proves:` ของ EX · `e2e-ex-map.json` · `t1-test-cases.csv` · ชื่อเคสใน `test/e2e/*.spec.ts` · AC จาก `functions.json`\n')
 w('ช่อง "เทสต์" ของทุก BR ใน `docs/wiki/requirements/REQ-mrr-001–005.md` ยังเป็น *(ยังไม่มี)* 🔴 (เกณฑ์ G1) · wiki สร้างจาก `.aeon/req` ด้วยเครื่องมือของ req และมีลายเซ็น จึงไม่แก้ด้วยมือ — ตารางนี้ให้ req ใช้เติมผ่านเครื่องมือของ req\n')
-w('| BR (ปัจจุบัน) | EX ที่พิสูจน์ | เคส E2E [real] (TC ID) | เทสชั้น API / web (อ้าง AC) | หมายเหตุ |\n|---|---|---|---|---|')
+w('| BR (ปัจจุบัน) | EX ที่พิสูจน์ | เคส E2E (TC ID · ติด [stub] = ไม่ใช่ [real]) | เทสชั้น API / web (อ้าง AC) | หมายเหตุ |\n|---|---|---|---|---|')
 total_gap = []
+unlinked = set()  # EX of a current BR with no case linked to it: a BR with some case does not mean every EX has one
+linked = set().union(*tc_ex.values()) if tc_ex else set()
 for k in sorted(current):
     br = current[k]
     exs = sorted(e for e, bs in ex_br.items() if br in bs)
@@ -77,16 +87,20 @@ for k in sorted(current):
     files = sorted({f for a in ac for f in ac_files.get(a, [])})
     notes = []
     if not tcs: notes.append('**ไม่มีเคส E2E**'); total_gap.append(br)
+    noex = [e for e in exs if e not in linked]
+    unlinked.update(noex)
+    if noex: notes.append('EX ไม่พบลิงก์ไปเคส E2E: ' + ', '.join(e.replace('EX-mrr-', '') for e in noex))
     skipped = [t for t in tcs if t in fixme]
     if skipped: notes.append('ข้าม (test.fixme): ' + ', '.join(skipped))
     noac = [a for a in ac if a not in ac_files]
-    if noac: notes.append('AC ไม่มีเทสอ้าง: ' + ', '.join(noac))
+    if noac: notes.append('AC ไม่มีเทสชั้น API / web อ้าง: ' + ', '.join(noac))
     if not files: notes.append('ไม่มีเทส API/web อ้าง')
     old = [v for v in sup[k] if v != br]
     exs_s = ', '.join(e.replace('EX-mrr-', '') for e in exs) or '—'
-    w(f"| {br} | {exs_s} | {len(tcs)}: {', '.join(tcs) or '—'} | {len(files)} ไฟล์: {', '.join(files[:6])}{' …' if len(files) > 6 else ''} | {'; '.join(notes) or '—'} |")
-w(f'\nBR ปัจจุบัน {len(current)} ข้อ · BR ที่ไม่มีเคส E2E ผ่าน EX/CSV: {", ".join(total_gap) or "ไม่มี"}\n')
-w('หมายเหตุ: `booking.spec.ts #N` = เคสเลขเดิมใน booking.spec.ts / test/README (ยังไม่มี TC ID แบบ TC-…) · เคสที่เป็น `[stub]` ไม่พิสูจน์ API จริง ดู t2-coverage-report.md ข้อ 2 · เคส `[Recommended]` ที่ไม่ผูก EX: TC-BKG-UI006-104–106 (BR-mrr-002) และ TC-AUTH-UI003-101–103 (AC-mrr-111–113 ไม่มี BR)')
+    w(f"| {br} | {exs_s} | {len(tcs)}: {', '.join(map(mark, tcs)) or '—'} | {len(files)} ไฟล์: {', '.join(files[:6])}{' …' if len(files) > 6 else ''} | {'; '.join(notes) or '—'} |")
+w(f'\nBR ปัจจุบัน {len(current)} ข้อ · BR ที่ไม่มีเคส E2E ผ่าน EX/CSV เลย: {", ".join(total_gap) or "ไม่มี"}\n')
+w(f'EX ของ BR ปัจจุบันที่สคริปต์ไม่พบลิงก์ไปเคส E2E: **{len(unlinked)} ข้อ**' + (f' ({", ".join(sorted(unlinked))})' if unlinked else '') + ' · BR ที่มีเคสแล้วไม่ได้แปลว่า EX ทุกข้อมีเคส\n')
+w('หมายเหตุ: `booking.spec.ts #N` = เคสเลขเดิมใน booking.spec.ts / test/README (ยังไม่มี TC ID แบบ TC-…) · เคสที่เป็น `[stub]` ไม่พิสูจน์ API จริง ดู t2-coverage-report.md ข้อ 2 · การผูก BR / EX ของแต่ละเคสดูคอลัมน์ Requirement ID ใน `t1-test-cases.csv` และสถานะ review ดูที่ `t1-test-cases.md` · ตารางนี้เป็น traceability ไม่ได้ยืนยันผลรัน')
 text = '\n'.join(out) + '\n'
 if '--write' in sys.argv:
     (ROOT / 'docs/qa/req-handoff-test-links.md').write_text(text, encoding='utf-8', newline='\n'); print('wrote')
