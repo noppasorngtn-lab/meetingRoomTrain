@@ -51,7 +51,7 @@
     },
     "EX-mrr-013": {
       "cases": "TC-APR-UI009-101, TC-APR-UI009-110",
-      "note": "Room Administrator อนุมัติ → อนุมัติแล้ว · real; TC-APR-UI009-110 added in t1-screen-clicks.spec.ts (screen click, real; AI 2026-12-01, not yet reviewed by QA; B41)"
+      "note": "Room Administrator อนุมัติ → อนุมัติแล้ว · real; TC-APR-UI009-110 added in t1-screen-clicks.spec.ts (screen click, real; mapping by AI 2026-12-01, reviewed by QA_Noppasorn 2026-12-01, as the user reported; B41, B43)"
     },
     "EX-mrr-014": {
       "cases": "TC-APR-UI009-102",
@@ -63,7 +63,7 @@
     },
     "EX-mrr-016": {
       "cases": "TC-RMM-UI012-101, TC-RMM-UI012-106",
-      "note": "RA ตั้งห้องเป็นปิดปรับปรุง → การจองที่มีอยู่คงเดิม · real; TC-RMM-UI012-106 added in t1-screen-clicks.spec.ts (screen click, real; AI 2026-12-01, not yet reviewed by QA; B41)"
+      "note": "RA ตั้งห้องเป็นปิดปรับปรุง → การจองที่มีอยู่คงเดิม · real; TC-RMM-UI012-106 added in t1-screen-clicks.spec.ts (screen click, real; mapping by AI 2026-12-01, reviewed by QA_Noppasorn 2026-12-01, as the user reported; B41, B43)"
     },
     "EX-mrr-017": {
       "cases": "TC-RMM-UI013-102",
@@ -179,7 +179,7 @@
     },
     "EX-mrr-045": {
       "cases": "TC-APR-UI011-101, TC-APR-UI011-107",
-      "note": "another RA approves the request, real; TC-APR-UI011-107 added in t1-screen-clicks.spec.ts (screen click, real; AI 2026-12-01, not yet reviewed by QA; B41)"
+      "note": "another RA approves the request, real; TC-APR-UI011-107 added in t1-screen-clicks.spec.ts (screen click, real; mapping by AI 2026-12-01, reviewed by QA_Noppasorn 2026-12-01, as the user reported; B41, B43)"
     },
     "EX-mrr-046": {
       "cases": "TC-APR-UI011-102",
@@ -667,7 +667,7 @@
     },
     "EX-mrr-168": {
       "cases": "TC-RMM-UI012-104, TC-RMM-UI012-107",
-      "note": "t1-chg009.spec.ts · real · AC-mrr-168 · mapping by AI 2026-12-01, reviewed by QA_Noppasorn 2026-12-01 (as the user reported; t1-test-cases.md B26); TC-RMM-UI012-107 added in t1-screen-clicks.spec.ts (screen click, real; AI 2026-12-01, not yet reviewed by QA; B41)"
+      "note": "t1-chg009.spec.ts · real · AC-mrr-168 · mapping by AI 2026-12-01, reviewed by QA_Noppasorn 2026-12-01 (as the user reported; t1-test-cases.md B26); TC-RMM-UI012-107 added in t1-screen-clicks.spec.ts (screen click, real; mapping by AI 2026-12-01, reviewed by QA_Noppasorn 2026-12-01, as the user reported; B41, B43)"
     },
     "EX-mrr-169": {
       "cases": "TC-BKG-UI006-223",
