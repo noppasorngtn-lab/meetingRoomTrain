@@ -1054,3 +1054,14 @@ Test Data Issue ข้างบนยังเปิดอยู่: ยัง�
 | QA review | QA_Noppasorn review แล้ว | ครอบรายการที่แจ้งว่าค้าง: commit `335a99f` (hook `useLeaveEmptyPage`, UI-mrr-009, เทส AC-mrr-146, 172, 173, 175) · `aea7776` (jest AC-mrr-168, 171) · `1347d32` (UI-mrr-012, AC-mrr-167) | [Explicit] คำแจ้งของผู้ใช้ |
 
 ไม่ครอบ: การแก้ใด ๆ หลัง commit `6a456dd` · การ review ไม่ได้ปิด finding หรือคำถาม [TBD] ข้อใด
+
+## B39. แก้ locator ของ TC-BKG-UI004-106 หลังเปลี่ยน row key ของหน้าค้นหา · 2026-12-01
+
+**AI แก้ตามที่ผู้ใช้สั่ง · ยังไม่ผ่าน QA review**
+
+| เรื่อง | รายละเอียด | Tag |
+|---|---|---|
+| สาเหตุ | design ประกาศ key ของ ENT-003 เป็น `room` + `versionNo` · `/dev:build --write` ของ FE-mrr-042 ปฏิเสธ `row_key` เดิมที่เป็น `name` (gate 129) | [Explicit] ข้อความปฏิเสธของสคริปต์ |
+| แก้ในแอป | `RoomSearchPage.tsx`: `data-row-key` เปลี่ยนจากชื่อห้องเป็น id ของห้อง | [Explicit] commit `d0f8343` |
+| แก้สคริปต์ | `t1-draft-ex.spec.ts`: TC-BKG-UI004-106 หาแถวด้วย `roomId` ที่เคสได้จากการสร้างห้อง · assertion และ Expected ไม่เปลี่ยน | [Explicit] commit `d0f8343` |
+| ผล | เฉพาะเคสที่ชื่อมี `UI004` บน stack ที่ build ใหม่: 6/6 ผ่าน · ใช้ reporter list จึงไม่ได้แก้ `test/results.json` · ยังไม่ได้รันชุดเต็ม | [Inferred] ผลรันในเครื่อง ไม่ได้เก็บใน repo |
