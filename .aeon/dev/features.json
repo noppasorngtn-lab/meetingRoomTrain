@@ -4269,7 +4269,7 @@
           "hash": "sha256:3c9f0dec1beeb64b6984937cc98c6926bc600fab3266dc0a1b375b871d71e05b"
         }
       ],
-      "status": "draft",
+      "status": "validated",
       "build": {
         "iterations": 1,
         "proof": [
@@ -4307,11 +4307,31 @@
             "cmd": "cd docker && docker compose up -d; cd ../test && npx playwright test --project=chromium",
             "result": "E2E [real] against the local stack (images built after the last application change): 183 passed, 1 skipped (nfr-005 touch-only check) of 184 · 4.2m · exit 0",
             "at": "2026-11-24"
+          },
+          {
+            "cmd": "powershell -NoProfile -File scripts/dev-build.ps1 -App frontend-web",
+            "result": "tsc --noEmit && vite build · built in 902ms · exit 0",
+            "at": "2026-12-01"
+          },
+          {
+            "cmd": "powershell -NoProfile -File scripts/dev-test.ps1 -App frontend-web -Filter FE-mrr-010",
+            "result": "Test Files 1 passed | 21 skipped (22) · Tests 15 passed | 352 skipped (367)",
+            "at": "2026-12-01"
+          },
+          {
+            "cmd": "powershell -NoProfile -File scripts/dev-test.ps1 -App frontend-web -Filter AC-mrr-164 (negative check: temporary edit leaving equipment out of a request)",
+            "result": "red: 2 failed, 365 skipped (367) · source restored",
+            "at": "2026-12-01"
+          },
+          {
+            "cmd": "powershell -NoProfile -File scripts/dev-test.ps1 -App frontend-web",
+            "result": "Test Files 22 passed (22) · Tests 367 passed (367)",
+            "at": "2026-12-01"
           }
         ],
         "last_error": null,
         "recorded_by": "Noppasorn",
-        "recorded_at": "2026-11-24"
+        "recorded_at": "2026-12-01"
       },
       "manifest": {
         "files": [
@@ -4352,6 +4372,16 @@
             "kind": "field",
             "dd_ref": null,
             "testid": "ui-mrr-010-ent-007-status",
+            "binding": null,
+            "validation_refs": [],
+            "depends_on": null,
+            "roles": []
+          },
+          {
+            "id": "equipment",
+            "kind": "field",
+            "dd_ref": null,
+            "testid": "ui-mrr-010-ent-009-facility",
             "binding": null,
             "validation_refs": [],
             "depends_on": null,
@@ -9054,8 +9084,8 @@
   "rollup": {
     "features_total": 42,
     "by_status": {
-      "validated": 31,
-      "draft": 11
+      "validated": 32,
+      "draft": 10
     },
     "by_origin": {
       "new": 12,

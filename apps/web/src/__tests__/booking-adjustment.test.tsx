@@ -13,6 +13,7 @@ type Call = { method: string; url: string; body?: unknown };
 let booking: Record<string, unknown>;
 let editReply: Reply | (() => Reply | Promise<Reply>);
 let audit: unknown[];
+let facilities: unknown[] | null;
 let calls: Call[];
 
 beforeEach(() => {
@@ -25,6 +26,7 @@ beforeEach(() => {
   };
   editReply = { status: 200, body: { message: SENT } };
   audit = [];
+  facilities = null;
   calls = [];
   vi.stubGlobal('fetch', vi.fn(async (url: string, init?: RequestInit) => {
     const method = init?.method ?? 'GET';
@@ -35,6 +37,8 @@ beforeEach(() => {
     if (url === `${GET}/audit` && method === 'GET') r = { status: 200, body: audit };
     // Who is signed in, as API-035 answers (FE-mrr-038): a Room Administrator, so the commands show.
     if (url === '/auth/me' && method === 'GET') r = { status: 200, body: { fullName: 'RA1', role: 'ROOM_ADMINISTRATOR' } };
+    // The equipment choices (API-002) fail unless a case offers some.
+    if (url === '/facilities?active=true' && method === 'GET' && facilities) r = { status: 200, body: facilities };
     // A request changes nothing on the booking until another Room Administrator approves (BR-mrr-014).
     if (url === ADMIN_EDIT && method === 'POST') r = typeof editReply === 'function' ? await editReply() : editReply;
     return new Response(r.body === undefined ? null : JSON.stringify(r.body), { status: r.status, headers: { 'content-type': 'application/json' } });
@@ -191,6 +195,48 @@ describe('FE-mrr-010 adjustment request after the meeting ends page (UI-mrr-010)
     finish({ status: 200, body: { message: SENT } });
     expect(await screen.findByRole('status')).toHaveTextContent(SENT);
     expect(posts()).toHaveLength(1);
+  });
+
+  // BR-mrr-002@v4 — a request may add equipment; what the booking already holds stays, retired or not.
+  const PROJECTOR = { id: 'p', name: 'โปรเจกเตอร์' }; // retired after the booking: API-002 no longer lists it
+  const MIC = { id: 'm', name: 'ไมโครโฟน' };
+  const withEquipment = () => {
+    booking = { ...booking, equipment: [PROJECTOR] };
+    facilities = [MIC];
+  };
+  const tickMic = async () => fireEvent.click(await screen.findByRole('checkbox', { name: MIC.name }));
+
+  it('AC-mrr-164 after the end RA1 adds ไมโครโฟน keeping the retired โปรเจกเตอร์: the request carries both, the booking holds โปรเจกเตอร์ alone', async () => {
+    withEquipment();
+    open();
+    await loaded();
+    await tickMic();
+    type('บันทึกอุปกรณ์ที่ใช้จริง');
+
+    edit();
+
+    expect(await screen.findByRole('status')).toHaveTextContent(SENT);
+    expect(posts()).toEqual([{
+      method: 'POST', url: ADMIN_EDIT,
+      body: { title: 'ประชุมทีม', reason: 'บันทึกอุปกรณ์ที่ใช้จริง', equipmentIds: [PROJECTOR.id, MIC.id] },
+    }]);
+    await waitFor(() => expect(screen.getByRole('checkbox', { name: MIC.name })).not.toBeChecked());
+    expect(screen.getByRole('checkbox', { name: PROJECTOR.name })).toBeChecked();
+  });
+
+  it('UC-mrr-010 the api refuses an added item retired since the choices were read: its words, what was ticked and typed kept', async () => {
+    withEquipment();
+    editReply = { status: 400, body: { message: 'ไม่พบอุปกรณ์เสริมบางรายการ', field: 'equipmentIds' } };
+    open();
+    await loaded();
+    await tickMic();
+    type('บันทึกอุปกรณ์ที่ใช้จริง');
+
+    edit();
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('ไม่พบอุปกรณ์เสริมบางรายการ');
+    expect(screen.getByRole('checkbox', { name: MIC.name })).toBeChecked();
+    expect(screen.getByTestId('ui-mrr-010-ent-010-reason')).toHaveValue('บันทึกอุปกรณ์ที่ใช้จริง');
   });
 
   it('ACL-011 at 10:59 the meeting has not ended — no request is offered; the edit there is a direct one (FE-mrr-009)', async () => {
