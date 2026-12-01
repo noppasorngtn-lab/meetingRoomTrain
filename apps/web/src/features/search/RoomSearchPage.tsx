@@ -154,7 +154,7 @@ export function RoomSearchPage() {
               </thead>
               <tbody>
                 {shown.map((r) => (
-                  <tr key={r.id} data-row-key={r.name}>
+                  <tr key={r.id} data-row-key={r.id}>
                     <td>
                       {/* UIC-001 — row actions in the first column. */}
                       <span className="row-actions">

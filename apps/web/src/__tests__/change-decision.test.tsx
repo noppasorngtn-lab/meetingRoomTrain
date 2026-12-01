@@ -165,6 +165,34 @@ describe('FE-mrr-008 change an approval decision page (UI-mrr-010)', () => {
     expect(screen.queryByTestId('ui-mrr-010-change-decision')).not.toBeInTheDocument();
   });
 
+  // BR-mrr-005@v3 — the room has been deleted. Which way is still allowed is the api's; the page shows its answer.
+  it('AC-mrr-174 a deleted room, rejected → approved: ห้องนี้เลิกใช้งานแล้ว อนุมัติการจองไม่ได้, still ปฏิเสธแล้ว, the reason kept', async () => {
+    booking = { ...booking, status: 'REJECTED' };
+    decideReply = { status: 409, body: { message: 'ห้องนี้เลิกใช้งานแล้ว อนุมัติการจองไม่ได้' } };
+    open();
+    await loaded();
+    type('ปฏิเสธผิดคน');
+
+    change();
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('ห้องนี้เลิกใช้งานแล้ว อนุมัติการจองไม่ได้');
+    expect(screen.queryByRole('status')).not.toBeInTheDocument();
+    expect(screen.getByTestId('ui-mrr-010-ent-007-status')).toHaveTextContent('ปฏิเสธแล้ว');
+    expect(screen.getByTestId('ui-mrr-010-ent-010-reason')).toHaveValue('ปฏิเสธผิดคน');
+  });
+
+  it('AC-mrr-176 a deleted room, approved → rejected with ห้องเลิกใช้งาน: เปลี่ยนผลการอนุมัติสำเร็จ and ปฏิเสธแล้ว', async () => {
+    open();
+    await loaded();
+    type('ห้องเลิกใช้งาน');
+
+    change();
+
+    expect(await screen.findByRole('status')).toHaveTextContent('เปลี่ยนผลการอนุมัติสำเร็จ');
+    expect(posts()).toEqual([{ method: 'POST', url: DECIDE, body: { decision: 'REJECTED', reason: 'ห้องเลิกใช้งาน' } }]);
+    await waitFor(() => expect(screen.getByTestId('ui-mrr-010-ent-007-status')).toHaveTextContent('ปฏิเสธแล้ว'));
+  });
+
   it.each(['PENDING_APPROVAL', 'CONFIRMED', 'CANCELLED'])('a booking that is %s has no decision to change — no button', async (state) => {
     booking = { ...booking, status: state };
     open();

@@ -84,6 +84,17 @@ describe('FE-mrr-042 free room search page', () => {
     expect(screen.queryByTestId('ui-mrr-004-book')).not.toBeInTheDocument();
   });
 
+  // Which rooms are free is the api's rule (jest, FE-mrr-041); the page lists what it answers and nothing else.
+  it('page half of AC-mrr-108: with ห้อง B (waiting booking) and ห้อง C (maintenance) left out by the api, only ห้อง A is listed', async () => {
+    search.push({ status: 200, body: [ROOM_A] });
+    open();
+    fill({ attendees: '1' });
+    press();
+
+    await screen.findByTestId('ui-mrr-004-ent-003-name');
+    expect(screen.getAllByTestId('ui-mrr-004-ent-003-name').map((c) => c.textContent)).toEqual(['ห้อง A']);
+  });
+
   it('sends the facilities that were ticked, offered from the active ones (API-002)', async () => {
     search.push({ status: 200, body: [ROOM_A] });
     open();
@@ -139,13 +150,28 @@ describe('FE-mrr-042 free room search page', () => {
   });
 
   describe('the form is checked before anything is asked of the API', () => {
-    it('says the end must be after the start, and does not search', async () => {
+    it.each([
+      ['AC-mrr-151 the end equal to the start', '14:00'],
+      ['AC-mrr-155 the end before the start', '13:00'],
+    ])('%s: says เวลาสิ้นสุดต้องหลังเวลาเริ่ม, and does not search', async (_what, endTime) => {
       open();
-      fill({ start: '14:00', end: '14:00' });
+      fill({ start: '14:00', end: endTime });
       press();
 
       expect(await screen.findByText('เวลาสิ้นสุดต้องหลังเวลาเริ่ม')).toBeInTheDocument();
       expect(searchCalls()).toEqual([]);
+    });
+
+    it('AC-mrr-156 14:00–14:01 for 6 people is searched with no end message, and ห้อง A shows with ไปหน้าจอง', async () => {
+      search.push({ status: 200, body: [ROOM_A] });
+      open();
+      fill({ start: '14:00', end: '14:01' });
+      press();
+
+      expect(await screen.findByTestId('ui-mrr-004-ent-003-name')).toHaveTextContent('ห้อง A');
+      expect(screen.getByTestId('ui-mrr-004-book')).toHaveTextContent('ไปหน้าจอง');
+      expect(screen.queryByText('เวลาสิ้นสุดต้องหลังเวลาเริ่ม')).not.toBeInTheDocument();
+      expect(searchCalls()).toEqual(['/rooms/available?date=2099-10-18&start=14:00&end=14:01&attendees=6']);
     });
 
     it.each([
@@ -197,7 +223,7 @@ describe('FE-mrr-042 free room search page', () => {
       expect(Object.fromEntries(new URLSearchParams(here.split('?')[1]))).toEqual({ room: ROOM_A.id, date: '2099-10-18' });
     });
 
-    it('the row prints data-row-key (the room\'s name) and the actions act on their own row', async () => {
+    it('the row prints data-row-key (the room it refers to, ENT-003 room) and the actions act on their own row', async () => {
       const b = { ...ROOM_A, id: '44444444-4444-4444-8444-444444444444', name: 'ห้อง B' };
       search.push({ status: 200, body: [ROOM_A, b] });
       open();
@@ -206,7 +232,7 @@ describe('FE-mrr-042 free room search page', () => {
       await screen.findAllByTestId('ui-mrr-004-book');
 
       const row = screen.getByText('ห้อง B').closest('tr') as HTMLElement;
-      expect(row).toHaveAttribute('data-row-key', 'ห้อง B');
+      expect(row).toHaveAttribute('data-row-key', b.id);
       fireEvent.click(within(row).getByTestId('ui-mrr-004-book'));
 
       expect(new URLSearchParams(screen.getByTestId('here').textContent!.split('?')[1]).get('room')).toBe(b.id);

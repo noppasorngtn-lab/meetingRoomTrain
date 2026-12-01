@@ -171,6 +171,95 @@ describe('FE-mrr-003 booking form (UI-mrr-006)', () => {
     expect(posted()[0].body).toMatchObject({ attendeeIds: [U2.id, U3.id, U4.id], equipmentIds: [PROJECTOR.id] });
   });
 
+  // Overlap, the clock and who is mailed are the api's rules (jest). These cases show the page's half:
+  // what it sends, what it refuses itself, and how it shows the api's answer.
+  const filled = async () => {
+    await loaded();
+    type('ui-mrr-006-ent-007-title', 'ประชุมทีม');
+    await addAttendee('U2');
+  };
+  const onMyBookingsSaying = async (message: string) => {
+    expect(await screen.findByRole('heading', { level: 1, name: 'การจองของฉัน' })).toBeInTheDocument();
+    expect(screen.getByRole('status')).toHaveTextContent(message);
+  };
+
+  it.each([
+    ['AC-mrr-001 10:00–11:00, right after a booking', 'date=2026-10-17&start=10:00&end=11:00'],
+    ['AC-mrr-004 09:00–10:00, where a cancelled booking was', 'date=2026-10-17&start=09:00&end=10:00'],
+    ['AC-mrr-024 · AC-mrr-154 a start only minutes ahead', 'date=2026-10-17&start=10:01&end=11:00'],
+  ])('page half of %s: the times go as chosen and the api\u2019s จองห้องสำเร็จ shows', async (_what, query) => {
+    open(`room=${ROOM}&${query}`);
+    await filled();
+
+    confirm();
+
+    await onMyBookingsSaying('จองห้องสำเร็จ');
+    const { startAt, endAt } = posted()[0].body as { startAt: string; endAt: string };
+    expect(`date=2026-10-17&start=${startAt.slice(11, 16)}&end=${endAt.slice(11, 16)}`).toBe(query);
+  });
+
+  it('AC-mrr-030 · AC-mrr-031 the form opened while the room needed no approval: the page shows what the api decided at confirm, ส่งคำขอจองแล้ว รอการอนุมัติ', async () => {
+    bookingReply = { status: 201, body: { id: 'b2', status: 'PENDING_APPROVAL', message: 'ส่งคำขอจองแล้ว รอการอนุมัติ' } };
+    open();
+    await filled();
+    expect(screen.queryByText('ห้องนี้ต้องรออนุมัติก่อนใช้งาน')).not.toBeInTheDocument();
+
+    confirm();
+
+    await onMyBookingsSaying('ส่งคำขอจองแล้ว รอการอนุมัติ');
+  });
+
+  it('AC-mrr-003 the time a waiting booking holds: ห้องนี้ไม่ว่างในช่วงเวลาที่เลือก, the form kept', async () => {
+    const TAKEN = 'ห้องนี้ไม่ว่างในช่วงเวลาที่เลือก กรุณาเลือกเวลาอื่น';
+    bookingReply = { status: 409, body: { message: TAKEN } };
+    open(`room=${ROOM}&date=2026-10-17&start=09:30&end=10:30`);
+    await filled();
+
+    confirm();
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(TAKEN);
+    expect(screen.getByTestId('ui-mrr-006-ent-007-title')).toHaveValue('ประชุมทีม');
+    expect(screen.getByTestId('ui-mrr-006-ent-007-start-at')).toHaveValue('17/10/2026 09:30');
+  });
+
+  it.each([
+    ['AC-mrr-152 the end before the start', '13:00'],
+    ['AC-mrr-157 the end equal to the start', '14:00'],
+  ])('%s: เวลาสิ้นสุดต้องหลังเวลาเริ่ม, nothing is sent', async (_what, end) => {
+    open(`room=${ROOM}&date=2026-10-17&start=14:00&end=${end}`);
+    await filled();
+
+    confirm();
+
+    expect(await screen.findByText('เวลาสิ้นสุดต้องหลังเวลาเริ่ม')).toBeInTheDocument();
+    expect(posted()).toEqual([]);
+  });
+
+  it.each([
+    ['AC-mrr-153 a start that is not in the future', 'startAt', 'เวลาเริ่มต้องเป็นเวลาในอนาคต'],
+    ['AC-mrr-158 · AC-mrr-162 equipment the api will not take', 'equipmentIds', 'ไม่พบอุปกรณ์เสริมบางรายการ'],
+  ])('%s: the api words show at the field and the form is kept', async (_what, field, message) => {
+    bookingReply = { status: 400, body: { message, field } };
+    open();
+    await filled();
+
+    confirm();
+
+    expect(await screen.findByText(message)).toBeInTheDocument();
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+    expect(screen.getByTestId('ui-mrr-006-ent-007-title')).toHaveValue('ประชุมทีม');
+  });
+
+  it('AC-mrr-169 the equipment field offers what the active list (API-002) answers, and asks for no other list', async () => {
+    open();
+    await loaded();
+
+    const field = screen.getByTestId('ui-mrr-006-ent-009-facility');
+    await within(field).findByRole('checkbox', { name: PROJECTOR.name });
+    expect(within(field).getAllByRole('checkbox')).toHaveLength(1);
+    expect(calls.filter((c) => c.url.startsWith('/facilities')).map((c) => c.url)).toEqual(['/facilities?active=true']);
+  });
+
   it('AC-mrr-006 an empty title is refused on the form, and nothing is sent', async () => {
     open();
     await loaded();

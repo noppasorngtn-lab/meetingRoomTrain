@@ -143,6 +143,109 @@ describe('FE-mrr-004 edit booking page (UI-mrr-008)', () => {
     expect(screen.getByTestId('ui-mrr-008-save')).toBeEnabled();
   });
 
+  // The mail halves of these criteria are the api's (jest); here is what the page sends and shows.
+  const OTHER = { id: '77777777-7777-4777-8777-777777777777', fullName: 'U3' }; // already on the booking, inactive since
+  const PROJECTOR = { id: '88888888-8888-4888-8888-888888888888', name: 'โปรเจกเตอร์' }; // retired: API-002 no longer lists it
+  const SAVED = 'บันทึกการแก้ไขสำเร็จ';
+  const addU3 = async () => {
+    type('ui-mrr-008-ent-008-user', 'U3');
+    fireEvent.click(await screen.findByRole('button', { name: /^U3 / }));
+  };
+  const savedOnMyBookings = async () => {
+    expect(await screen.findByRole('heading', { level: 1, name: 'การจองของฉัน' })).toBeInTheDocument();
+    expect(screen.getByRole('status')).toHaveTextContent(SAVED);
+  };
+
+  it('AC-mrr-022 · AC-mrr-063 a new title alone keeps the times as they were and says บันทึกการแก้ไขสำเร็จ', async () => {
+    open();
+    await loaded();
+    type('ui-mrr-008-ent-007-title', 'ประชุมวางแผน');
+
+    save();
+
+    await savedOnMyBookings();
+    expect(patched()[0].body).toMatchObject({
+      startAt: '2099-10-17T10:00:00+07:00', endAt: '2099-10-17T11:00:00+07:00', title: 'ประชุมวางแผน',
+    });
+  });
+
+  it('AC-mrr-139 an attendee inactive since stays on the list sent with the new title', async () => {
+    booking = mine({ attendees: [U2, OTHER] });
+    open();
+    await loaded();
+    type('ui-mrr-008-ent-007-title', 'ประชุมวางแผน');
+
+    save();
+
+    await savedOnMyBookings();
+    expect(patched()[0].body).toMatchObject({ attendeeIds: [U2.id, OTHER.id] });
+  });
+
+  it('AC-mrr-149 adding U3 alone sends U2 and U3, title and times as they were', async () => {
+    open();
+    await loaded();
+    await addU3();
+
+    save();
+
+    await savedOnMyBookings();
+    expect(patched()[0].body).toMatchObject({
+      attendeeIds: [U2.id, U3.id], title: 'ประชุมทีม', startAt: '2099-10-17T10:00:00+07:00', endAt: '2099-10-17T11:00:00+07:00',
+    });
+  });
+
+  it('AC-mrr-140 · AC-mrr-142 an added user the api will not take: ไม่พบผู้เข้าร่วมบางคนในรายชื่อผู้ใช้, the form stays as typed', async () => {
+    saveReply = { status: 400, body: { message: 'ไม่พบผู้เข้าร่วมบางคนในรายชื่อผู้ใช้', field: 'attendeeIds' } };
+    open();
+    await loaded();
+    await addU3();
+
+    save();
+
+    expect(await screen.findByText('ไม่พบผู้เข้าร่วมบางคนในรายชื่อผู้ใช้')).toBeInTheDocument();
+    expect(screen.getByRole('list', { name: 'ผู้เข้าร่วมที่เลือก' })).toHaveTextContent('U3');
+    expect(screen.getByRole('heading', { level: 1, name: 'แก้ไขการจอง' })).toBeInTheDocument();
+  });
+
+  it('AC-mrr-147 a time change whose mail to U3 alone is refused: the api words show and the new time stays typed', async () => {
+    booking = mine({ attendees: [U2, OTHER] });
+    saveReply = { status: 503, body: { message: 'ส่ง Email แจ้งเตือนไม่สำเร็จ กรุณากดใหม่อีกครั้ง' } };
+    open();
+    await loaded();
+    type('ui-mrr-008-ent-007-start-at', '17/10/2099 14:00');
+    type('ui-mrr-008-ent-007-end-at', '17/10/2099 15:00');
+
+    save();
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('ส่ง Email แจ้งเตือนไม่สำเร็จ กรุณากดใหม่อีกครั้ง');
+    expect(screen.getByTestId('ui-mrr-008-ent-007-start-at')).toHaveValue('17/10/2099 14:00');
+  });
+
+  it('AC-mrr-159 adding ไมโครโฟน while the retired โปรเจกเตอร์ stays ticked sends both', async () => {
+    booking = mine({ equipment: [PROJECTOR] });
+    open();
+    await loaded();
+    fireEvent.click(await screen.findByRole('checkbox', { name: MIC.name }));
+
+    save();
+
+    await savedOnMyBookings();
+    expect(patched()[0].body).toMatchObject({ equipmentIds: [PROJECTOR.id, MIC.id] });
+  });
+
+  it('AC-mrr-160 once taken off, โปรเจกเตอร์ is not offered; if the api still refuses an addition, its words show at the field', async () => {
+    saveReply = { status: 400, body: { message: 'ไม่พบอุปกรณ์เสริมบางรายการ', field: 'equipmentIds' } };
+    open();
+    await loaded();
+    fireEvent.click(await screen.findByRole('checkbox', { name: MIC.name }));
+    expect(screen.queryByRole('checkbox', { name: PROJECTOR.name })).not.toBeInTheDocument();
+
+    save();
+
+    expect(await screen.findByText('ไม่พบอุปกรณ์เสริมบางรายการ')).toBeInTheDocument();
+    expect(screen.getByRole('checkbox', { name: MIC.name })).toBeChecked();
+  });
+
   it('overflow: a title over 200 characters is refused, and nothing is sent', async () => {
     open();
     await loaded();
