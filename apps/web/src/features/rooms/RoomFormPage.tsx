@@ -67,6 +67,7 @@ export function RoomFormPage() {
   const [load, setLoad] = useState<Load>(roomId ? { kind: 'loading' } : { kind: 'ready', room: null });
   /** null until API-002 has answered — not the same as an answer with nothing in it. */
   const [facilities, setFacilities] = useState<Option[] | null>(null);
+  const [facilitiesFailed, setFacilitiesFailed] = useState(false);
 
   const [code, setCode] = useState('');
   const [name, setName] = useState('');
@@ -83,7 +84,7 @@ export function RoomFormPage() {
   const [saving, setSaving] = useState(false);
 
   useEffect(() => {
-    getJson<Option[]>('/facilities?active=true').then(setFacilities).catch(() => undefined);
+    getJson<Option[]>('/facilities?active=true').then(setFacilities).catch(() => setFacilitiesFailed(true));
     if (!roomId) return;
     getJson<RoomDetail | { code?: undefined }>(`/rooms/${roomId}`)
       .then((r) => {
@@ -247,7 +248,13 @@ export function RoomFormPage() {
           </div>
           <fieldset className="checks" data-testid="ui-mrr-013-ent-005-facility">
             <legend>สิ่งอำนวยความสะดวก</legend>
-            {!facilities?.length && <span className="help">ไม่มีสิ่งอำนวยความสะดวกให้เลือก</span>}
+            {/* GAP-mrr-028: "none to choose" is said only of an answered, empty list; reopening the page asks again. */}
+            {!facilities && (
+              <span className="help">
+                {facilitiesFailed ? 'โหลดสิ่งอำนวยความสะดวกไม่สำเร็จ การบันทึกจะคงรายการเดิมของห้องไว้' : 'กำลังโหลดสิ่งอำนวยความสะดวก…'}
+              </span>
+            )}
+            {facilities?.length === 0 && <span className="help">ไม่มีสิ่งอำนวยความสะดวกให้เลือก</span>}
             {facilities?.map((f) => (
               <label key={f.id}>
                 <input

@@ -356,6 +356,40 @@ describe('FE-mrr-013 room form (UI-mrr-013)', () => {
     expect(sent()[0].body).toMatchObject({ facilityIds: [PROJECTOR.id, MIC.id] });
   });
 
+  // GAP-mrr-028: what the facilities field says follows what is known of the list.
+  const NONE = 'ไม่มีสิ่งอำนวยความสะดวกให้เลือก';
+  const LOADING = 'กำลังโหลดสิ่งอำนวยความสะดวก…';
+  const UNREAD = 'โหลดสิ่งอำนวยความสะดวกไม่สำเร็จ การบันทึกจะคงรายการเดิมของห้องไว้';
+  const field = () => within(screen.getByTestId('ui-mrr-013-ent-005-facility'));
+
+  it('GAP-mrr-028 while the list of facilities has not arrived, the field says it is loading and not that there are none', () => {
+    replies[FACILITIES] = () => new Promise<Reply>(() => undefined);
+    open('/UI-mrr-013');
+
+    expect(field().getByText(LOADING)).toBeInTheDocument();
+    expect(field().queryByText(NONE)).not.toBeInTheDocument();
+    expect(field().queryByText(UNREAD)).not.toBeInTheDocument();
+  });
+
+  it('GAP-mrr-028 when the list of facilities cannot be read, the field says so, with no button, and not that there are none', async () => {
+    replies[FACILITIES] = { status: 500 };
+    open('/UI-mrr-013');
+
+    expect(await field().findByText(UNREAD)).toBeInTheDocument();
+    expect(field().queryByText(LOADING)).not.toBeInTheDocument();
+    expect(field().queryByText(NONE)).not.toBeInTheDocument();
+    expect(field().queryByRole('button')).not.toBeInTheDocument();
+  });
+
+  it('GAP-mrr-028 only an answered, empty list says there are none to choose', async () => {
+    replies[FACILITIES] = { status: 200, body: [] };
+    open('/UI-mrr-013');
+
+    expect(await field().findByText(NONE)).toBeInTheDocument();
+    expect(field().queryByText(LOADING)).not.toBeInTheDocument();
+    expect(field().queryByText(UNREAD)).not.toBeInTheDocument();
+  });
+
   it('AC-mrr-163 โปรเจกเตอร์ taken out of use: opening ห้อง A without saving says 1 facility will not be in the new version, and nothing is sent', async () => {
     replies[FACILITIES] = { status: 200, body: [MIC] };
     replies[`/rooms/${ROOM_A}`] = { status: 200, body: detail({ facilityIds: ['f-projector'] }) };
