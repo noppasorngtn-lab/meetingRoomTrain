@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process';
 import { expect, test, type APIRequestContext } from '@playwright/test';
 import { resetClock, setClock } from './support/clock';
 import { ensureMailUp } from './support/mail';
@@ -32,6 +33,27 @@ test.afterAll(async () => {
 
 const detail = async (id: string) => (await (await clients.ra1.get(`/bookings/${id}`)).json()) as { status: string; startAt: string; attendees?: unknown };
 const msgOf = async (res: { json(): Promise<{ message?: string }> }) => (await res.json().catch(() => ({}))).message;
+
+/**
+ * ช่วงเวลาใหม่ของการจอง `bookingId`: ช้าลง 4 ชั่วโมง ในวันเดิมหรือวันถัดไปวันแรกที่ห้องเดียวกันว่าง ถามฐานข้อมูลตอนใช้
+ * การบวก 4 ชั่วโมงในวันเดิมโดยไม่ตรวจเคยชนการจองของเคสอื่นจนได้ 409 แทน 503 (Test Data Issue · t1-test-cases.md §B28, §B29)
+ * nearSlot กันให้ไม่ได้: มันรู้เฉพาะช่องที่มีอยู่ตอนโหลดไฟล์กับช่องที่มันแจกเอง
+ */
+function freeFourHoursLater(bookingId: string, slot: { startAt: string; endAt: string }) {
+  const moved = "interval '4 hours' + k * interval '1 day'";
+  const days = execFileSync(
+    'docker',
+    ['exec', 'mrr-db-1', 'psql', '-U', 'mrr', '-d', 'mrr', '-At', '-c',
+      `select k from bookings me, generate_series(0, 60) k where me.id = '${bookingId}' and not exists (` +
+        "select 1 from bookings o where o.room_id = me.room_id and o.id <> me.id and o.status in ('CONFIRMED', 'APPROVED', 'PENDING_APPROVAL') " +
+        `and o.start_at < me.end_at + ${moved} and o.end_at > me.start_at + ${moved}) order by k limit 1`],
+    { encoding: 'utf8' },
+  ).trim();
+  expect(days, 'ไม่พบช่วงว่างใน 60 วัน').not.toBe('');
+  // รูปเดียวกับ nearSlot: เวลาไทยพร้อม +07:00
+  const later = (iso: string) => `${new Date(Date.parse(iso) + (4 + 7 + 24 * Number(days)) * 3_600_000).toISOString().slice(0, 19)}+07:00`;
+  return { startAt: later(slot.startAt), endAt: later(slot.endAt) };
+}
 
 /** ล้มเพราะ U3 ถูกปฏิเสธจริง (ไม่ใช่เพราะต่อ SMTP ไม่ติด) แล้วสถานะ/เวลาต้องไม่เปลี่ยน */
 async function expectRefusedAndUnchanged(res: { status(): number; json(): Promise<{ message?: string }> }, id: string, before: { status: string; startAt: string }) {
@@ -75,7 +97,7 @@ test.describe('ผู้เข้าร่วม U3 ถูก SMTP ปฏิเ�
     const before = await detail(b.id);
     startPartialRejectMail(world.users.u3.email);
     const res = await clients.u1.patch(`/bookings/${b.id}`, {
-      data: { startAt: slot.startAt.replace('T10:', 'T14:'), endAt: slot.endAt.replace('T11:', 'T15:'), title, attendeeIds: both(), equipmentIds: [] },
+      data: { ...freeFourHoursLater(b.id, slot), title, attendeeIds: both(), equipmentIds: [] },
     });
     await expectRefusedAndUnchanged(res, b.id, before);
   });
