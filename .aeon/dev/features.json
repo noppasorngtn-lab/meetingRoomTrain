@@ -3549,7 +3549,7 @@
           "hash": "sha256:1121e1190f442bfe5220a5afeb3086b14b1c9ac13b45e18b8e63ef48774b0fb9"
         }
       ],
-      "status": "draft",
+      "status": "validated",
       "build": {
         "iterations": 1,
         "proof": [
@@ -3602,11 +3602,36 @@
             "cmd": "cd docker && docker compose up -d; cd ../test && npx playwright test --project=chromium",
             "result": "E2E [real] against the local stack (images built after the last application change): 183 passed, 1 skipped (nfr-005 touch-only check) of 184 · 4.2m · exit 0",
             "at": "2026-11-24"
+          },
+          {
+            "cmd": "powershell -NoProfile -File scripts/dev-build.ps1 -App api",
+            "result": "tsc -p tsconfig.build.json · exit 0",
+            "at": "2026-12-01"
+          },
+          {
+            "cmd": "powershell -NoProfile -File scripts/dev-test.ps1 -App api -Filter FE-mrr-030",
+            "result": "booking-admin.spec.ts · booking-admin.http.spec.ts PASS · Test Suites: 38 skipped, 2 passed, 2 of 40 total · Tests: 532 skipped, 59 passed, 591 total · exit 0 (includes AC-mrr-177, 178 over HTTP and the new AC-mrr-137, 145 at the service)",
+            "at": "2026-12-01"
+          },
+          {
+            "cmd": "powershell -NoProfile -File scripts/dev-test.ps1 -App api",
+            "result": "Test Suites: 40 passed, 40 total · Tests: 591 passed, 591 total · exit 0",
+            "at": "2026-12-01"
+          },
+          {
+            "cmd": "cd apps/api && npx jest booking-admin.spec -t \"AC-mrr-137|AC-mrr-145\", each time with one temporary fault in the source, restored after",
+            "result": "negative checks, each 1 failed as expected: AC-137 with inactive attendees mailed · AC-137 with an inactive booker mailed · AC-145 with a refused mail swallowed (both criteria passed on the unchanged source). AC-177 and AC-178 had theirs earlier today (cad27d5), each 1 failed",
+            "at": "2026-12-01"
+          },
+          {
+            "cmd": "cd docker && docker compose up -d; cd ../test && npx playwright test --project=chromium -g \"TC-NTF-UI010-101|TC-AUD-UI010-111|TC-NTF-UI010-103|TC-APR-UI010-115|TC-APR-UI010-116\" --reporter=list",
+            "result": "5 passed (23.7s) · [real] against the local stack · images not rebuilt for this run: they were built earlier on 2026-12-01 from the working tree before commit cad27d5, whose content matches; no application source has changed since",
+            "at": "2026-12-01"
           }
         ],
         "last_error": null,
         "recorded_by": "Noppasorn",
-        "recorded_at": "2026-11-24"
+        "recorded_at": "2026-12-01"
       },
       "manifest": {
         "files": [
@@ -8890,8 +8915,8 @@
   "rollup": {
     "features_total": 42,
     "by_status": {
-      "validated": 29,
-      "draft": 13
+      "validated": 30,
+      "draft": 12
     },
     "by_origin": {
       "new": 12,
