@@ -3391,7 +3391,7 @@
           "hash": "sha256:bb8a7e5eb2d5c103fd9580472d50ae53929f93193afd9b669dbd9bd82f2cbe8a"
         }
       ],
-      "status": "draft",
+      "status": "validated",
       "build": {
         "iterations": 1,
         "proof": [
@@ -3454,11 +3454,31 @@
             "cmd": "cd docker && docker compose up -d; cd ../test && npx playwright test --project=chromium",
             "result": "E2E [real] against the local stack (images built after the last application change): 183 passed, 1 skipped (nfr-005 touch-only check) of 184 · 4.2m · exit 0",
             "at": "2026-11-24"
+          },
+          {
+            "cmd": "powershell -NoProfile -File scripts/dev-test.ps1 -App frontend-web -Filter FE-mrr-008 (new cases, application code unchanged)",
+            "result": "Tests 24 passed | 371 skipped (395)",
+            "at": "2026-12-01"
+          },
+          {
+            "cmd": "powershell -NoProfile -File scripts/dev-test.ps1 -App frontend-web -Filter AC-mrr-174, AC-mrr-176 (negative checks, one temporary edit each: api words hidden on 409, notice replaced)",
+            "result": "red in both runs: 1 failed, 394 skipped (395) · source restored",
+            "at": "2026-12-01"
+          },
+          {
+            "cmd": "powershell -NoProfile -File scripts/dev-build.ps1 -App frontend-web",
+            "result": "tsc --noEmit && vite build · built in 904ms · exit 0",
+            "at": "2026-12-01"
+          },
+          {
+            "cmd": "powershell -NoProfile -File scripts/dev-test.ps1 -App frontend-web",
+            "result": "Test Files 22 passed (22) · Tests 395 passed (395)",
+            "at": "2026-12-01"
           }
         ],
         "last_error": null,
         "recorded_by": "Noppasorn",
-        "recorded_at": "2026-11-24"
+        "recorded_at": "2026-12-01"
       },
       "manifest": {
         "files": [
@@ -9407,8 +9427,8 @@
   "rollup": {
     "features_total": 42,
     "by_status": {
-      "validated": 39,
-      "draft": 3
+      "validated": 40,
+      "draft": 2
     },
     "by_origin": {
       "new": 12,
