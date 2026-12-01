@@ -3027,7 +3027,43 @@
         "7951e54",
         "54aa96a785cd6f0e553fe65bec1d7d5b65f1e056",
         "335a99f"
-      ]
+      ],
+      "review": {
+        "at": "2026-12-01",
+        "by": "Noppasorn",
+        "passes": {
+          "bugs": "concerns",
+          "security": "pass",
+          "compliance": "concerns"
+        },
+        "findings": [
+          {
+            "severity": "minor",
+            "text_th": "UI-mrr-009: เมื่อ API ตอบ 409 \"การจองนี้ไม่ได้รออนุมัติแล้ว\" หน้าไม่อ่านรายการใหม่ แถวนั้นยังแสดงและปุ่มยังกดได้ (อ่านจากโค้ด)",
+            "resolved": false
+          },
+          {
+            "severity": "minor",
+            "text_th": "UI-mrr-009: ข้อความ error ของการตัดสินไม่ถูกล้างเมื่อเปลี่ยนหน้า (อ่านจากโค้ด)",
+            "resolved": false
+          },
+          {
+            "severity": "minor",
+            "text_th": "UI-mrr-009: ?page= ที่ไม่ใช่จำนวนเต็มบวกถูกส่งต่อให้ API ซึ่งตอบ 400 หน้าแสดงว่าโหลดไม่สำเร็จ และ \"โหลดใหม่\" ได้ผลเดิม (อ่านจากโค้ด)",
+            "resolved": false
+          },
+          {
+            "severity": "minor",
+            "text_th": "UI-mrr-009: ข้อความ \"กรุณาระบุเหตุผล\" ไม่ได้ผูกกับช่องเหตุผลด้วย aria-describedby ช่องมีแค่ aria-invalid (อ่านจากโค้ด)",
+            "resolved": false
+          },
+          {
+            "severity": "minor",
+            "text_th": "กติกา \"ออกจากหน้าสุดท้ายที่ว่าง\" มีสองที่: useLeaveEmptyPage ใน shared/Pager (UI-mrr-009, 012) กับโค้ดในหน้าของ UI-mrr-011 · แก้ที่หนึ่งแล้วอีกที่ไม่ตาม",
+            "resolved": false
+          }
+        ]
+      }
     },
     {
       "id": "FE-mrr-029",
@@ -8483,7 +8519,23 @@
       "commits": [
         "1a5f8a02caa957fa8ef42ce06813cb56cec80c30",
         "aea7776"
-      ]
+      ],
+      "review": {
+        "at": "2026-12-01",
+        "by": "Noppasorn",
+        "passes": {
+          "bugs": "concerns",
+          "security": "pass",
+          "compliance": "pass"
+        },
+        "findings": [
+          {
+            "severity": "minor",
+            "text_th": "ลบห้องที่ปิดปรับปรุงอยู่ ช่วงใน room_maintenance_periods ไม่ถูกปิด (end_at ยังว่าง) และเปิดกลับห้องไม่ได้อีก · ยังไม่พบผลเสีย เพราะรายงานที่ออกใหม่ไม่รวมห้อง ARCHIVED (อ่านจากโค้ด ไม่ได้จำลอง)",
+            "resolved": false
+          }
+        ]
+      }
     },
     {
       "id": "FE-mrr-044",
@@ -8623,7 +8675,43 @@
       "commits": [
         "e064c145749d0a14c12769996d94da97bee0bbcf",
         "1347d32"
-      ]
+      ],
+      "review": {
+        "at": "2026-12-01",
+        "by": "Noppasorn",
+        "passes": {
+          "bugs": "concerns",
+          "security": "pass",
+          "compliance": "concerns"
+        },
+        "findings": [
+          {
+            "severity": "minor",
+            "text_th": "UI-mrr-012: ลบห้องแล้ว API ตอบ 404 \"ไม่พบห้อง\" (คนอื่นลบไปแล้ว) หน้าไม่อ่านรายการใหม่ ห้องนั้นยังแสดงพร้อมปุ่ม (อ่านจากโค้ด)",
+            "resolved": false
+          },
+          {
+            "severity": "minor",
+            "text_th": "UI-mrr-012: ข้อความ error ของการลบหรือปิดปรับปรุงไม่ถูกล้างเมื่อค้นหาหรือเปลี่ยนหน้า (อ่านจากโค้ด)",
+            "resolved": false
+          },
+          {
+            "severity": "minor",
+            "text_th": "UI-mrr-012: ?page= ที่ไม่ใช่จำนวนเต็มบวกทำให้ API ตอบ 400 และ \"โหลดใหม่\" ได้ผลเดิม (อ่านจากโค้ด)",
+            "resolved": false
+          },
+          {
+            "severity": "minor",
+            "text_th": "UI-mrr-012: ช่องค้นหาตั้งค่าจาก URL ครั้งแรกเท่านั้น เมื่อ query ใน URL เปลี่ยน เช่น กดย้อนกลับ ข้อความในช่องไม่ตรงกับรายการที่แสดง (อ่านจากโค้ด)",
+            "resolved": false
+          },
+          {
+            "severity": "minor",
+            "text_th": "useLeaveEmptyPage เขียน URL ใหม่หลังลบบน UI-mrr-012 แต่ไม่พบ E2E ที่ลบห้องสำเร็จบนหน้าจอ มีแค่ vitest ที่ stub API (T3 รอบ 3 §C)",
+            "resolved": false
+          }
+        ]
+      }
     },
     {
       "id": "FE-mrr-045",
