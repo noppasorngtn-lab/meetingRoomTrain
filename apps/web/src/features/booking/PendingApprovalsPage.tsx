@@ -1,7 +1,7 @@
 import { Fragment, useCallback, useEffect, useState } from 'react';
 import { Navigate, useNavigate, useSearchParams } from 'react-router-dom';
 import { ApiError, getJson, postJson } from '../../shared/api';
-import { Pager } from '../../shared/Pager';
+import { Pager, useLeaveEmptyPage } from '../../shared/Pager';
 import { routeOf } from '../../shared/sitemap';
 import { slotLabel } from '../../shared/time';
 
@@ -78,6 +78,7 @@ export function PendingApprovalsPage() {
   }, [page]);
 
   useEffect(fetchPage, [fetchPage]);
+  useLeaveEmptyPage(load.kind === 'ready' ? load.data : null);
 
   const openReject = (id: string) => {
     setRejectingId(id);
