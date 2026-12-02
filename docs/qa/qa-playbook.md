@@ -75,8 +75,7 @@ flowchart TD
     F --> H{"มีเคสล้มไหม"}
     H -- "ไม่มี" --> K
     H -- "มี" --> X["จัดการเคสล้มตามสาเหตุ<br/>รายละเอียดดูแผนภาพย่อย หลัง T3 (3 รูป)"]
-    X -- "แก้แล้ว รันซ้ำ" --> E
-    X -- "No Defect: แก้ Expected" --> D
+    X -- "แก้แล้ว รันซ้ำ หรือกลับ T2 ถ้า No Defect" --> E
     K["T5 สรุป Quality Gate G0-G3"] --> L{{"PO ตัดสิน<br/>Go / Conditional Go / No-Go"}}
     L --> M["docker compose stop"]
     M --> Z([จบรอบงาน])
