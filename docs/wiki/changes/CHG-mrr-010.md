@@ -11,8 +11,8 @@ effective_from: 2026-11-30
 affects: [BR-mrr-002@v4, BR-mrr-005@v3, BR-mrr-011@v2, BR-mrr-016@v2]
 invalidates: []
 triggered_by: [SRC-049]
-timestamp: 2026-12-01T13:00:00+07:00
-spec_hash: sha256:4e1988769f06a13ab0d9fa208326532df6a6140bc16b99d58eb11172dfb5871c
+timestamp: 2026-12-02T13:00:00+07:00
+spec_hash: sha256:6a648337f1be11f28de7925db75534ad615b610aa1969c15ab7e523aad7144e5
 ---
 
 # CHG-mrr-010

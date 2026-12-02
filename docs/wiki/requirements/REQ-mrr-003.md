@@ -8,8 +8,8 @@ status: draft
 actor: Room Administrator
 rules: [BR-mrr-005, BR-mrr-010, BR-mrr-012]
 domain_concepts: [UL-mrr-001, UL-mrr-003, UL-mrr-007]
-timestamp: 2026-12-01T13:00:00+07:00
-spec_hash: sha256:c679c5e970d413efd0467748de083abfa8b4cf3b385946290a5af199893c9ccb
+timestamp: 2026-12-02T13:00:00+07:00
+spec_hash: sha256:9b4070855a407751e1b1fbd7dcb23c2c26350b2c59770807a01d164d8b4799f4
 ---
 
 # REQ-mrr-003
@@ -53,7 +53,7 @@ spec_hash: sha256:c679c5e970d413efd0467748de083abfa8b4cf3b385946290a5af199893c9c
 - **ที่มา:** [SRC-049](../sources/SRC-049.md) บรรทัด 4 — *"ข้อความ: ก — 'ห้องนี้เลิกใช้งานแล้ว อนุมัติการจองไม่ได้'"*
 - **ที่มา:** [SRC-049](../sources/SRC-049.md) บรรทัด 5 — *"กฎ: ก — บันทึก Q-D ที่ BR-mrr-005"*
 - **บังคับที่:** *(ยังไม่มีใครผูกกับโค้ด — เฟส 2 เป็นคนตอบ)*
-- **พิสูจน์โดย:** [EX-mrr-015](../examples/EX-mrr-015.md), [EX-mrr-016](../examples/EX-mrr-016.md), [EX-mrr-017](../examples/EX-mrr-017.md), [EX-mrr-018](../examples/EX-mrr-018.md), [EX-mrr-090](../examples/EX-mrr-090.md), [EX-mrr-109](../examples/EX-mrr-109.md), [EX-mrr-110](../examples/EX-mrr-110.md), [EX-mrr-165](../examples/EX-mrr-165.md), [EX-mrr-166](../examples/EX-mrr-166.md), [EX-mrr-167](../examples/EX-mrr-167.md), [EX-mrr-168](../examples/EX-mrr-168.md), [EX-mrr-169](../examples/EX-mrr-169.md), [EX-mrr-170](../examples/EX-mrr-170.md), [EX-mrr-171](../examples/EX-mrr-171.md), [EX-mrr-172](../examples/EX-mrr-172.md), [EX-mrr-173](../examples/EX-mrr-173.md), [EX-mrr-174](../examples/EX-mrr-174.md), [EX-mrr-175](../examples/EX-mrr-175.md), [EX-mrr-176](../examples/EX-mrr-176.md)
+- **พิสูจน์โดย:** [EX-mrr-015](../examples/EX-mrr-015.md), [EX-mrr-016](../examples/EX-mrr-016.md), [EX-mrr-017](../examples/EX-mrr-017.md), [EX-mrr-018](../examples/EX-mrr-018.md), [EX-mrr-090](../examples/EX-mrr-090.md), [EX-mrr-109](../examples/EX-mrr-109.md), [EX-mrr-110](../examples/EX-mrr-110.md), [EX-mrr-165](../examples/EX-mrr-165.md), [EX-mrr-166](../examples/EX-mrr-166.md), [EX-mrr-167](../examples/EX-mrr-167.md), [EX-mrr-168](../examples/EX-mrr-168.md), [EX-mrr-169](../examples/EX-mrr-169.md), [EX-mrr-170](../examples/EX-mrr-170.md), [EX-mrr-171](../examples/EX-mrr-171.md), [EX-mrr-172](../examples/EX-mrr-172.md), [EX-mrr-173](../examples/EX-mrr-173.md), [EX-mrr-174](../examples/EX-mrr-174.md), [EX-mrr-175](../examples/EX-mrr-175.md), [EX-mrr-176](../examples/EX-mrr-176.md), [EX-mrr-182](../examples/EX-mrr-182.md)
 - **เทสต์:** *(ยังไม่มี)* 🔴
 
 ### [BR-mrr-010@v2](../rules/BR-mrr-010@v2.md) · การแก้ค่าตั้งของห้อง (เช่น ต้องอนุมัติ หรือความจุ — ไม่รวมการตั้งปิดปรับปรุง ซึ่งเป็นไปตาม BR-mrr-012) มีผลกับการจองที่ยังไม่ถึงเวลาเริ่มด้วย — ถ้าห้องถูกแก้เป็นต้องอนุมัติ การจองเดิมที่ยังไม่ถึงเวลาเริ่มจะกลับไปเป็นสถานะ 'รออนุมัติ' · ถ้าห้องถูกแก้เป็นไม่ต้องอนุมัติ การจองที่รออนุมัติอยู่จะใช้ได้ทันที
@@ -91,7 +91,7 @@ spec_hash: sha256:c679c5e970d413efd0467748de083abfa8b4cf3b385946290a5af199893c9c
 
 > เนื้อหาเต็มอยู่ที่หน้าของมันเอง ไม่ถูกคัดลอกมาที่นี่ — bundle นี้ถือหนึ่งโหนดหนึ่งไฟล์
 
-## ตัวอย่างที่พิสูจน์กฎ (33)
+## ตัวอย่างที่พิสูจน์กฎ (34)
 
 | id | พิสูจน์ | ชนิด | เมื่อ | ต้องได้ |
 |---|---|---|---|---|
@@ -128,6 +128,7 @@ spec_hash: sha256:c679c5e970d413efd0467748de083abfa8b4cf3b385946290a5af199893c9c
 | [EX-mrr-174](../examples/EX-mrr-174.md) | [BR-mrr-005@v3](../rules/BR-mrr-005@v3.md) · [BR-mrr-011@v2](../rules/BR-mrr-011@v2.md) | exception | Room Administrator เปลี่ยนผลเป็นอนุมัติ พร้อมเหตุผล 'ปฏิเสธผิดคน' | ระบบไม่เปลี่ยนผล และแสดงข้อความ 'ห้องนี้เลิกใช้งานแล้ว อนุมัติการจองไม่ได้' · การจองยังเป็นสถานะ 'ปฏิเสธแล้ว' · ไม่ส่ง Email แจ้งอนุมัติ |
 | [EX-mrr-175](../examples/EX-mrr-175.md) | [BR-mrr-005@v3](../rules/BR-mrr-005@v3.md) | happy | Room Administrator กดปฏิเสธการจองนี้ พร้อมเหตุผล 'ห้องเลิกใช้งาน' | ระบบปฏิเสธการจอง และแสดงข้อความ 'ปฏิเสธการจองสำเร็จ' · การจองเป็นสถานะ 'ปฏิเสธแล้ว' |
 | [EX-mrr-176](../examples/EX-mrr-176.md) | [BR-mrr-005@v3](../rules/BR-mrr-005@v3.md) | happy | Room Administrator เปลี่ยนผลเป็นปฏิเสธ พร้อมเหตุผล 'ห้องเลิกใช้งาน' | ระบบเปลี่ยนผล และแสดงข้อความ 'เปลี่ยนผลการอนุมัติสำเร็จ' · การจองเป็นสถานะ 'ปฏิเสธแล้ว' |
+| [EX-mrr-182](../examples/EX-mrr-182.md) | [BR-mrr-005@v3](../rules/BR-mrr-005@v3.md) | alternate | Room Administrator กดลบห้องเดียวในหน้า 3 นั้น แล้วยืนยัน | ระบบแสดงข้อความ 'ลบห้องแล้ว' · หน้านี้ไปที่หน้า 2 ซึ่งเป็นหน้าสุดท้ายที่มีรายการ แสดง 'หน้า 2 จาก 2' และห้อง 20 ห้อง · ช่องค้นหายังเป็น 'ห้องทดสอบ' · ไม่มีข้อความแจ้งว่าหน้าเปลี่ยน |
 
 ## 🛑 การ์ดแดง
 

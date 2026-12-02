@@ -9,8 +9,8 @@ status: validated
 kind: boundary
 proves: [BR-mrr-009@v1]
 has_ui: true
-timestamp: 2026-12-01T13:00:00+07:00
-spec_hash: sha256:769ff4c6bb0c168d22adbcb97e09aefd910a881e6381438936a867a448aeb831
+timestamp: 2026-12-02T13:00:00+07:00
+spec_hash: sha256:a93dc87998be3e7614b4416088ee2a3b1c20942f7c88a3b213827a07f4ea906d
 ---
 
 # EX-mrr-026

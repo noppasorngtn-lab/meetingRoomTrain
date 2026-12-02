@@ -11,12 +11,12 @@ kind: policy
 is_current: true
 effective_from: 2026-11-30
 test_design: [decision_table]
-proven_by: [EX-mrr-015, EX-mrr-016, EX-mrr-017, EX-mrr-018, EX-mrr-090, EX-mrr-109, EX-mrr-110, EX-mrr-165, EX-mrr-166, EX-mrr-167, EX-mrr-168, EX-mrr-169, EX-mrr-170, EX-mrr-171, EX-mrr-172, EX-mrr-173, EX-mrr-174, EX-mrr-175, EX-mrr-176]
+proven_by: [EX-mrr-015, EX-mrr-016, EX-mrr-017, EX-mrr-018, EX-mrr-090, EX-mrr-109, EX-mrr-110, EX-mrr-165, EX-mrr-166, EX-mrr-167, EX-mrr-168, EX-mrr-169, EX-mrr-170, EX-mrr-171, EX-mrr-172, EX-mrr-173, EX-mrr-174, EX-mrr-175, EX-mrr-176, EX-mrr-182]
 golden: []
 supersedes: BR-mrr-005@v2
 provenance: [SRC-001, SRC-001, SRC-048, SRC-048, SRC-048, SRC-048, SRC-049, SRC-049, SRC-049]
-timestamp: 2026-12-01T13:00:00+07:00
-spec_hash: sha256:709b9f5d2b9369743e78f5520aaafd9feb8f3714796505186c7cec9f42e005fd
+timestamp: 2026-12-02T13:00:00+07:00
+spec_hash: sha256:4096de1f5847c40579be9b58eb9acccbb7fa2ce3b6c29d69ec286a9998f76f14
 ---
 
 # BR-mrr-005@v3
@@ -74,6 +74,7 @@ spec_hash: sha256:709b9f5d2b9369743e78f5520aaafd9feb8f3714796505186c7cec9f42e005
 - [EX-mrr-174](../examples/EX-mrr-174.md) — exception: ระบบไม่เปลี่ยนผล และแสดงข้อความ 'ห้องนี้เลิกใช้งานแล้ว อนุมัติการจองไม่ได้' · การจองยังเป็นสถานะ 'ปฏิเสธแล้ว' · ไม่ส่ง Email แจ้งอนุมัติ
 - [EX-mrr-175](../examples/EX-mrr-175.md) — happy: ระบบปฏิเสธการจอง และแสดงข้อความ 'ปฏิเสธการจองสำเร็จ' · การจองเป็นสถานะ 'ปฏิเสธแล้ว'
 - [EX-mrr-176](../examples/EX-mrr-176.md) — happy: ระบบเปลี่ยนผล และแสดงข้อความ 'เปลี่ยนผลการอนุมัติสำเร็จ' · การจองเป็นสถานะ 'ปฏิเสธแล้ว'
+- [EX-mrr-182](../examples/EX-mrr-182.md) — alternate: ระบบแสดงข้อความ 'ลบห้องแล้ว' · หน้านี้ไปที่หน้า 2 ซึ่งเป็นหน้าสุดท้ายที่มีรายการ แสดง 'หน้า 2 จาก 2' และห้อง 20 ห้อง · ช่องค้นหายังเป็น 'ห้องทดสอบ' · ไม่มีข้อความแจ้งว่าหน้าเปลี่ยน
 
 ## แทนที่
 [BR-mrr-005@v2](BR-mrr-005@v2.md) — *เหตุผล: ตอนเขียน EX พบว่าข้อความกฎไม่ได้บอกว่าอุปกรณ์ที่ปิดใช้อยู่ในห้องถึงเมื่อไร (Q-C) และไม่ได้ตัดสินการอนุมัติการจองของห้องที่ถูกลบ (Q-D) · เจ้าของตอบ 2026-11-30 · เติมข้อยกเว้นใน BR-mrr-011 กับ BR-mrr-016 ไม่ให้กฎขัดกัน (Q-E)*

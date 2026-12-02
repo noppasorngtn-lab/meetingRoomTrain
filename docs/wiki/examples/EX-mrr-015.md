@@ -9,8 +9,8 @@ status: validated
 kind: happy
 proves: [BR-mrr-005@v1, BR-mrr-005@v2, BR-mrr-005@v3]
 has_ui: true
-timestamp: 2026-12-01T13:00:00+07:00
-spec_hash: sha256:8faf67dbb9625ec5e3d158a9401ed27cf683dc9b87e6a353ac709eb72031c7ab
+timestamp: 2026-12-02T13:00:00+07:00
+spec_hash: sha256:dfcac727058014768d4d252c576c068a73d5b05b1ea86a48246fa3fe12795003
 ---
 
 # EX-mrr-015

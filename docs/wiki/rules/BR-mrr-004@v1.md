@@ -10,11 +10,11 @@ belongs_to: REQ-mrr-002
 kind: policy
 is_current: true
 test_design: [state_transition, decision_table]
-proven_by: [EX-mrr-012, EX-mrr-013, EX-mrr-014, EX-mrr-001]
+proven_by: [EX-mrr-012, EX-mrr-013, EX-mrr-014, EX-mrr-001, EX-mrr-180]
 golden: []
 provenance: [SRC-001, SRC-004]
-timestamp: 2026-12-01T13:00:00+07:00
-spec_hash: sha256:c7170ddd444a4b30bfc0ba49fd23fa992aab31b2cc37d18b3fc7fc9785f9ef33
+timestamp: 2026-12-02T13:00:00+07:00
+spec_hash: sha256:80eb54177080ac13f4c18abc7d8d85cce89024de1e53c8d78e0c425964b4b85f
 ---
 
 # BR-mrr-004@v1
@@ -36,6 +36,7 @@ spec_hash: sha256:c7170ddd444a4b30bfc0ba49fd23fa992aab31b2cc37d18b3fc7fc9785f9ef
 - [EX-mrr-012](../examples/EX-mrr-012.md) — happy: การจองมีสถานะ 'รออนุมัติ' ยังใช้ห้องไม่ได้ และแสดงข้อความ 'ส่งคำขอจองแล้ว รอการอนุมัติ'
 - [EX-mrr-013](../examples/EX-mrr-013.md) — happy: การจองเปลี่ยนเป็นสถานะ 'อนุมัติแล้ว' ใช้ห้องได้ และ Room Administrator เห็นข้อความ 'อนุมัติการจองสำเร็จ'
 - [EX-mrr-014](../examples/EX-mrr-014.md) — exception: สถานะยังเป็น 'รออนุมัติ' และแสดงข้อความ 'เฉพาะผู้ดูแลห้องเท่านั้นที่อนุมัติได้'
+- [EX-mrr-180](../examples/EX-mrr-180.md) — alternate: ระบบแสดงข้อความ 'อนุมัติการจองสำเร็จ' · หน้านี้ไปที่หน้า 2 ซึ่งเป็นหน้าสุดท้ายที่มีรายการ แสดง 'หน้า 2 จาก 2' และการจอง 20 รายการ · ไม่มีข้อความแจ้งว่าหน้าเปลี่ยน
 
 ## ประวัติ
 

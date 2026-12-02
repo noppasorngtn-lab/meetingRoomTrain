@@ -10,11 +10,11 @@ belongs_to: REQ-mrr-001
 kind: policy
 is_current: true
 test_design: [state_transition, decision_table]
-proven_by: [EX-mrr-043, EX-mrr-044, EX-mrr-045, EX-mrr-046]
+proven_by: [EX-mrr-043, EX-mrr-044, EX-mrr-045, EX-mrr-046, EX-mrr-181]
 golden: []
 provenance: [SRC-008, SRC-008, SRC-009]
-timestamp: 2026-12-01T13:00:00+07:00
-spec_hash: sha256:4763b5c77da555fe3baf5b1346b0bc3cc81d4a3ba870e29755aed11395d04ad3
+timestamp: 2026-12-02T13:00:00+07:00
+spec_hash: sha256:d7971a440b7e13c79fc1d245e81067ab97b3d043758a74956e010c42020d4004
 ---
 
 # BR-mrr-014@v1
@@ -39,6 +39,7 @@ spec_hash: sha256:4763b5c77da555fe3baf5b1346b0bc3cc81d4a3ba870e29755aed11395d04a
 - [EX-mrr-044](../examples/EX-mrr-044.md) — boundary: หัวข้อของการจองเปลี่ยนเป็น 'ประชุมวางแผน' ทันที ไม่มีคำขอแก้ไข และ RA1 เห็นข้อความ 'บันทึกการแก้ไขสำเร็จ'
 - [EX-mrr-045](../examples/EX-mrr-045.md) — happy: หัวข้อของการจองเปลี่ยนเป็น 'ประชุมวางแผน' และ RA2 เห็นข้อความ 'อนุมัติคำขอแก้ไขสำเร็จ'
 - [EX-mrr-046](../examples/EX-mrr-046.md) — exception: หัวข้อของการจองยังเป็น 'ประชุมทีม' คำขอยังรออนุมัติ และแสดงข้อความ 'ผู้แก้ไขอนุมัติคำขอของตัวเองไม่ได้ ต้องให้ผู้ดูแลห้องคนอื่นอนุมัติ'
+- [EX-mrr-181](../examples/EX-mrr-181.md) — alternate: ระบบแสดงข้อความ 'ปฏิเสธคำขอแก้ไขสำเร็จ' · หน้านี้ไปที่หน้า 2 ซึ่งเป็นหน้าสุดท้ายที่มีรายการ แสดง 'หน้า 2 จาก 2' และคำขอ 20 รายการ · ไม่มีข้อความแจ้งว่าหน้าเปลี่ยน
 
 ## ประวัติ
 

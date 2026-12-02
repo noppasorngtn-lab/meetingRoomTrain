@@ -10,11 +10,11 @@ belongs_to: REQ-mrr-001
 kind: policy
 is_current: true
 test_design: [BVA, decision_table]
-proven_by: [EX-mrr-026, EX-mrr-027, EX-mrr-028, EX-mrr-029, EX-mrr-088]
+proven_by: [EX-mrr-026, EX-mrr-027, EX-mrr-028, EX-mrr-029, EX-mrr-088, EX-mrr-179]
 golden: []
 provenance: [SRC-004, SRC-004, SRC-022]
-timestamp: 2026-12-01T13:00:00+07:00
-spec_hash: sha256:408b6cf8056f044ef0c6fa8ccca90c316500541526fb9321b4c36ea27219430b
+timestamp: 2026-12-02T13:00:00+07:00
+spec_hash: sha256:c7e2fec8464d2422f20c7a59f5fb1a426b95f81758f2eecec60c2fa743b3b6bb
 ---
 
 # BR-mrr-009@v1
@@ -40,6 +40,7 @@ spec_hash: sha256:408b6cf8056f044ef0c6fa8ccca90c316500541526fb9321b4c36ea2721943
 - [EX-mrr-028](../examples/EX-mrr-028.md) — happy: ระบบยกเลิกการจอง และ Room Administrator เห็นข้อความ 'ยกเลิกการจองสำเร็จ'
 - [EX-mrr-029](../examples/EX-mrr-029.md) — exception: การจองคงเดิม และแสดงข้อความ 'กรุณาระบุเหตุผล'
 - [EX-mrr-088](../examples/EX-mrr-088.md) — exception: System Administrator เห็นข้อมูลการจองและร่องรอย แต่ไม่เห็นช่องเหตุผล ไม่เห็นปุ่ม 'แก้แทนผู้จอง' และ 'ยกเลิกแทนผู้จอง' — การจองคงเดิม
+- [EX-mrr-179](../examples/EX-mrr-179.md) — alternate: ระบบแสดงข้อความ 'ยกเลิกการจองสำเร็จ' · หน้านี้ไปที่หน้า 2 ซึ่งเป็นหน้าสุดท้ายที่มีรายการ แสดง 'หน้า 2 จาก 2' และการจอง 20 รายการ · ไม่มีข้อความแจ้งว่าหน้าเปลี่ยน
 
 ## ประวัติ
 
