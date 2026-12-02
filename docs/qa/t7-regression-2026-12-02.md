@@ -1,6 +1,6 @@
 # T7 — Regression Selection · 2026-12-02 (Core · ก่อนแก้ UI-mrr-007 ตาม ADR-030)
 
-**สถานะ: ร่างโดย AI · ยังไม่ผ่าน review ของ QA · ไม่ใช่การตัดสิน** · template T7 ของ [qa-playbook.md](qa-playbook.md) · กติกา [test/CLAUDE.md](../../test/CLAUDE.md)
+**สถานะ: ร่างโดย AI · ยังไม่ผ่าน review ของ QA · คำตอบ T7-Q1..Q3 ผู้ใช้แจ้งแล้ว (ตามที่แจ้ง · AI ไม่ได้ลงนามแทน · [§B51](t1-test-cases.md)) · ไม่ใช่การตัดสิน** · template T7 ของ [qa-playbook.md](qa-playbook.md) · กติกา [test/CLAUDE.md](../../test/CLAUDE.md)
 
 | รายการ | ค่า |
 |---|---|
@@ -141,9 +141,9 @@
 
 | # | คำถาม | ผู้ตอบที่เสนอ |
 |---|---|---|
-| T7-Q1 | TBD - Require Business Confirmation: change ที่ต้องการเลือก regression คือการแก้ UI-mrr-007 ตาม ADR-030 ที่ยังไม่ทำ ใช่หรือไม่ (ถ้าเป็น change อื่นให้ระบุ commit) | QA |
-| T7-Q2 | EX/AC ของพฤติกรรมในข้อ B (ยังไม่มี) | req / design |
-| T7-Q3 | ต้องรัน jest และ NFR-005 ใน Core ของรอบนี้หรือไม่ (ข้อ C เสนอข้าม) | QA |
+| T7-Q1 | **ตอบแล้ว: ใช่** (ผู้ใช้แจ้ง · §B51) ~~change ที่ต้องการเลือก regression คือการแก้ UI-mrr-007 ตาม ADR-030 ที่ยังไม่ทำ ใช่หรือไม่ (ถ้าเป็น change อื่นให้ระบุ commit)~~ | — |
+| T7-Q2 | **ตอบแล้ว: เพิ่ม EX** · ร่างใบขอถึง req แล้ว ([req-request](req-request-ex-empty-last-page-2026-12-02.md)) · EX ยังไม่ถูกเพิ่ม และยังไม่รู้ว่าพิสูจน์ BR ข้อไหน · TBD - Require Business Confirmation | req |
+| T7-Q3 | ~~ต้องรัน jest และ NFR-005 ใน Core~~ **ตอบแล้ว: ไม่ต้อง** (ตรงกับข้อ C) | — |
 
 ## Next Actions
 
