@@ -1,6 +1,6 @@
 # รายงาน T5 — Quality Gate รอบใหม่ (HEAD `9fe4267` · ผลรันบน image ของ `28461ad`) · 2026-12-02 รอบที่สาม
 
-**สถานะ: ร่างโดย AI · ยังไม่ผ่าน review ของ QA · ไม่ใช่การตัดสิน Gate หรือ Go/No-Go (ของ PO)** · template T5 ของ [qa-playbook.md](qa-playbook.md) · กติกา [test/CLAUDE.md](../../test/CLAUDE.md) · ฐานเปรียบเทียบ [T5 รอบที่สอง](t5-quality-gate-2026-12-02-r2.md) (QA review แล้ว §B53 · ไม่ได้แก้) และ [T5 รอบแรก](t5-quality-gate-2026-12-02.md)
+**สถานะ: ร่างโดย AI · QA review แล้ว ณ commit `25e2191` (ตามที่ผู้ใช้แจ้งในเซสชัน 2026-12-02 · AI ไม่ได้ลงนามแทน · [§B58](t1-test-cases.md)) · ไม่ใช่การตัดสิน Gate หรือ Go/No-Go (ของ PO)** · ตารางและสถานะข้างล่างเป็นสภาพตอนร่าง · template T5 ของ [qa-playbook.md](qa-playbook.md) · กติกา [test/CLAUDE.md](../../test/CLAUDE.md) · ฐานเปรียบเทียบ [T5 รอบที่สอง](t5-quality-gate-2026-12-02-r2.md) (QA review แล้ว §B53 · ไม่ได้แก้) และ [T5 รอบแรก](t5-quality-gate-2026-12-02.md)
 
 - Round: ทั้งระบบ (REQ-mrr-001–005 · 29 BR · **181 EX** · **181 AC**) · Period: ต่อจาก T5 รอบที่สองของวันนี้
 - เกณฑ์: [playbook §3.4](qa-playbook.md) ที่ PO ยืนยันแล้ว
