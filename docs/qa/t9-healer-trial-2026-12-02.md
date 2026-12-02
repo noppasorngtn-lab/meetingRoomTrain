@@ -22,10 +22,13 @@
 
 ผลหลังแก้: A, C ผ่าน · B ยังล้มโดยตั้งใจ
 
-## ข้อเสนอก่อนติดตั้ง Healer จริง
+## ติดตั้ง Healer จริง (2026-12-02, หลังการทดลอง)
 
-- `init-agents` สร้าง `e2e/seed.spec.ts` ซึ่งเข้าไปอยู่ในชุด chromium (255/255) ต้องตัดสินว่าจะ `testIgnore` หรือย้ายไฟล์
-- agent definitions อยู่ใน `.claude/agents/` ซึ่ง `.gitignore` ไว้ ถ้าต้องการให้ทีมใช้ร่วมกันต้องเปลี่ยนนโยบาย
+- รัน `npx playwright init-agents --loop=claude` ใน `test/` ได้ `.mcp.json`, `specs/README.md`, `e2e/seed.spec.ts` และ agent 3 ตัวใน `test/.claude/agents/` (planner, generator, healer)
+- `seed.spec.ts` ว่างโดยออกแบบ จึงใส่ `testIgnore` ใน `playwright.config.ts` ให้ข้ามไฟล์นี้ ยกเว้นเมื่อมี env `PW_AGENTS=1` ซึ่ง `.mcp.json` ตั้งให้ MCP server ของ agent เท่านั้น
+- ตรวจจำนวนเคส chromium: 256 รายการ (ตรงกับ 255 รัน + 1 ข้าม) · ไม่มี `testIgnore` หรือเมื่อตั้ง `PW_AGENTS=1` จะเป็น 257
+- `.claude/` ถูก `.gitignore` ไว้ agent definition จึงอยู่ในเครื่องนี้เท่านั้น ทีมอื่นต้องรัน `init-agents` เอง
+- ต้องเริ่ม session ใหม่ใน `test/` เพื่อให้ Claude Code โหลด agent และ MCP server
 
 ## Seed data (T8)
 

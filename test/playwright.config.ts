@@ -5,6 +5,9 @@ const NFR = 'e2e/nfr-005-browsers.spec.ts';
 
 export default defineConfig({
   testDir: './e2e',
+  // e2e/seed.spec.ts is the Playwright Test Agents' seed (planner/generator/healer). It is empty by design,
+  // so it stays out of every normal run; .mcp.json sets PW_AGENTS=1 for the agents' MCP server only.
+  testIgnore: process.env.PW_AGENTS ? [] : ['**/seed.spec.ts'],
   globalSetup: './e2e/global-setup.ts',
   outputDir: './test-results',
   // Specs share one dev database; the booking ones book real slots, so one at a time.
