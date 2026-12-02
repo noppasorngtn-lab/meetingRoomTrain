@@ -96,6 +96,8 @@
 - **วิธีเลี่ยง:** ไม่แก้ `trace.design.json` ด้วยมือ (ผู้ใช้เลือก 2026-11-27) · บันทึกไว้ในรายงานนี้และใน commit `f1f548a`
 - **เสนอแก้:** (1) ให้ `trace.mjs` มีทางถอน edge ที่ต้องอ้าง change record (`--retract <edge> --because <ADR|CHG>`) แบบเดียวกับ `approve.mjs --revoke` · หรือ (2) ให้ `functions.mjs` ถอน `proves` ของเกณฑ์รับเองเมื่อ anchor เปลี่ยน · และเพิ่ม rule ที่รายงาน `proves` ซึ่งชี้ฟังก์ชันที่ไม่ใช่แพลตฟอร์ม หรือมาจากเกณฑ์รับที่ไม่ได้ยึดกับ `function`
 
+- **เกิดอีกครั้ง 2026-12-02 (ADR-032):** ถอน AC-mrr-179 ออกจาก `functions.json` ด้วยมือ (design ไม่มีคำสั่งลบ AC · `functions.mjs` ตอบ `KEPT`) · เส้น `AC-mrr-179 copiedFrom EX-mrr-179` และ `AC-mrr-179 governedBy BR-mrr-009@v1` ค้างใน `trace.design.json` เพราะลบเส้นไม่ได้ · ผู้ใช้เลือกลบ AC ออกจากไฟล์และปล่อยเส้นค้าง · req ก็ไม่มีคำสั่งลบ EX (ลบ EX-mrr-179 ออกจาก `spec.json` ด้วยมือ และ `wiki.mjs` ตอบ ORPHAN สำหรับหน้า `EX-mrr-179.md` ซึ่งลบด้วย `git rm`)
+
 ### G12 · สถานะ `draft` ของ CALC (และ BR / EX) ไม่มีคำสั่งเปลี่ยน (req)
 
 - **อาการ:** req 0.19.6 เขียน `status: "validated"` ได้สองที่เท่านั้น คือ golden dataset (`/req:golden` · `commands/golden.md`) และ `meta` (`/req:approve`) · `commands/calc.md` ไม่พูดถึง status เลย · `verify-rules.mjs` LIMIT #16 ยอมรับเองว่า "judged … status field(s) for values with no writer" · `commands/approve.md` บอกว่า "nothing in this marketplace reads `validated` on a rule today" · ด่าน CP1 / CP2 จึงผ่านแม้ CALC ปัจจุบันยังเป็น `draft`

@@ -1272,3 +1272,20 @@ Test Data Issue ข้างบนยังเปิดอยู่: ยัง�
 | [T6 รอบใหม่](t6-sit-summary-2026-12-02-r2.md) | QA review แล้ว ณ commit `4822b3b` · การ review ไม่ใช่การกรอก Sign-off ของ T6 (ช่องยังว่าง) | [Explicit] คำแจ้ง · [Inferred] AI อ่านว่าหมายถึงรายงานล่าสุดที่เพิ่ง commit |
 
 ไม่ครอบ: การแก้ใด ๆ หลัง commit `4822b3b` · ไม่ได้ตอบ F-8, T2R4-Q1, Q2, T7R2-Q1, Q2 · ไม่ได้กรอก Sign-off ของ QA, PO, Dev lead · ไม่ใช่คำตัดสิน Go/No-Go
+
+## B56. ถอน UI-mrr-007 ออกจาก ADR-030 (ADR-032) · 2026-12-02
+
+**ตามที่ผู้ใช้สั่งและแจ้งในเซสชัน 2026-12-02 · AI ไม่ได้ลงนามแทน** · ข้อความที่แจ้ง: `ข้อ 1 ถอน UI-007 ออกจาก ADR-030` · เลือก "ลบออกจากไฟล์" · `อ่านแล้ว — ลงนาม Noppasorn` (ลงนาม `functions.json` และ `screens.json` 2026-12-02T04:53:32Z)
+
+| เรื่อง | ผล | Tag |
+|---|---|---|
+| เหตุ | API-006 ส่งการจองทุกสถานะ (`my-bookings.service.ts`) · การจองที่ยกเลิกยังอยู่ในรายการ สถานะ "ยกเลิกแล้ว" (ตรงกับ AC-mrr-009 ใน `cancel-booking.test.tsx`) · หน้าสุดท้ายของ "การจองของฉัน" ไม่ว่างหลังยกเลิก · EX-mrr-179 ที่ AI ร่างตามคำตอบข้อ 4 ของ design โดยไม่ได้ตรวจกับ API จึงเกิดไม่ได้ | [Explicit] โค้ดและเทส |
+| design | ADR-032 (revised, absorbed) · ข้อความ overflow ของ UI-mrr-007 กลับเป็นก่อน ADR-030 · AC-mrr-179 ลบออกจาก `functions.json` · เส้น 2 เส้นของ AC-179 ค้างใน `trace.design.json` ([plugin-gap-report G11](../plugin-gap-report-2026-11-23.md)) | [Explicit] |
+| req | EX-mrr-179 ลบออกจาก `spec.json` และ BR-mrr-009@v1 · หน้า wiki `EX-mrr-179.md` ลบด้วย `git rm` · `verify-rules --cp1` 0 error | [Explicit] |
+| CSV | ลบแถว TC-MYB-UI007-109 (ประวัติอยู่ใน git) · 254 แถว | [Explicit] |
+| mock | wireframe และ prompt ของ UI-mrr-007 re-render แล้ว · `mock:check` ผ่าน | [Explicit] |
+| ยังเป็นไปตาม ADR-030 | UI-mrr-009, 011, 012 (EX-180..182 · AC-180..182) | [Explicit] |
+
+**รายงานที่ระบุ UI-mrr-007 หรือ EX/AC-179 ตอนร่างและถูกแทนที่ด้วยบันทึกนี้ (ไม่ได้แก้ตัวรายงาน):** [T2 รอบ 4](t2-coverage-2026-12-02-r2.md) (G2R4-03, EX/AC 182, CSV 255) · [T5 รอบใหม่](t5-quality-gate-2026-12-02-r2.md) · [T6 รอบใหม่](t6-sit-summary-2026-12-02-r2.md) · [T7 รอบใหม่](t7-regression-2026-12-02-r2.md) (ชุด Core 88 แถวรวม TC-MYB-UI007-109 ที่ถูกลบ) · [ใบขอ design](design-request-empty-last-page-2026-12-02.md) · [ใบขอ req](req-request-ex-empty-last-page-2026-12-02.md) · ตัวเลขปัจจุบัน: EX/AC 181 · CSV 254 · AC ที่ไม่มีเทสอ้าง 3 (AC-180..182) · ไม่มีงาน dev เรื่อง UI-mrr-007 ค้างอีก
+
+ไม่ครอบ: การแก้รายงานข้างบน · การตัดสินของ PO ว่าคำตัดสิน Conditional Go ยังครอบหลังการเปลี่ยนนี้หรือไม่
