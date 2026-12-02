@@ -1,6 +1,6 @@
 # T6 — SIT Summary รอบใหม่ · 2026-12-02 (รอบที่สาม)
 
-**สถานะ: ร่างโดย AI · ยังไม่ผ่าน review ของ QA · ไม่ใช่การตัดสิน Go/No-Go · AI ไม่ได้ลงนามแทน** · template T6 ของ [qa-playbook.md](qa-playbook.md) · กติกา [test/CLAUDE.md](../../test/CLAUDE.md) · ฐานเปรียบเทียบ [T6 รอบที่สอง](t6-sit-summary-2026-12-02-r2.md) (QA review แล้ว §B55 · ไม่ได้แก้)
+**สถานะ: ร่างโดย AI · QA review แล้ว ณ commit `6d974e7` (ตามที่ผู้ใช้แจ้งในเซสชัน 2026-12-02 · AI ไม่ได้ลงนามแทน · [§B59](t1-test-cases.md)) · ช่อง Sign-off ยังว่าง · ไม่ใช่การตัดสิน Go/No-Go** · ตารางข้างล่างเป็นสภาพตอนร่าง · template T6 ของ [qa-playbook.md](qa-playbook.md) · กติกา [test/CLAUDE.md](../../test/CLAUDE.md) · ฐานเปรียบเทียบ [T6 รอบที่สอง](t6-sit-summary-2026-12-02-r2.md) (QA review แล้ว §B55 · ไม่ได้แก้)
 
 | รายการ | ค่า |
 |---|---|
