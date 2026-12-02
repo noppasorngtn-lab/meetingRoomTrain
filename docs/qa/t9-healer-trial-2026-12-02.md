@@ -1,0 +1,32 @@
+# T9 — ทดลอง self-healing (2026-12-02)
+
+ทดลองบน stack `mrr` จริง (`http://localhost:4173`) ด้วย spec ชั่วคราว 3 เคส ที่ใส่ความผิดพลาดตั้งใจไว้บนสำเนาของเคสใน `booking.spec.ts` (spec ถูกลบแล้ว ไม่ได้ commit)
+
+**ข้อจำกัดของการทดลอง:** ยังไม่ได้ใช้ Playwright Healer agent จริง แก้โดย Claude ตามกฎข้อ 9 ของ Project Instructions เพื่อพิสูจน์ว่ากฎแยกของที่แก้ได้กับแก้ไม่ได้ออก `init-agents` ยังไม่ได้ติดตั้งใน repo (ดูข้อเสนอท้ายเอกสาร)
+
+## A) Triage
+
+| Lab | อาการ | หมวด (§3.2) | หลักฐาน | แท็ก |
+|---|---|---|---|---|
+| A | `getByTestId('ui-mrr-006-cancel-btn')` รอจนหมดเวลา | Automation Bug (locator drift) | testid จริงคือ `ui-mrr-006-cancel-form` (`BookingPage.tsx:180`) | [Explicit] |
+| B | หา `ห้องนี้อนุมัติทันทีไม่ต้องรอ` ไม่เจอ | No Defect (expected เขียนผิด) | ข้อความจริง `ห้องนี้ต้องรออนุมัติก่อนใช้งาน` ผ่านใน `booking.spec.ts` เคสที่ 2 | [Explicit] |
+| C | อ่านชื่อห้องได้ `กำลังโหลด…` (หน่วง API 1.5 วินาที) | Automation Bug (timing) | `textContent()` ไม่ retry | [Explicit] |
+
+## B) Diff review
+
+| Hunk | อนุญาต | ผล |
+|---|---|---|
+| A: `cancel-btn` → `cancel-form` | locator | Accept |
+| C: `textContent()` + `expect(string)` → `expect(locator).not.toHaveText()` (auto-wait) | timing | Accept |
+| B: เปลี่ยนข้อความที่คาดหวัง | แก้ expected result | **Reject** — Healer ห้ามแก้ ให้คนแก้ test case แล้วกลับไป T2 |
+
+ผลหลังแก้: A, C ผ่าน · B ยังล้มโดยตั้งใจ
+
+## ข้อเสนอก่อนติดตั้ง Healer จริง
+
+- `init-agents` สร้าง `e2e/seed.spec.ts` ซึ่งเข้าไปอยู่ในชุด chromium (255/255) ต้องตัดสินว่าจะ `testIgnore` หรือย้ายไฟล์
+- agent definitions อยู่ใน `.claude/agents/` ซึ่ง `.gitignore` ไว้ ถ้าต้องการให้ทีมใช้ร่วมกันต้องเปลี่ยนนโยบาย
+
+## Seed data (T8)
+
+`gen-data.py --seed 42` โหลดเข้า DB สำเร็จ: users 12 · rooms 4 · bookings 22 · attendees 46 · ตรวจ exclusion constraint บน DB จริงแล้ว: กันช่วงเวลาเฉพาะ `PENDING_APPROVAL`, `CONFIRMED`, `APPROVED` ส่วน `CANCELLED` ไม่กัน (แถวทดสอบถูกลบแล้ว)

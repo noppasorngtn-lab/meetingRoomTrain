@@ -26,7 +26,7 @@ from faker import Faker
 BKK = timezone(timedelta(hours=7))
 BASE_DAY = datetime(2031, 3, 3, tzinfo=BKK)  # a Monday, far in the future
 ROOM_CODE = "E2EGEN-{:02d}"
-BLOCKING = ("PENDING_APPROVAL", "CONFIRMED", "APPROVED")  # statuses assumed to block a slot [TBD: confirm vs BR-mrr-001]
+BLOCKING = ("PENDING_APPROVAL", "CONFIRMED", "APPROVED")  # [Explicit] exclusion constraint WHERE clause, migration 002 (checked on live DB 2026-12-02)
 
 
 def q(v):
