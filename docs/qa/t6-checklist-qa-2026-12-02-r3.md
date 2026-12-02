@@ -17,7 +17,9 @@
 ## ต้องทำ
 - [x] review รายงาน T6 ฉบับนี้ — QA_Noppasorn review แล้ว (ตามที่ผู้ใช้แจ้ง)
 
-## Sign-off (QA กรอกเอง · ยังว่าง)
+## Sign-off (QA)
+กรอกใน [T6 §E](t6-sit-summary-2026-12-02-r3.md) ตามที่ผู้ใช้ยืนยันในเซสชัน 2026-12-02
+
 | Name | Role | Decision | Date |
 |---|---|---|---|
-|  | QA |  |  |
+| Noppasorn | QA | Conditional Go (ตามคำตัดสินของ PO · G3 (1) Not Met สำหรับ 2 แถวที่ยังไม่รัน) | 2026-12-02 |
