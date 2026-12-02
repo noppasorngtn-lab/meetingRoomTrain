@@ -9,7 +9,7 @@ status: draft
 term_th: magic link
 term_en: MagicLink
 not_to_confuse_with: []
-timestamp: 2026-12-02T13:00:00+07:00
+timestamp: 2026-12-02T15:00:00+07:00
 spec_hash: sha256:6fef05e101dfb019aff41680b2e7e25a7ccacfcce88d2827306f3b1dde57bede
 ---
 

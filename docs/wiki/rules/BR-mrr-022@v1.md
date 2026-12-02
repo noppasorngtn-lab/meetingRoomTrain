@@ -13,7 +13,7 @@ test_design: [decision_table]
 proven_by: [EX-mrr-072, EX-mrr-073, EX-mrr-074]
 golden: []
 provenance: [SRC-013]
-timestamp: 2026-12-02T13:00:00+07:00
+timestamp: 2026-12-02T15:00:00+07:00
 spec_hash: sha256:3d6a1d382b3a4deb335b10cff3f8f20f8ad28de1d616f05bf4d640690dfeb10d
 ---
 

@@ -11,7 +11,7 @@ effective_from: 2026-11-19
 affects: [CALC-mrr-001@v2]
 invalidates: []
 triggered_by: []
-timestamp: 2026-12-02T13:00:00+07:00
+timestamp: 2026-12-02T15:00:00+07:00
 spec_hash: sha256:d30dde2fb6203b74833d417cd931f3b0d72fcb09c930348660e7dbf7b680c685
 ---
 
