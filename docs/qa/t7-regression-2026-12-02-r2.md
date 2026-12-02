@@ -1,6 +1,6 @@
 # T7 — Regression Selection รอบใหม่ · 2026-12-02 (Core · ก่อนแก้ UI-mrr-007 ตาม ADR-030)
 
-**สถานะ: ร่างโดย AI · ยังไม่ผ่าน review ของ QA · ไม่ใช่การตัดสิน** · template T7 ของ [qa-playbook.md](qa-playbook.md) · กติกา [test/CLAUDE.md](../../test/CLAUDE.md) · ฐานเปรียบเทียบ [T7 ฉบับก่อน](t7-regression-2026-12-02.md) (ไม่ได้แก้)
+**สถานะ: ร่างโดย AI · QA review แล้ว ณ commit `5d71089` (ตามที่ผู้ใช้แจ้งในเซสชัน 2026-12-02 · AI ไม่ได้ลงนามแทน · [§B54](t1-test-cases.md)) · ไม่ใช่การตัดสิน** · ตารางข้างล่างเป็นสภาพตอนร่าง · template T7 ของ [qa-playbook.md](qa-playbook.md) · กติกา [test/CLAUDE.md](../../test/CLAUDE.md) · ฐานเปรียบเทียบ [T7 ฉบับก่อน](t7-regression-2026-12-02.md) (ไม่ได้แก้)
 
 | รายการ | ค่า |
 |---|---|
