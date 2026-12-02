@@ -8,3 +8,4 @@ coverage/
 apps/api/results.json
 
 load/.seed.json
+test/fixtures/out/

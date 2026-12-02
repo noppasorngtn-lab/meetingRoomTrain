@@ -158,6 +158,8 @@ Input:
 | 5 | T4 ร่าง defect | มี Product Bug | แถว triage จาก T3 | Defect draft (1 defect ต่อ 1 root cause) |
 | 6 | T5 สรุป Quality Gate | จบรอบงาน | ผล T2, T3, defect, unit test (G2) | Gate G0–G3, KPI, ความเสี่ยง, ข้อเสนอ Go/No-Go |
 | 7 | T7 เลือก regression | มีการแก้โค้ด/ค่าตั้ง | change list + regression suite | ตารางผลกระทบ, suite ที่เลือก |
+| — | T8 test data สังเคราะห์ | ต้องการ data ใหม่/ขยาย seed (ก่อนขั้น 4) | schema + BR/EX + scenario | data dictionary, สคริปต์ `gen-data.py`, validation checklist |
+| — | T9 self-healing review | หลัง Healer แก้เทสที่ล้ม (หลังขั้น 4 ก่อน merge) | diff + error + trace/DOM | triage, diff review, defect candidate |
 | — | T6 SIT/UAT | ถึงช่วง SIT/UAT เท่านั้น | exit criteria + defect + ผลรัน | สรุปและช่อง sign-off |
 
 ข้อควรจำ (จาก PDF ต้นฉบับ):
@@ -207,6 +209,11 @@ Rules
    answers for the API). A [stub] pass does not prove the real API behaves so;
    report the two separately.
 8. When result data is incomplete, list what is missing instead of guessing.
+9. Self-healing: an automated healer (Playwright Healer) may change only a locator
+   (prefer data-testid) or wait/timing (expect / auto-wait). It must never change an
+   assertion, an expected result or test data to make a test pass. A suspected
+   product bug becomes test.fixme plus a defect candidate. A human reviews the diff
+   (template T9) before merge.
 
 Output
 - Language: Thai, with standard English QA terms.
@@ -414,6 +421,63 @@ B) Selected suite: TC ID | Reason | Priority | Automated (Y/N)  C) Excluded + �
 D) ขนาดการรันโดยประมาณ เทียบกับ Full suite
 ```
 
+### T8 — Synthetic Test Data (Faker + seed)
+
+```
+[T8 - Synthetic Test Data]
+Round: {{ชื่อรอบงาน / วันที่}}   Format: {{JSON | SQL insert | CSV}}
+Requirement / TC: {{REQ-mrr-00x, TC-xxx ที่ต้องใช้ data}}
+
+Input (อ่านจากไฟล์ใน repo):
+- Schema: apps/api/src/common/database/migrations/*.sql และ .aeon/design/datamodel.json
+- Rules / Examples ที่กำหนดขอบเขตข้อมูล: {{BR-mrr-xxx, EX-mrr-xxx}}
+- Golden (ถ้าเกี่ยวกับรายงาน): {{CALC-mrr-001, GD-mrr-xxx}} — ใช้ค่าตาม golden ห้ามสุ่ม
+- สคริปต์เดิม: test/fixtures/gen-data.py, load/seed-staging.mjs — ขยายของเดิม ห้ามสร้างซ้ำ
+- Scenario / edge case: {{เช่น ขอบ [start,end), หัวข้อ 200/201 ตัวอักษร, UNDER_MAINTENANCE, PENDING_APPROVAL}}
+- จำนวน: {{N}}   seed: {{ตัวเลข}}
+
+Task:
+1. ระบุ Assumption และ [TBD] ที่ schema/BR ไม่บอก (ติดแท็ก Explicit/Inferred/Recommended/TBD)
+2. Data dictionary: ฟิลด์ | Faker provider หรือกฎ | constraint | แท็ก
+3. เขียน/ขยาย gen-data.py ให้ผลเหมือนเดิมทุกครั้งเมื่อ seed เท่าเดิม
+4. Validation checklist: ครบทุก scenario, ไม่มีข้อมูลจริง, FK ถูก, ไม่มีช่วงเวลาทับกันโดยไม่ตั้งใจ
+Rules (ข้อ 6 ของ Project Instructions):
+- อีเมล *@mrr.local เท่านั้น · หัวข้อขึ้นต้น E2E หรือ LOAD · รหัสห้อง E2ERM-/LOADRM-
+- ห้ามนำข้อมูลพนักงานจริงมาเป็นต้นแบบ ถ้าเจอในอินพุตให้หยุดและขอให้ mask
+- ไม่ใช้ SDV (license BSL 1.1 และโปรเจกต์ไม่มีข้อมูลจริงให้เรียนรู้) — [TBD] ถ้าจะใช้ต้องถาม PO
+Output: A) Assumption & TBD  B) Data dictionary  C) สคริปต์ + คำสั่งรัน  D) Validation checklist (ติ๊กจากผลรันจริง)
+```
+
+### T9 — Self-healing Review (Playwright Healer)
+
+ใช้หลัง Healer (`npx playwright init-agents --loop=claude`) แก้เทสที่ล้ม — Healer แก้ได้ แต่ **คนและ T9 ตรวจก่อน merge เสมอ**
+
+```
+[T9 - Self-healing Review]
+Round: {{ชื่อรอบงาน}}   Build/Commit: {{commit}}
+
+Input:
+- เทสที่ล้ม: {{TC ID + error message}}
+- โค้ดเทสก่อนแก้: {{path}}
+- Healer แก้อะไร: {{git diff}}
+- หลักฐาน: trace / screenshot / DOM snippet / response ของ API
+- สิ่งที่เปลี่ยนใน build: {{commit / PR / release note}}
+
+Task:
+1. จัดหมวดสาเหตุต่อเทส ตาม 3.2: Automation Bug (locator drift / timing) | Test Data Issue |
+   Environment | Product Bug | No Defect | To Investigate — พร้อมหลักฐานและแท็ก
+2. ตรวจแต่ละ hunk ของ diff: อนุญาตเฉพาะ locator (ควรเป็น data-testid) และ wait/timing (ใช้ expect/auto-wait)
+3. ปฏิเสธ diff ที่แก้ assertion, expected result หรือ test data เพื่อให้ผ่าน
+4. ถ้าสงสัย Product Bug: เสนอให้ test.fixme และร่าง defect candidate (title, expected ตาม BR/EX,
+   actual, ขั้น reproduce) ส่งต่อ T4 — ห้ามแก้เทสให้ผ่าน
+Rules:
+- ห้ามเดา root cause ใช้ To Investigate ถ้าหลักฐานไม่พอ
+- เทสที่ผ่านด้วย [stub] ไม่พิสูจน์ API จริง
+Output: A) Triage table: TC | หมวด | หลักฐาน | แท็ก
+B) Diff review: hunk | อนุญาตไหม | เหตุผล | ผล (Accept/Reject/fixme)
+C) Defect candidate (ถ้ามี)  D) Open Questions (TBD)
+```
+
 ## 5. สิ่งที่ปรับจาก PDF ต้นฉบับ
 
 | ต้นฉบับ (Collection ธนาคาร) | ฉบับนี้ |
@@ -425,5 +489,7 @@ D) ขนาดการรันโดยประมาณ เทียบก�
 | Test Level System/SIT/UAT/Regression | Unit / API / E2E / Regression + คอลัมน์ Data Source `real`/`stub` |
 | Severity เรื่องเงินและ SMS/Letter | เขียนใหม่ตามความเสี่ยงของการจองห้อง (3.3) |
 | Interface reconcile (T6) | ใช้เฉพาะถ้ามี SIT/UAT |
+| Template B Test Data (Faker, SDV) | T8 — Faker + seed, ตัด SDV |
+| Template C Self-healing (Healer) | T9 — Healer แก้ได้เฉพาะ locator/timing, คนรีวิว diff ก่อน merge |
 
 ข้อ **[Recommended]** ทั้งหมด (Severity, ตัวเลข Gate) ต้องให้ PO/ทีมยืนยันก่อนใช้เป็นเกณฑ์จริง
