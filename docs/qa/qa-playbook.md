@@ -73,24 +73,60 @@ flowchart TD
     D2 -- "ไม่" --> E["คนรันเทสต์เอง<br/>cd test && npx playwright test --project=chromium<br/>powershell -File scripts/dev-test.ps1"]
     E --> F["T3 ตรวจผล + triage<br/>ส่ง test/results.json + test-results/"]
     F --> H{"มีเคสล้มไหม"}
-    H -- ไม่มี --> K
-    H -- "Environment" --> E
-    H -- "Test Data Issue" --> DD{"ข้อมูลขาด/ไม่พอ<br/>หรือแค่ค้างจากรอบก่อน"}
-    DD -- "ขาดหรือไม่พอ" --> T8
-    DD -- "ค้าง: ล้างข้อมูล E2E" --> E
-    H -- "Automation Bug" --> HL{"ให้ Healer แก้ไหม<br/>locator / timing เท่านั้น"}
-    HL -- "ไม่ แก้มือ" --> E
-    HL -- "ใช่" --> T9["Healer แก้ + T9 รีวิว diff<br/>รายละเอียดดูแผนภาพย่อยใน 0.8"]
-    T9 -- "ผ่านรีวิว" --> E
-    H -- No Defect --> C
-    H -- Product Bug --> I["T4 ร่าง defect<br/>1 defect ต่อ 1 root cause"]
-    I --> J["dev แก้โค้ด"]
-    J --> R["T7 เลือก regression<br/>เฉพาะเคสที่กระทบ"]
-    R --> E
+    H -- "ไม่มี" --> K
+    H -- "มี" --> X["จัดการเคสล้มตามสาเหตุ<br/>รายละเอียดดูแผนภาพย่อย หลัง T3 (3 รูป)"]
+    X -- "แก้แล้ว รันซ้ำ" --> E
+    X -- "No Defect: แก้ Expected" --> D
     K["T5 สรุป Quality Gate G0-G3"] --> L{{"PO ตัดสิน<br/>Go / Conditional Go / No-Go"}}
     L --> M["docker compose stop"]
     M --> Z([จบรอบงาน])
 ```
+
+#### แผนภาพย่อย: หลัง T3 — เคสล้มเพราะอะไร แล้วทำอะไรต่อ
+
+ขยายจากโหนด "จัดการเคสล้มตามสาเหตุ" ในแผนภาพหลัก · แบ่งเป็น 3 รูปตามชนิดสาเหตุเพื่อให้ตัวอักษรอ่านง่าย · เนื้อหาเดียวกับตาราง "ทางแยกหลัง T3" ด้านบน
+
+**รูป 1: Environment และ Test Data Issue**
+
+```mermaid
+flowchart TD
+    S([T3: เคสล้ม]) --> Q{"ล้มเพราะอะไร"}
+    Q -- "Environment" --> E1["แก้ stack<br/>docker compose up -d"]
+    Q -- "Test Data Issue" --> DD{"ข้อมูลขาด/ไม่พอ<br/>หรือค้างจากรอบก่อน"}
+    DD -- "ขาดหรือไม่พอ" --> E2["T8 สร้าง/ขยายข้อมูล"]
+    DD -- "ค้าง" --> E3["ล้างข้อมูล E2E"]
+    E1 --> RUN(["รันเทสต์ซ้ำ ขั้น 4"])
+    E2 --> RUN
+    E3 --> RUN
+```
+
+**รูป 2: Automation Bug**
+
+```mermaid
+flowchart TD
+    S([T3: Automation Bug]) --> HL{"ให้ Healer แก้ไหม<br/>locator / timing เท่านั้น"}
+    HL -- "ไม่ แก้มือ" --> A1["แก้ script เอง"]
+    HL -- "ใช่" --> A2["Healer แก้ + T9 รีวิว diff<br/>ดูรายละเอียดใน 0.8"]
+    A1 --> RUN(["รันเทสต์ซ้ำ ขั้น 4"])
+    A2 -- "ผ่านรีวิว" --> RUN
+```
+
+**รูป 3: Product Bug, No Defect และ To Investigate**
+
+```mermaid
+flowchart TD
+    S([T3: เคสล้ม]) --> Q{"ล้มเพราะอะไร"}
+    Q -- "Product Bug" --> P1["T4 ร่าง defect<br/>1 defect ต่อ 1 root cause"]
+    P1 --> P2["dev แก้โค้ด"]
+    P2 --> P3["T7 เลือก regression<br/>เฉพาะเคสที่กระทบ"]
+    P3 --> RUN(["รันเทสต์ซ้ำ ขั้น 4"])
+    Q -- "No Defect" --> N1["แก้ Expected<br/>ของ test case"]
+    N1 --> BK2(["กลับ T2 ขั้น 2"])
+    Q -- "To Investigate" --> I1["หาหลักฐานเพิ่ม<br/>ห้ามเดา"]
+    I1 --> BK3(["ตรวจใหม่ที่ T3 ขั้น 5"])
+```
+
+หมายเหตุ: เส้น "To Investigate → ตรวจใหม่ที่ T3" เป็น `[Inferred]` (playbook ระบุแค่ "หาหลักฐานเพิ่ม ห้ามเดา")
 
 #### ตาราง: ลำดับคำสั่ง (เนื้อหาเดียวกับแผนภาพ)
 
