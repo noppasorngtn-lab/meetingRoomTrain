@@ -1203,3 +1203,19 @@ Test Data Issue ข้างบนยังเปิดอยู่: ยัง�
 | [T5 2026-12-02](t5-quality-gate-2026-12-02.md) | QA review แล้ว ณ commit `7c1f5b9` · การ review ไม่ใช่คำตัดสินของ PO | [Explicit] |
 
 ไม่ครอบ: การแก้ใด ๆ หลัง commit `7c1f5b9` · ไม่ได้จัด Severity ของ finding 22 ข้อและรายการ UI-mrr-007 (F-7) · ไม่ได้ตอบ T2R3-Q1, Q2 และ Open Questions ของ T3 · คำแจ้งไม่ได้ระบุว่า review แล้วพบอะไรแก้หรือไม่
+
+## B50. QA review ของ T6, Severity ของ finding และคำตอบ T6-Q1..Q3 · 2026-12-02
+
+**ตามที่ผู้ใช้แจ้งในเซสชัน 2026-12-02 · AI ไม่ได้ลงนามแทน** · ข้อความที่แจ้ง: `QA_Noppasorn review แล้ว . จัด Severity ของ finding: Medium` · `T6-Q1 >> ไม่ต้อง . T6-Q2: 2026-12-20 และ User ที่เกี่ยวข้องเข้ามา feedback UAT . T6-Q3: ตาม G0-G3`
+
+| เรื่อง | ผล | Tag |
+|---|---|---|
+| [T6 SIT summary](t6-sit-summary-2026-12-02.md) | QA review แล้ว ณ commit `be5263b` | [Explicit] คำแจ้ง · เลข commit เป็นการระบุของ AI |
+| Severity ของ finding | **Medium** · คำแจ้งไม่ได้ระบุขอบเขต · AI อ่านว่าครอบ finding 22 ข้อใน [T5 §D](t5-quality-gate-2026-12-02.md) · **[TBD]** รวมรายการ UI-mrr-007 (F-7) ด้วยหรือไม่ และถือว่าแทน Severity ที่ AI เสนอรายกลุ่ม (Medium / Low) ทุกกลุ่มหรือไม่ | [Explicit] คำแจ้ง · [Inferred] ขอบเขต |
+| T6-Q1 (Exit Criteria ของ SIT นอก G0–G3) | ไม่ต้อง | [Explicit] คำแจ้ง · ไม่ได้ระบุผู้ตอบ |
+| T6-Q2 (UAT) | 2026-12-20 · ผู้ใช้ที่เกี่ยวข้องเข้ามาให้ feedback | [Explicit] คำแจ้ง · ไม่ได้ระบุผู้ตอบ |
+| T6-Q3 (เงื่อนไขของ Conditional Go) | ตาม G0–G3 | [Explicit] คำแจ้ง · ไม่ได้ระบุผู้ตอบ |
+
+ไม่ครอบ: การแก้ใด ๆ หลัง commit `be5263b` · Severity Medium ไม่ใช่ Critical/High จึงไม่เปลี่ยนผล G3 (3) ตามเกณฑ์ที่เขียนไว้ [Inferred] · ไม่ได้ตอบ T2R3-Q1, Q2 และ T5 F-2, F-3, F-5, F-6 · ไม่ได้กรอกช่อง Sign-off ของ T6
+
+**ผู้ใช้ตอบเพิ่มในเซสชันเดียวกัน (2026-12-02):** (1) Severity Medium ครอบ finding 22 ข้อใน T5 §D **และรวมรายการ UI-mrr-007** · (2) ข้อปลายทางจริงและ uptime **นับเป็นเงื่อนไขด้วย** · (3) ผู้ใช้ที่จะให้ feedback UAT: **Thanicha** · ผู้ยืนยันผล UAT: **Udom** · ทั้งหมด [Explicit] คำแจ้ง · ไม่ได้ระบุผู้ตอบ · AI ไม่ได้ลงนามแทน

@@ -1,6 +1,6 @@
 # T6 — SIT Summary · 2026-12-02
 
-**สถานะ: ร่างโดย AI · ยังไม่ผ่าน review ของ QA · ไม่ใช่การตัดสิน Go/No-Go · AI ไม่ได้ลงนามแทน** · template T6 ของ [qa-playbook.md](qa-playbook.md) · กติกา [test/CLAUDE.md](../../test/CLAUDE.md)
+**สถานะ: ร่างโดย AI · QA review แล้ว ณ commit `be5263b` (ตามที่ผู้ใช้แจ้งในเซสชัน 2026-12-02 · AI ไม่ได้ลงนามแทน · [§B50](t1-test-cases.md)) · คำตอบ T6-Q1..Q3 ผู้ใช้แจ้งแล้ว (ดูหัวข้อ "อัปเดต") · ไม่ใช่การตัดสิน Go/No-Go** · ตารางและสถานะข้างล่างเป็นสภาพตอนร่าง · template T6 ของ [qa-playbook.md](qa-playbook.md) · กติกา [test/CLAUDE.md](../../test/CLAUDE.md)
 
 | รายการ | ค่า |
 |---|---|
@@ -9,6 +9,15 @@
 | Environment | Docker ในเครื่องที่ทดสอบ (`docker/docker-compose.yml`) · **ไม่ใช่ปลายทางจริง** (PO แจ้ง 2026-11-30 ว่ายังไม่มี) |
 | Period | 2026-11-18 ถึง 2026-12-02 ([T3 รอบแรก](t3-results-2026-11-18.md) ถึง [รอบ 6](t3-results-2026-12-02.md)) |
 | Input | [T5 2026-12-02](t5-quality-gate-2026-12-02.md) (QA review แล้ว §B49) · [T3 รอบ 6](t3-results-2026-12-02.md) · [T2 รอบ 3](t2-coverage-2026-12-02.md) · [PO Conditional Go](po-decision-conditional-go-2026-12-02.md) · DEF-01–08 · **business feedback: ไม่มี** |
+
+## อัปเดตหลัง review (ตามที่ผู้ใช้แจ้ง 2026-12-02 · §B50)
+
+| เรื่อง | คำตอบ | ผลต่อรายงาน |
+|---|---|---|
+| T6-Q1 Exit Criteria ของ SIT นอก G0–G3 | ไม่ต้อง | แถว "Exit Criteria ของ SIT ที่ระบุเฉพาะ" ในข้อ B ไม่ใช่ [TBD] แล้ว: **ไม่มีเกณฑ์เพิ่ม ใช้ G0–G3** |
+| T6-Q2 UAT | **2026-12-20** · ผู้ใช้ที่เกี่ยวข้องเข้ามา feedback | UAT มีกำหนดแล้ว ยังไม่ถึงช่วง · **ยังไม่มี business feedback** · ผู้ใช้ที่ให้ feedback: **Thanicha** · ผู้ยืนยันผล UAT: **Udom** (ตามที่ผู้ใช้แจ้ง) |
+| T6-Q3 เงื่อนไขของ Conditional Go | ตาม G0–G3 | เงื่อนไข 6 ข้อของ T5 §E ไม่ถูกรับรองรายข้อ · ข้อปลายทางจริง (HSTS, `COOKIE_SECURE`, uptime) **นับเป็นเงื่อนไขด้วย** (ผู้ใช้แจ้ง) · ปลายทางจริงยังไม่มี จึงเงื่อนไขเหล่านี้ยัง **เปิด** |
+| Severity ของ finding | Medium · ครอบ finding 22 ข้อใน T5 §D และรวมรายการ UI-mrr-007 (ผู้ใช้แจ้ง) | ไม่เปลี่ยน G3 (3) ตามเกณฑ์ (Critical/High เปิด = 0) [Inferred] |
 
 ## A) Summary
 
@@ -30,7 +39,7 @@
 | G3 (2) pass rate ≥ 95% | 100% (255/255) · `[stub]` 9 เคสไม่พิสูจน์ API จริง | **Met** | T3 รอบ 6 |
 | G3 (3) Critical/High เปิด = 0 | ทะเบียน 0 · finding 22 ข้อยังไม่มี Severity ยืนยัน | **Met ตามทะเบียน · มีข้อจำกัด** | T5 §D |
 | G3 (4) ทุก failure ถูก triage | ไม่มีเคสล้ม | **Met** | T3 รอบ 6 §B |
-| Exit Criteria ของ SIT ที่ระบุเฉพาะ (นอก G0–G3) | **ไม่มี** | [TBD] | TBD - Require Business Confirmation: ต้องมีเกณฑ์ SIT เฉพาะหรือไม่ · ยังไม่มีเลข Q-mrr |
+| Exit Criteria ของ SIT ที่ระบุเฉพาะ (นอก G0–G3) | ไม่มี · **ไม่ต้องมีเพิ่ม** | **ไม่ใช่เกณฑ์** | T6-Q1 ตามที่ผู้ใช้แจ้ง · §B50 |
 
 ## C) Defect summary
 
@@ -85,9 +94,9 @@
 
 | # | คำถาม | ผู้ตอบที่เสนอ |
 |---|---|---|
-| T6-Q1 | TBD - Require Business Confirmation: ต้องมี Exit Criteria ของ SIT นอกเหนือ G0–G3 หรือไม่ | PO |
-| T6-Q2 | TBD - Require Business Confirmation: จะมี UAT กับผู้ใช้ธุรกิจเมื่อไร และใครเป็นผู้ให้ feedback | PO |
-| T6-Q3 | เงื่อนไขของ Conditional Go รายข้อที่ PO ยืนยัน (คำแจ้งไม่ได้ระบุ) | PO |
+| T6-Q1 | ~~Exit Criteria นอก G0–G3~~ **ตอบแล้ว: ไม่ต้อง** | — |
+| T6-Q2 | ~~UAT เมื่อไร~~ **ตอบแล้ว: 2026-12-20** · ผู้ใช้ที่ให้ feedback: Thanicha · ผู้ยืนยันผล UAT: Udom | — |
+| T6-Q3 | ~~เงื่อนไขของ Conditional Go~~ **ตอบแล้ว: ตาม G0–G3** · ข้อปลายทางจริงและ uptime นับเป็นเงื่อนไขด้วย | — |
 | T5 F-2, F-3, F-5, F-6, F-7 | ยังเปิด ดู [T5](t5-quality-gate-2026-12-02.md) §F | design / PO / QA |
 
 ## Next Actions
@@ -95,7 +104,9 @@
 | ผู้ทำ | งาน |
 |---|---|
 | QA | review รายงานนี้ · จัด Severity ของ finding · ตอบ T2R3-Q1, Q2 |
-| PO | ตอบ T6-Q1, Q2, Q3 · ตัดสินเมื่อมีปลายทางจริงและ UAT |
+| Thanicha | ให้ feedback UAT 2026-12-20 |
+| Udom | ยืนยันผล UAT |
+| PO | ตัดสินเมื่อมี UAT |
 | Dev | UI-mrr-007 ตาม ADR-030 · หาที่มาของ ERROR ใน log |
 | ผู้ตั้งปลายทาง | จัดปลายทางจริงเพื่อรันซ้ำชุดทดสอบ |
 
