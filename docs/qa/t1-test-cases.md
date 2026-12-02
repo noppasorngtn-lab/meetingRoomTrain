@@ -1192,3 +1192,14 @@ Test Data Issue ข้างบนยังเปิดอยู่: ยัง�
 
 ไม่ครอบ: การแก้ใด ๆ ของ 14 แถวหลัง commit `3095457` · ไม่ได้ตอบ [TBD] ข้ออื่น
 
+## B49. QA review ของ T2 รอบ 3, T3 รอบ 6 และ T5 2026-12-02 · 2026-12-02
+
+**ตามที่ผู้ใช้แจ้งในเซสชัน 2026-12-02 · AI ไม่ได้ลงนามแทน** · ข้อความที่แจ้ง: `QA review T2, T3, T5 และ PO ตัดสิน Conditional Go , T6 ตามกติกา test/CLAUDE.md`
+
+| เรื่อง | ผล | Tag |
+|---|---|---|
+| [T2 รอบ 3](t2-coverage-2026-12-02.md) | QA review แล้ว ณ commit `7c1f5b9` | [Explicit] คำแจ้งของผู้ใช้ · เลข commit เป็นการระบุของ AI (ฉบับล่าสุดตอนที่แจ้ง) |
+| [T3 รอบ 6](t3-results-2026-12-02.md) | QA review แล้ว ณ commit `7c1f5b9` | [Explicit] |
+| [T5 2026-12-02](t5-quality-gate-2026-12-02.md) | QA review แล้ว ณ commit `7c1f5b9` · การ review ไม่ใช่คำตัดสินของ PO | [Explicit] |
+
+ไม่ครอบ: การแก้ใด ๆ หลัง commit `7c1f5b9` · ไม่ได้จัด Severity ของ finding 22 ข้อและรายการ UI-mrr-007 (F-7) · ไม่ได้ตอบ T2R3-Q1, Q2 และ Open Questions ของ T3 · คำแจ้งไม่ได้ระบุว่า review แล้วพบอะไรแก้หรือไม่

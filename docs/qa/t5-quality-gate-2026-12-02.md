@@ -1,6 +1,6 @@
 # รายงาน T5 — Quality Gate (HEAD `182ceea` · ผลรันบน image ของ `28461ad`) · 2026-12-02
 
-**สถานะ: ร่างโดย AI · ยังไม่ผ่าน review ของ QA · ไม่ใช่การตัดสิน Gate หรือ Go/No-Go (ของ PO)** · template T5 ของ [qa-playbook.md](qa-playbook.md) · กติกา [test/CLAUDE.md](../../test/CLAUDE.md) · ฐานเปรียบเทียบ [T5 2026-12-01](t5-quality-gate-2026-12-01.md) (QA review แล้ว §B46, §B47 · ไม่ได้แก้)
+**สถานะ: ร่างโดย AI · QA review แล้ว ณ commit `7c1f5b9` (ตามที่ผู้ใช้แจ้งในเซสชัน 2026-12-02 · AI ไม่ได้ลงนามแทน · [§B49](t1-test-cases.md)) · PO ตัดสิน **Conditional Go** ตามที่ผู้ใช้แจ้ง ([บันทึก](po-decision-conditional-go-2026-12-02.md) · AI ไม่ได้ลงนามแทน) · รายงานนี้เป็นข้อเสนอและไม่ใช่การตัดสิน** · ตารางและสถานะข้างล่างเป็นสภาพตอนร่าง · template T5 ของ [qa-playbook.md](qa-playbook.md) · กติกา [test/CLAUDE.md](../../test/CLAUDE.md) · ฐานเปรียบเทียบ [T5 2026-12-01](t5-quality-gate-2026-12-01.md) (QA review แล้ว §B46, §B47 · ไม่ได้แก้)
 
 - Round: ทั้งระบบ (REQ-mrr-001–005 · 29 BR · 178 EX) · Period: ต่อจาก T5 2026-12-01 ถึง 2026-12-02
 - เกณฑ์: [playbook §3.4](qa-playbook.md) ที่ PO ยืนยันแล้ว ([po-decision-gate-severity](po-decision-gate-severity-2026-11-26.md))
