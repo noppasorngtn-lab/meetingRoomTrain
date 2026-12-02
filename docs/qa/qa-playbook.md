@@ -1,7 +1,7 @@
 # QA Playbook — ระบบจองห้องประชุม (mrr)
 
 ดัดแปลงจาก *Claude QA Playbook – Project Instructions & Prompt Templates* (โปรเจกต์ Automate Collection Workflow)
-โครงสร้างและ template T1–T7 คงเดิม · เปลี่ยนบริบทธนาคาร/Collection เป็นระบบจองห้องประชุม
+โครงสร้างและ template T1–T7 คงเดิม · เพิ่ม T8 (ข้อมูลสังเคราะห์) และ T9 (รีวิว self-healing) · เปลี่ยนบริบทธนาคาร/Collection เป็นระบบจองห้องประชุม
 
 > เพิ่งเริ่ม? อ่าน **ส่วนที่ 0** ก่อน (ภาพรวม + เริ่มใน 5 ขั้น)
 >
@@ -12,7 +12,8 @@
 
 ### 0.1 Playbook นี้คืออะไร
 
-ชุด prompt สำเร็จรูป 7 ใบ (T1–T7) ที่ให้ AI ช่วยทำงาน QA ทีละขั้น ตั้งแต่ออกแบบเทสต์ → ตรวจผล → สรุปว่าพร้อมปล่อยหรือยัง
+ชุด prompt สำเร็จรูป 9 ใบ (T1–T9) ที่ให้ AI ช่วยทำงาน QA ทีละขั้น ตั้งแต่ออกแบบเทสต์ → ตรวจผล → สรุปว่าพร้อมปล่อยหรือยัง
+แกนหลักคือ T1–T5 และ T7 · T8 (ข้อมูลสังเคราะห์) และ T9 (รีวิว self-healing) เป็น **ขั้นเสริม** ใช้เมื่อเข้าเงื่อนไข · T6 ใช้เฉพาะช่วง SIT/UAT
 **AI เป็นผู้ร่าง · คนเป็นผู้ตรวจและตัดสิน** (QA ตรวจเอกสาร · PO ตัดสิน Go/No-Go)
 
 ### 0.2 ภาพรวม Workflow
@@ -32,6 +33,13 @@
 | 8. ตัดสิน | Go / Conditional Go / No-Go | **PO เท่านั้น** | ปล่อย | กลับไปแก้ |
 
 (T6 ใช้เฉพาะช่วง SIT/UAT)
+
+**ขั้นเสริม — ใช้เมื่อเข้าเงื่อนไขเท่านั้น (ไม่ใช่ทุกรอบ):**
+
+| Template | ใช้เมื่อ | แทรกตรงไหน | ใครทำ | ผ่านแล้วไปต่อ |
+|---|---|---|---|---|
+| **T8** ข้อมูลสังเคราะห์ | เคสใหม่ต้องการข้อมูลที่ seed ไม่มี (ขอบ `[start,end)`, หัวข้อ 200/201 ตัวอักษร, `UNDER_MAINTENANCE`, `PENDING_APPROVAL`) หรือขยาย seed สำหรับ load/staging | หลัง G1 ผ่าน **ก่อนรันเทสต์ (ขั้น 3)** | AI ร่างสคริปต์ · QA ตรวจ | → รันเทสต์ |
+| **T9** รีวิว self-healing | เทสล้มเพราะ **Automation Bug** (locator drift / timing) และอยากให้ Playwright Healer แก้แทนการแก้มือ | หลัง T3 **ก่อน merge ผลแก้** | Healer แก้ · AI ร่างรีวิว · **คนรีวิว diff และตัดสิน** | Accept → รันซ้ำ (ขั้น 3) · Reject → กลับ T1/T2 · สงสัย Product Bug → `test.fixme` → T4 |
 
 **ทางแยกหลัง T3 — เคสล้มเพราะอะไร:**
 
@@ -57,11 +65,20 @@ flowchart TD
     C --> D["T2 ตรวจ coverage"]
     D --> G1{"G1 ผ่านไหม"}
     G1 -- ไม่ผ่าน เติมเคสที่ขาด --> C
-    G1 -- ผ่าน --> E["คนรันเทสต์เอง<br/>cd test && npx playwright test --project=chromium<br/>powershell -File scripts/dev-test.ps1"]
+    G1 -- ผ่าน --> D2{"ต้องการ data ใหม่<br/>หรือขยาย seed ไหม"}
+    D2 -- "ใช่" --> T8["T8 ข้อมูลสังเคราะห์<br/>python test/fixtures/gen-data.py --seed 42"]
+    T8 --> E
+    D2 -- "ไม่" --> E["คนรันเทสต์เอง<br/>cd test && npx playwright test --project=chromium<br/>powershell -File scripts/dev-test.ps1"]
     E --> F["T3 ตรวจผล + triage<br/>ส่ง test/results.json + test-results/"]
     F --> H{"มีเคสล้มไหม"}
     H -- ไม่มี --> K
-    H -- Automation Bug / Test Data Issue --> E
+    H -- "Test Data Issue / Environment" --> E
+    H -- Automation Bug --> HL{"ให้ Healer แก้ไหม<br/>locator / timing เท่านั้น"}
+    HL -- "ไม่ แก้มือ" --> E
+    HL -- "ใช่" --> T9["Healer แก้ + T9 รีวิว diff<br/>คนตรวจก่อน merge"]
+    T9 -- Accept --> E
+    T9 -- "Reject: แก้ assertion/expected/data" --> D
+    T9 -- "สงสัย Product Bug: test.fixme" --> I
     H -- No Defect --> C
     H -- Product Bug --> I["T4 ร่าง defect<br/>1 defect ต่อ 1 root cause"]
     I --> J["dev แก้โค้ด"]
@@ -79,8 +96,9 @@ flowchart TD
 | 1 | `cd docker && docker compose up -d` (เปิด Docker Desktop ก่อน) | stack `mrr-*` พร้อม | ขั้น 2 |
 | 2 | วาง prompt **T1** (เติม `{{...}}`) | test case + คำถาม [TBD] | ขั้น 3 |
 | 3 | วาง prompt **T2** | traceability + สถานะ **G1** | G1 ผ่าน → ขั้น 4 · ไม่ผ่าน → กลับขั้น 2 |
+| 3.5 | *(ขั้นเสริม)* ถ้าต้องการ data ใหม่: วาง prompt **T8** แล้วรัน `python test/fixtures/gen-data.py --seed 42` | ข้อมูลสังเคราะห์ที่ได้ผลเหมือนเดิมเมื่อ seed เท่าเดิม | ขั้น 4 |
 | 4 | `cd test && npx playwright test --project=chromium` และ `powershell -File scripts/dev-test.ps1` | `test/results.json`, `test-results/` | ขั้น 5 |
-| 5 | วาง prompt **T3** + ไฟล์ผลรัน | ตาราง triage ต่อเคสล้ม | ไม่มีเคสล้ม → ขั้น 9 · Automation Bug / Test Data Issue → กลับขั้น 4 · No Defect → แก้ Expected แล้วกลับขั้น 2 · Product Bug → ขั้น 6 |
+| 5 | วาง prompt **T3** + ไฟล์ผลรัน | ตาราง triage ต่อเคสล้ม | ไม่มีเคสล้ม → ขั้น 9 · Test Data Issue / Environment → กลับขั้น 4 · Automation Bug → แก้มือแล้วกลับขั้น 4 หรือให้ Healer แก้แล้ว **T9** (ดู 0.8) · No Defect → แก้ Expected แล้วกลับขั้น 2 · Product Bug → ขั้น 6 |
 | 6 | วาง prompt **T4** | defect draft | ขั้น 7 |
 | 7 | dev แก้โค้ด | build ใหม่ | ขั้น 8 |
 | 8 | วาง prompt **T7** | รายการ regression | กลับขั้น 4 |
@@ -109,9 +127,11 @@ flowchart TD
 | T3 บอกว่าเป็น Product Bug | **T4** | defect 1 ฉบับต่อ 1 root cause |
 | dev แก้โค้ดแล้ว ไม่อยากรันทั้งชุด | **T7** | รายการเคสที่ควรรันซ้ำ พร้อมเหตุผล |
 | จบรอบ ต้องสรุปให้ PO | **T5** | ตาราง Gate G0–G3 + ความเสี่ยง + ข้อเสนอ Go/No-Go |
+| เคสใหม่ต้องการข้อมูลที่ seed ไม่มี หรืออยากขยาย seed | **T8** | data dictionary + สคริปต์ `gen-data.py` (ผลซ้ำได้) + validation checklist |
+| Healer แก้เทสที่ล้มแล้ว ยังไม่ merge | **T9** | triage + diff review ต่อ hunk (Accept/Reject/fixme) + defect candidate |
 | ถึงช่วง SIT / UAT | **T6** | สรุป exit criteria + ช่องเซ็น (เว้นว่างให้คนกรอก) |
 
-### 0.5 กติกา 6 ข้อที่ต้องจำ
+### 0.5 กติกา 7 ข้อที่ต้องจำ
 
 1. **ไม่เดา** — ข้อมูลที่ BR/EX ไม่ระบุ ให้ติด `[TBD]` แล้วถาม BA/PO
 2. **ติดป้ายทุกข้อความ** — `[Explicit]` ระบุในกฎ · `[Inferred]` อนุมานจากโครงสร้าง · `[Recommended]` QA เสนอเพิ่ม · `[TBD]` ยังขาด
@@ -119,6 +139,7 @@ flowchart TD
 4. **แยก [real] กับ [stub]** — ผ่านด้วย stub ไม่ได้พิสูจน์ว่า API จริงถูก
 5. **ใช้ข้อมูลสังเคราะห์เท่านั้น** (เช่น `tester@mrr.local`, ชื่อเรื่องขึ้นต้น `E2E`) ถ้าเจอข้อมูลพนักงานจริงให้หยุดและขอให้ปิดบัง
 6. **ลายเซ็น/การ review เป็นของคน** — AI ทำ pre-review และเขียน findings ได้ แต่ห้ามเซ็นหรือเขียนว่า "review เสร็จแล้ว" แทนคน · AI ไม่ตัดสิน Go/No-Go
+7. **Healer แก้ได้เฉพาะ locator และ wait/timing** — ห้ามแก้ assertion, expected result หรือ test data เพื่อให้ผ่าน · สงสัย Product Bug ให้ `test.fixme` + defect candidate · คนรีวิว diff (T9) ก่อน merge เสมอ (กฎข้อ 9 ในส่วนที่ 2)
 
 ### 0.6 ตัวอย่างการเรียกใช้จริง (T3)
 
@@ -133,7 +154,7 @@ Input:
 (ที่เหลือใช้ตามส่วนที่ 4 — T3)
 ```
 
-ผลลัพธ์จริงของแต่ละขั้นดูได้ในโฟลเดอร์นี้ เช่น `t2-coverage-report.md` (T2) · `t3-results-*.md` (T3) · `t4-def-*.md` (T4) · `t5-quality-gate-*.md` (T5) · `t7-regression-*.md` (T7)
+ผลลัพธ์จริงของแต่ละขั้นดูได้ในโฟลเดอร์นี้ เช่น `t2-coverage-report.md` (T2) · `t3-results-*.md` (T3) · `t4-def-*.md` (T4) · `t5-quality-gate-*.md` (T5) · `t7-regression-*.md` (T7) · `t9-healer-trial-*.md` (T9 — บันทึกการทดลอง Healer จริง 3 รอบ)
 
 ### 0.7 ปัญหาที่เจอบ่อย
 
@@ -143,7 +164,41 @@ Input:
 | จองห้องแล้วชน 409 "room not free" | ข้อมูล `E2E…` ค้างจากรอบก่อน / สุ่มวันซ้ำ | จัดเป็น Test Data Issue (§3.2) ไม่ใช่ Product Bug |
 | เคสผ่านแต่ดูน่าสงสัย | assertion อ่อน · ตรวจแค่หน้าแรกของรายการ · เป็น stub | ให้ T3 ขึ้น Result Mismatch |
 | AI ตอบว่า "ผ่าน Gate" | ตัวเลข Gate เป็น [Recommended] | ให้ PO ยืนยันเกณฑ์ก่อนใช้จริง |
+| Healer แก้แล้วเทสผ่าน แต่ expected หรือข้อความที่คาดถูกเปลี่ยน | Healer แก้ assertion เพื่อให้ผ่าน (ฝ่าฝืนกฎข้อ 9) | **Reject** hunk นั้นใน T9 · เพิ่มข้อห้ามในคำสั่ง Healer · ให้คนแก้ test case |
+| สั่ง Healer แล้วไม่มี agent / MCP ไม่ทำงาน | ยังไม่ได้ `init-agents` · ยังไม่อนุมัติ `playwright-test` · ไม่ได้เปิด session ใหม่ใน `test/` | ทำตาม 0.8 ตั้งครั้งเดียว · เช็กไฟล์ใน `test/.claude/agents/` |
+| full suite มีเคสล้มจาก spec ชั่วคราวของ lab | spec ทดลอง (เช่น `_heal-lab.spec.ts`) ยังไม่ถูกลบหรือไม่ถูก `testIgnore` | ลบ spec ชั่วคราวหลังทดลองทุกครั้ง |
 | แก้ไฟล์ `.py` / spec แล้ว diff ทั้งไฟล์ | ไฟล์ผสม CRLF/LF | เปิดไฟล์แบบคงตัวท้ายบรรทัดเดิม แล้วเช็ก `git diff --stat` |
+
+### 0.8 ใช้ Playwright Healer (T9) — วิธีตั้งและใช้
+
+ขั้นเสริมสำหรับเทสที่ล้มเพราะ Automation Bug · **ผล T9 ไม่แทนการรีวิวของคน**
+
+**ตั้งครั้งเดียวต่อเครื่อง** (โฟลเดอร์ `.claude/` ถูก `.gitignore` ไว้ ทีมอื่นต้องทำเอง)
+
+| # | ทำอะไร | หมายเหตุ |
+|---|---|---|
+| 1 | `cd test && npx playwright init-agents --loop=claude` | ได้ `.mcp.json`, `specs/README.md`, `e2e/seed.spec.ts` และ agent 3 ตัวใน `test/.claude/agents/` (planner, generator, healer) · ต้อง Playwright ^1.56.0 |
+| 2 | เปิด Docker stack: `cd docker && docker compose up -d` | Healer รันเทสบน stack จริง (`http://localhost:4173`) |
+| 3 | เปิด Claude Code ใหม่ **ใน `test/`** (`claude`) แล้วอนุมัติ MCP server `playwright-test` จาก `.mcp.json` | ต้องเริ่ม session ใหม่เพื่อให้โหลด agent และ MCP · `.mcp.json` ตั้ง `PW_AGENTS=1` ให้เฉพาะ MCP server ของ agent |
+| 4 | เช็กว่ามี agent: ดูไฟล์ใน `test/.claude/agents/` | wizard `/agents` ถูกถอดออกแล้ว ใช้เช็กรายชื่อไม่ได้ |
+
+`e2e/seed.spec.ts` ว่างโดยออกแบบ `testIgnore` ใน `playwright.config.ts` จึงข้ามไฟล์นี้ ยกเว้นเมื่อตั้ง `PW_AGENTS=1`
+
+**ใช้ทุกครั้ง**
+
+| # | ทำอะไร |
+|---|---|
+| 1 | หลัง T3 บอกว่า Automation Bug → สั่ง Healer เช่น `ใช้ playwright-test-healer แก้ e2e/<ไฟล์>.spec.ts` พร้อมกติกา: แก้ได้เฉพาะ locator (ควรใช้ `data-testid`) และ wait/timing (`expect` / auto-wait) · ห้ามแก้ assertion, expected result, test data · สงสัย Product Bug ให้ `test.fixme` แล้วร่าง defect candidate · ให้รายงานไฟล์ที่อ่านนอกจากเทสนั้น |
+| 2 | ดู diff ของ Healer (`git diff`; ไฟล์ใหม่ที่ยังไม่ track ต้องเทียบกับฉบับก่อนแก้เอง) แล้ววางใน prompt **T9** |
+| 3 | **คนตัดสินทีละ hunk**: Accept (locator / timing) · Reject (แก้ assertion/expected/data → กลับ T1/T2 ให้คนแก้ test case) · fixme (สงสัย Product Bug → T4) |
+| 4 | รันซ้ำเองให้ครบก่อน merge (Healer อาจแก้หลังรันครั้งสุดท้ายโดยไม่รันซ้ำ) แล้วค่อยลงนามรีวิว T9 — AI ไม่ลงนามแทน |
+
+**ข้อควรระวังที่พบจากการทดลอง** (บันทึกใน `t9-healer-trial-*.md`)
+
+- Healer **เปิดอ่านไฟล์ได้ทุกไฟล์** — สั่งห้ามได้แค่ในคำสั่ง บล็อกด้วยเครื่องมือไม่ได้ ถ้าเก็บเฉลยหรือคอมเมนต์ที่ชี้ว่าผิดตรงไหนไว้ใกล้เทส Healer จะเห็น
+- Healer ไม่เทียบ BR/EX เอง จึงตัดสินไม่ได้ว่า expected หรือ product ผิด — ข้อสงสัยเป็น `[TBD]` ให้ QA เทียบ BR/EX
+- ผลผ่านด้วย `[stub]` ไม่พิสูจน์ API จริง (กติกาข้อ 4)
+- ทดลอง 3 รอบ (2026-12-02): Healer แก้ locator และ timing ได้ และไม่แก้ expected เพื่อให้ผ่านทุกรอบ · ผู้รีวิว T9 (QA_Automation) ตัดสินว่าพอยืนยันกฎข้อ 9 · ตัวอย่างอย่างละ 1 เคสต่อรอบ ไม่ใช่หลักฐานทางสถิติ จึงยังต้องรีวิว diff ทุกครั้ง
 
 ---
 
