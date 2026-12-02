@@ -47,7 +47,9 @@
 |---|---|
 | Product Bug | T4 → dev แก้ → T7 → รันซ้ำ |
 | Automation Bug | แก้ script แล้วรันซ้ำ |
-| Environment / Test Data Issue | แก้ stack หรือล้างข้อมูล `E2E…` แล้วรันซ้ำ |
+| Environment Issue | แก้ stack แล้วรันซ้ำ |
+| Test Data Issue — ข้อมูลค้างจากรอบก่อน | ล้างข้อมูล `E2E…` แล้วรันซ้ำ |
+| Test Data Issue — ข้อมูลขาดหรือไม่พอ (เช่น ห้องใน dev ไม่มีสถานะที่ต้องการ) `[Recommended]` | **T8** สร้าง/ขยายข้อมูล แล้วรันซ้ำ |
 | No Defect | แก้ Expected ของ test case |
 | To Investigate | หาหลักฐานเพิ่ม ห้ามเดา |
 
@@ -72,13 +74,14 @@ flowchart TD
     E --> F["T3 ตรวจผล + triage<br/>ส่ง test/results.json + test-results/"]
     F --> H{"มีเคสล้มไหม"}
     H -- ไม่มี --> K
-    H -- "Test Data Issue / Environment" --> E
-    H -- Automation Bug --> HL{"ให้ Healer แก้ไหม<br/>locator / timing เท่านั้น"}
+    H -- "Environment" --> E
+    H -- "Test Data Issue" --> DD{"ข้อมูลขาด/ไม่พอ<br/>หรือแค่ค้างจากรอบก่อน"}
+    DD -- "ขาดหรือไม่พอ" --> T8
+    DD -- "ค้าง: ล้างข้อมูล E2E" --> E
+    H -- "Automation Bug" --> HL{"ให้ Healer แก้ไหม<br/>locator / timing เท่านั้น"}
     HL -- "ไม่ แก้มือ" --> E
-    HL -- "ใช่" --> T9["Healer แก้ + T9 รีวิว diff<br/>คนตรวจก่อน merge"]
-    T9 -- Accept --> E
-    T9 -- "Reject: แก้ assertion/expected/data" --> D
-    T9 -- "สงสัย Product Bug: test.fixme" --> I
+    HL -- "ใช่" --> T9["Healer แก้ + T9 รีวิว diff<br/>รายละเอียดดูแผนภาพย่อยใน 0.8"]
+    T9 -- "ผ่านรีวิว" --> E
     H -- No Defect --> C
     H -- Product Bug --> I["T4 ร่าง defect<br/>1 defect ต่อ 1 root cause"]
     I --> J["dev แก้โค้ด"]
@@ -98,7 +101,7 @@ flowchart TD
 | 3 | วาง prompt **T2** | traceability + สถานะ **G1** | G1 ผ่าน → ขั้น 4 · ไม่ผ่าน → กลับขั้น 2 |
 | 3.5 | *(ขั้นเสริม)* ถ้าต้องการ data ใหม่: วาง prompt **T8** แล้วรัน `python test/fixtures/gen-data.py --seed 42` | ข้อมูลสังเคราะห์ที่ได้ผลเหมือนเดิมเมื่อ seed เท่าเดิม | ขั้น 4 |
 | 4 | `cd test && npx playwright test --project=chromium` และ `powershell -File scripts/dev-test.ps1` | `test/results.json`, `test-results/` | ขั้น 5 |
-| 5 | วาง prompt **T3** + ไฟล์ผลรัน | ตาราง triage ต่อเคสล้ม | ไม่มีเคสล้ม → ขั้น 9 · Test Data Issue / Environment → กลับขั้น 4 · Automation Bug → แก้มือแล้วกลับขั้น 4 หรือให้ Healer แก้แล้ว **T9** (ดู 0.8) · No Defect → แก้ Expected แล้วกลับขั้น 2 · Product Bug → ขั้น 6 |
+| 5 | วาง prompt **T3** + ไฟล์ผลรัน | ตาราง triage ต่อเคสล้ม | ไม่มีเคสล้ม → ขั้น 9 · Environment → กลับขั้น 4 · Test Data Issue (ข้อมูลค้าง) → ล้างข้อมูล `E2E…` แล้วกลับขั้น 4 · Test Data Issue (ข้อมูลขาดหรือไม่พอ) → **T8** (ขั้น 3.5) แล้วกลับขั้น 4 · Automation Bug → แก้มือแล้วกลับขั้น 4 หรือให้ Healer แก้แล้ว **T9** (ดู 0.8) · No Defect → แก้ Expected แล้วกลับขั้น 2 · Product Bug → ขั้น 6 |
 | 6 | วาง prompt **T4** | defect draft | ขั้น 7 |
 | 7 | dev แก้โค้ด | build ใหม่ | ขั้น 8 |
 | 8 | วาง prompt **T7** | รายการ regression | กลับขั้น 4 |
@@ -161,7 +164,7 @@ Input:
 | อาการ | สาเหตุที่พบบ่อย | ทางแก้ |
 |---|---|---|
 | เคสล้มหลายสิบเคสทันทีหลังเปิด Docker | stack ยังไม่พร้อม / container ปิดไปตอนปิด Docker | `docker compose up -d` แล้วรอจน healthy · รันซ้ำ |
-| จองห้องแล้วชน 409 "room not free" | ข้อมูล `E2E…` ค้างจากรอบก่อน / สุ่มวันซ้ำ | จัดเป็น Test Data Issue (§3.2) ไม่ใช่ Product Bug |
+| จองห้องแล้วชน 409 "room not free" | ข้อมูล `E2E…` ค้างจากรอบก่อน / สุ่มวันซ้ำ | จัดเป็น Test Data Issue (§3.2) ไม่ใช่ Product Bug · ข้อมูลค้าง: ล้างแล้วรันซ้ำ · ข้อมูลขาด/ไม่พอ: ใช้ T8 |
 | เคสผ่านแต่ดูน่าสงสัย | assertion อ่อน · ตรวจแค่หน้าแรกของรายการ · เป็น stub | ให้ T3 ขึ้น Result Mismatch |
 | AI ตอบว่า "ผ่าน Gate" | ตัวเลข Gate เป็น [Recommended] | ให้ PO ยืนยันเกณฑ์ก่อนใช้จริง |
 | Healer แก้แล้วเทสผ่าน แต่ expected หรือข้อความที่คาดถูกเปลี่ยน | Healer แก้ assertion เพื่อให้ผ่าน (ฝ่าฝืนกฎข้อ 9) | **Reject** hunk นั้นใน T9 · เพิ่มข้อห้ามในคำสั่ง Healer · ให้คนแก้ test case |
@@ -192,6 +195,31 @@ Input:
 | 2 | ดู diff ของ Healer (`git diff`; ไฟล์ใหม่ที่ยังไม่ track ต้องเทียบกับฉบับก่อนแก้เอง) แล้ววางใน prompt **T9** |
 | 3 | **คนตัดสินทีละ hunk**: Accept (locator / timing) · Reject (แก้ assertion/expected/data → กลับ T1/T2 ให้คนแก้ test case) · fixme (สงสัย Product Bug → T4) |
 | 4 | รันซ้ำเองให้ครบก่อน merge (Healer อาจแก้หลังรันครั้งสุดท้ายโดยไม่รันซ้ำ) แล้วค่อยลงนามรีวิว T9 — AI ไม่ลงนามแทน |
+
+**แผนภาพย่อย: Healer + T9 ทีละขั้น** (ขยายจากโหนด "Healer แก้ + T9 รีวิว diff" ในแผนภาพหลักของ 0.2)
+
+```mermaid
+flowchart TD
+    S([T3 ระบุว่า Automation Bug]) --> A["สั่ง playwright-test-healer<br/>แก้ได้เฉพาะ locator / timing"]
+    A --> B["Healer รันเทส วินิจฉัยจากผลรัน แล้วแก้ไฟล์<br/>ใส่ test.fixme ถ้าสงสัย Product Bug"]
+    B --> C["คนดู diff แล้ววางใน prompt T9"]
+    C --> D{"ตัดสินทีละ hunk"}
+    D -- "locator หรือ timing" --> E["Accept"]
+    D -- "แก้ assertion / expected / test data" --> F["Reject"]
+    D -- "test.fixme" --> G["fixme"]
+    E --> H["คนรันซ้ำเองให้ครบ"]
+    H --> I{"ผ่านไหม"}
+    I -- "ผ่าน" --> J["ผู้รีวิวลงนาม T9 แล้ว merge<br/>AI ไม่ลงนามแทน"]
+    I -- "ไม่ผ่าน" --> K["กลับ T3 ตรวจใหม่"]
+    F --> L["คนแก้ test case<br/>แล้วกลับ T1 / T2"]
+    G --> M["ร่าง defect candidate<br/>ส่ง T4 หลัง QA เทียบ BR / EX"]
+```
+
+| ผลของ hunk | เงื่อนไข | ไปต่อ |
+|---|---|---|
+| Accept | แก้เฉพาะ locator (ควรเป็น `data-testid`) หรือ wait/timing (`expect` / auto-wait) | คนรันซ้ำเอง → ผ่านแล้วลงนามและ merge |
+| Reject | แก้ assertion, expected result หรือ test data เพื่อให้ผ่าน | คนแก้ test case แล้วกลับ T1/T2 |
+| fixme | สงสัย Product Bug (ผลจริงไม่ตรง expected โดยที่ locator และ timing ถูก) | ร่าง defect candidate → QA เทียบ BR/EX → T4 |
 
 **ข้อควรระวังที่พบจากการทดลอง** (บันทึกใน `t9-healer-trial-*.md`)
 
