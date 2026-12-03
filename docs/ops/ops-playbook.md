@@ -262,13 +262,13 @@ Output: A) ตารางการเปลี่ยนแปลงและจ
 
 | # | เรื่อง | สถานะ | ผู้รับผิดชอบ |
 |---|---|---|---|
-| 1 | แผน/บริการ AI ที่ใช้และข้อจำกัดด้านข้อมูล: ส่ง log ที่ mask แล้วให้ AI ได้หรือไม่ ใครยืนยัน (ถ้าใช้แผนรายบุคคลต้องตรวจเงื่อนไขข้อมูลและ privacy settings) | TBD - Require Business Confirmation | IT Security / Legal (ตามต้นฉบับ) |
-| 1.1 | รายการข้อมูลที่ถือเป็น sensitive และวิธี mask มาตรฐาน (ตอนนี้ใช้ตารางหัวข้อ 1.2 ที่ AI ร่างเอง) | TBD - Require Business Confirmation | IT Security (ตามต้นฉบับ) |
-| 2 | Cloud / Platform ที่จะใช้จริง (กำหนดว่าจะใช้ Terraform หรือไม่) | TBD - Require Business Confirmation | DevOps Lead (ตามต้นฉบับ) |
-| 3 | Naming / tagging convention | TBD - Require Business Confirmation | DevOps Lead (ตามต้นฉบับ) |
-| 4 | CI/CD และ log platform | TBD - Require Business Confirmation | DevOps Lead (ตามต้นฉบับ) |
-| 5 | เกณฑ์ระดับความรุนแรงของ incident และฟอร์แมต RCA ขององค์กร | TBD - Require Business Confirmation | Operations / Incident Manager (ตามต้นฉบับ) |
-| 6 | ใครอนุมัติ apply บน Prod และขั้นตอนขออนุมัติ | TBD - Require Business Confirmation | Change Manager (ตามต้นฉบับ) |
+| 1 | แผน/บริการ AI ที่ใช้และข้อจำกัดด้านข้อมูล: ส่ง log ที่ mask แล้วให้ AI ได้หรือไม่ ใครยืนยัน (ถ้าใช้แผนรายบุคคลต้องตรวจเงื่อนไขข้อมูลและ privacy settings) | TBD - Require Business Confirmation | ต้นฉบับ: IT Security / Legal · เสนอสำหรับ mrr `[Recommended]`: PO (ถ้าองค์กรมีฝ่ายความปลอดภัย/กฎหมาย ให้ PO ส่งต่อ) |
+| 1.1 | รายการข้อมูลที่ถือเป็น sensitive และวิธี mask มาตรฐาน (ตอนนี้ใช้ตารางหัวข้อ 1.2 ที่ AI ร่างเอง) | TBD - Require Business Confirmation | ต้นฉบับ: IT Security · เสนอสำหรับ mrr `[Recommended]`: PO ตัดสิน โดยมี QA (reviewer) ตรวจร่างรายการ |
+| 2 | Cloud / Platform ที่จะใช้จริง (กำหนดว่าจะใช้ Terraform หรือไม่) | TBD - Require Business Confirmation | ต้นฉบับ: DevOps Lead · เสนอสำหรับ mrr `[Recommended]`: PO ตั้งผู้ดูแลระบบ/โครงสร้างพื้นฐานของทีม (ยังไม่มีตำแหน่งนี้ใน profile ของ mrr) |
+| 3 | Naming / tagging convention | TBD - Require Business Confirmation | ต้นฉบับ: DevOps Lead · เสนอสำหรับ mrr `[Recommended]`: PO ตั้งผู้ดูแลระบบ/โครงสร้างพื้นฐานของทีม (ยังไม่มีตำแหน่งนี้ใน profile ของ mrr) |
+| 4 | CI/CD และ log platform | TBD - Require Business Confirmation | ต้นฉบับ: DevOps Lead · เสนอสำหรับ mrr `[Recommended]`: PO ตั้งผู้ดูแลระบบ/โครงสร้างพื้นฐานของทีม (ยังไม่มีตำแหน่งนี้ใน profile ของ mrr) |
+| 5 | เกณฑ์ระดับความรุนแรงของ incident และฟอร์แมต RCA ขององค์กร | TBD - Require Business Confirmation | ต้นฉบับ: Operations / Incident Manager · เสนอสำหรับ mrr `[Recommended]`: PO |
+| 6 | ใครอนุมัติ apply บน Prod และขั้นตอนขออนุมัติ | TBD - Require Business Confirmation | ต้นฉบับ: Change Manager · เสนอสำหรับ mrr `[Recommended]`: PO เป็นผู้อนุมัติ และคนรีวิวต้องเป็นอีกคนที่ไม่ใช่ผู้เขียนการเปลี่ยนแปลง |
 | 7 | ที่อยู่ เจ้าของ สเปกของ staging จริง (ใช้แทนค่า CPU/memory ที่ QA สมมติ) | TBD - Require Business Confirmation | TBD |
 
-ตารางนี้ดัดแปลงจากตาราง "รายการที่ยังต้องยืนยัน" (หน้า 5) ของต้นฉบับ N42 · คอลัมน์ผู้รับผิดชอบ "(ตามต้นฉบับ)" คือตำแหน่งที่ต้นฉบับกำหนดสำหรับโปรเจกต์ธนาคาร **ทีม mrr ต้องยืนยันว่ามีตำแหน่งนี้หรือไม่** ก่อนถือเป็นผู้รับผิดชอบจริง · ข้อ 7 เป็นของ mrr เท่านั้น ไม่มีในต้นฉบับ
+ตารางนี้ดัดแปลงจากตาราง "รายการที่ยังต้องยืนยัน" (หน้า 5) ของต้นฉบับ N42 · คอลัมน์ผู้รับผิดชอบ "(ตามต้นฉบับ)" คือตำแหน่งที่ต้นฉบับกำหนดสำหรับโปรเจกต์ธนาคาร คอลัมน์ "เสนอสำหรับ mrr" เป็นข้อเสนอของ AI จากตำแหน่งที่มีใน profile ของ mrr (PO, BA, QA) **ยังไม่ใช่การมอบหมาย** · ต้องให้ PO ยืนยันหรือเปลี่ยนก่อนถือเป็นผู้รับผิดชอบจริง · ข้อ 7 เป็นของ mrr เท่านั้น ไม่มีในต้นฉบับ
