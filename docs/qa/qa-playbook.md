@@ -131,7 +131,7 @@ Critical / High / Medium / Low · ตารางเต็มพร้อมต�
 
 ### 3.4 Quality Gate — **PO ยืนยันตัวเลขแล้ว 2026-11-26** ([po-decision-gate-severity](po-decision-gate-severity-2026-11-26.md)) · ข้อยกเว้นที่ให้ไว้: G1(b) ช่อง "เทสต์" · G3(1) เคสที่ข้ามโดยออกแบบ
 
-**หมายเหตุ 2026-12-03:** G3 เพิ่มเงื่อนไข regression core pass rate ≥ 95% ตามต้นฉบับ N40 (`[Recommended]` รอ PO ยืนยัน · ส่วนที่เหลือของ G3 PO ยืนยันแล้ว) · รายงานเก่าใช้ G3 ฉบับเดิม
+**หมายเหตุ 2026-12-03:** G3 เพิ่มเงื่อนไข regression core pass rate ≥ 95% ตามต้นฉบับ N40 (AI เสนอ `[Recommended]` · **PO ยืนยันแล้ว 2026-12-03** ตามที่เจ้าของงานแจ้ง · ส่วนที่เหลือของ G3 PO ยืนยัน 2026-11-26) · รายงานเก่าใช้ G3 ฉบับเดิม
 
 G0 Story Ready · G1 Test Design · G2 Build Quality · G3 Sprint Exit · ตารางเต็ม (เงื่อนไข ตัวเลข หลักฐาน) อยู่ที่ [profiles/mrr.md หัวข้อ 3.4](profiles/mrr.md)
 
@@ -153,7 +153,7 @@ Template T0–T10 อยู่ที่ [core ส่วนที่ 5](core/qa-p
 | Template B Test Data (Faker, SDV) | T8 — Faker + seed, ตัด SDV |
 | Template C Self-healing (Healer) | T9 — Healer แก้ได้เฉพาะ locator/timing, คนรีวิว diff ก่อน merge |
 | T3: ห้าม AI เปลี่ยนผล Pass/Fail เอง ให้แจ้ง Result Mismatch ให้ QA ตัดสิน | AI ตัดสิน Pass/Fail เองเป็น **ข้อเสนอ** (ไม่เชื่อสถานะของ runner อย่างเดียว) และ `Result Mismatch` ให้ QA ตรวจ · ผู้ review ยืนยัน · AI ไม่ลงนามแทน (เจ้าของงานตัดสินใจ 2026-12-03) |
-| G3 ไม่มีเงื่อนไข regression core (ต้นฉบับมี ≥ 95%) | เพิ่มกลับตามต้นฉบับ 2026-12-03 `[Recommended]` รอ PO ยืนยัน |
+| G3 ไม่มีเงื่อนไข regression core (ต้นฉบับมี ≥ 95%) | เพิ่มกลับตามต้นฉบับ 2026-12-03 (AI เสนอ `[Recommended]` · PO ยืนยันแล้ว 2026-12-03 ตามที่เจ้าของงานแจ้ง) |
 | (ไฟล์เดียว ผูกกับ mrr) | แยกเป็น core + profile (2026-12-03) · เพิ่ม T0 สำหรับเอกสาร requirement ธรรมดา · ใช้เลขขั้น 0–10 ชุดเดียว |
 
-ข้อ **[Recommended]** ที่ยังไม่ได้รับการยืนยันต้องให้ PO/ทีมยืนยันก่อนใช้เป็นเกณฑ์จริง (Severity และตัวเลข Gate ของ mrr ได้รับการยืนยันแล้ว 2026-11-26 ยกเว้นเงื่อนไข regression core ใน G3 ที่เพิ่ม 2026-12-03 รอ PO ยืนยัน)
+ข้อ **[Recommended]** ที่ยังไม่ได้รับการยืนยันต้องให้ PO/ทีมยืนยันก่อนใช้เป็นเกณฑ์จริง (Severity และตัวเลข Gate ของ mrr ได้รับการยืนยันแล้ว 2026-11-26 ยกเว้นเงื่อนไข regression core ใน G3 ที่เพิ่ม 2026-12-03 (PO ยืนยัน 2026-12-03))

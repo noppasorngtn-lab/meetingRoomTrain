@@ -64,7 +64,7 @@
 | G0 Story Ready | REQ มีกฎและตัวอย่างครบ, ไม่มี red card ค้างของ REQ นั้น, test data เป็นข้อมูลสังเคราะห์ | `docs/wiki/requirements`, `questions` |
 | G1 Test Design | ทุก BR ของขอบเขตมี test case ≥ 1 เคส (ช่อง "เทสต์" ใน REQ ไม่เป็น 🔴), review test case แล้ว 100% | ผล T2 |
 | G2 Build Quality | unit/API test ใน `apps/api/test/*` ผ่าน 100% | ผลรัน CI/คำสั่งทดสอบ |
-| G3 Sprint Exit | รันครบ 100%, pass rate ≥ 95%, Critical/High เปิดอยู่ = 0, ทุก failure ถูก triage, **regression core pass rate ≥ 95%** `[Recommended]` (เพิ่ม 2026-12-03 ตามต้นฉบับ N40 ตามที่เจ้าของงานสั่ง · **รอ PO ยืนยัน** — ส่วนอื่นของ G3 PO ยืนยันแล้ว 2026-11-26) | ผล T3 + defect list + ผล T7 (Core suite) |
+| G3 Sprint Exit | รันครบ 100%, pass rate ≥ 95%, Critical/High เปิดอยู่ = 0, ทุก failure ถูก triage, **regression core pass rate ≥ 95%** (AI เสนอ `[Recommended]` ตามต้นฉบับ N40 เมื่อ 2026-12-03 · **PO ยืนยันแล้ว 2026-12-03** ตามที่เจ้าของงานแจ้ง ยังไม่มีบันทึกลายเซ็นของ PO — ส่วนอื่นของ G3 PO ยืนยัน 2026-11-26) | ผล T3 + defect list + ผล T7 (Core suite) |
 
 **หมายเหตุเงื่อนไข regression core ใน G3:** รอบที่ไม่มีผลรัน Core suite ให้ T5 ระบุเงื่อนไขนี้เป็น `[TBD]` (ไม่ถือเป็น Pass) · รายงาน T5 ก่อน 2026-12-03 ใช้ G3 ฉบับเดิมและไม่ถูกแก้ย้อนหลัง
 
