@@ -1,12 +1,12 @@
 # Ops Playbook — AI วิเคราะห์ Log/Incident และเขียน IaC (ระบบจองห้องประชุม mrr)
 
-ไฟล์นี้เป็น **หน้าเข้าของ mrr** — แก่นของ playbook (กติกา ขั้นตอน template O1–O4 เช็กลิสต์ความพร้อม) อยู่ที่ [core/ops-playbook-core.md](core/ops-playbook-core.md) และค่าเฉพาะของ mrr อยู่ที่ [profiles/mrr.md](profiles/mrr.md) · โปรเจกต์ใหม่เริ่มจาก [แบบฟอร์ม profile](profiles/_profile-template.md) และ [core ส่วนที่ 9](core/ops-playbook-core.md)
+ไฟล์นี้เป็นหน้าเข้าของ mrr แก่นของ playbook (กติกา ขั้นตอน template O1–O4 และเช็กลิสต์ความพร้อม) อยู่ที่ [core/ops-playbook-core.md](core/ops-playbook-core.md) ส่วนค่าเฉพาะของ mrr อยู่ที่ [profiles/mrr.md](profiles/mrr.md) โปรเจกต์ใหม่เริ่มจาก [แบบฟอร์ม profile](profiles/_profile-template.md) และ [core ส่วนที่ 9](core/ops-playbook-core.md)
 
-ดัดแปลงจาก *Project Instructions & Prompt Template: AI วิเคราะห์ Log/Incident และเขียน IaC* (โปรเจกต์ Automate Collection Workflow, N42 Dev & Operation Engineer) · เปลี่ยนบริบทธนาคาร/Cloud เป็นระบบจองห้องประชุมที่รันบนเครื่องเดียวของทีม
+ดัดแปลงจาก *Project Instructions & Prompt Template: AI วิเคราะห์ Log/Incident และเขียน IaC* (โปรเจกต์ Automate Collection Workflow, N42 Dev & Operation Engineer) โดยเปลี่ยนบริบทจากธนาคารและ Cloud มาเป็นระบบจองห้องประชุมที่รันบนเครื่องเดียวของทีม
 
-> คู่กับ [qa-playbook.md](../qa/qa-playbook.md) (T0–T10) · ใช้ชื่อ template **O1–O4** เพื่อไม่ชนกับ T0–T10
+> ใช้คู่กับ [qa-playbook.md](../qa/qa-playbook.md) (T0–T10) template ของไฟล์นี้ชื่อ O1–O4 เพื่อไม่ชนกับ T0–T10
 >
-> **AI เป็นผู้ร่าง · คนเป็นผู้ตรวจและตัดสิน** — AI ไม่สั่ง apply, ไม่ตัดสินว่าปล่อยหรือไม่ปล่อย, ไม่ลงนามแทนคน
+> AI เป็นผู้ร่าง คนเป็นผู้ตรวจและตัดสิน AI ไม่สั่ง apply ไม่ตัดสินว่าจะปล่อยหรือไม่ และไม่ลงนามแทนคน
 
 ## 0. สถานะจริงของ mrr
 
@@ -20,10 +20,10 @@
 | ที่รันจริง | เครื่องเดียวของทีม เป็น Docker Desktop เดียวกับที่ทดสอบ **ไม่ได้เปิดตลอด** (เจ้าของงานแจ้ง 2026-12-03) · Docker Desktop บน Windows ไม่เริ่มเองหลังรีบูตจนกว่าจะล็อกอิน | [Explicit] |
 | Secret | อยู่ใน `docker/.env` (ถูก `.gitignore`) มีตัวอย่างใน `docker/.env.example` | [Explicit] |
 | Health check | **ไม่มี route `/health`** — api ใช้ `/auth/me` ต้องตอบ 401 เท่านั้นจึงถือว่าปกติ | [Explicit] |
-| แหล่ง log | `docker compose logs`, Postgres, mailpit (:8025), audit trail (`booking-audit.service.ts`) · ใช้ `Logger` ของ NestJS ใน 2 ไฟล์เท่านั้น (`common/interval-runner.ts` ตัวรันงานตามเวลา ซึ่ง log error พร้อม stack, และ `modules/test-controls/test-controls.module.ts`) · **ไม่พบ log ของ request, ไม่พบ request/correlation id, ไม่พบ exception filter และไม่พบ `console`** (ตรวจ 2026-12-03) · รูปแบบเวลาและเขตเวลาของ log ที่ framework พิมพ์เองยังไม่ได้ยืนยัน · compose ยังไม่มี `restart:` หรือ `logging:` | [Inferred] |
+| แหล่ง log | `docker compose logs`, Postgres, mailpit (:8025), audit trail (`booking-audit.service.ts`) · ใช้ `Logger` ของ NestJS ใน 2 ไฟล์เท่านั้น (`common/interval-runner.ts` ตัวรันงานตามเวลา ซึ่ง log error พร้อม stack, และ `modules/test-controls/test-controls.module.ts`) · **ไม่พบ log ของ request, ไม่พบ request/correlation id, ไม่พบ exception filter และไม่พบ `console`** (ตรวจ 2026-12-03) · รูปแบบเวลาและเขตเวลาของ log ที่ framework พิมพ์เองยังไม่ได้ยืนยัน · ไฟล์ compose หลัก (ที่ `/dev:deploy` ดูแล) ยังไม่มี `restart:` หรือ `logging:` ส่วนไฟล์ override มีแล้ว | [Inferred] |
 | NFR ที่เกี่ยว | NFR-mrr-002 (200 คนพร้อมกัน, หน้าตารางห้อง ≤ 2 วินาทีทุกคำขอ), NFR-mrr-003 (HTTPS + RBAC), NFR-mrr-004 (Uptime 99.9% รายเดือนวัดจาก log ไม่นับช่วงบำรุงรักษาตามแผน) — **ตัดสินแล้ว 2026-12-03 (เจ้าของงานแจ้ง, PO ยืนยันตามที่แจ้ง ไม่มีลายเซ็นแนบ):** วัด 99.9% เฉพาะ **08:00–18:00 น. วันทำการ** นอกช่วงไม่นับ · ข้อความ NFR ใน wiki ยังเขียน 24 ชั่วโมง (เจ้าของงานเลือกให้แก้ wiki ให้ตรงนี้ รอคนรัน `/req:change` ระหว่างนี้ใช้นิยามของ ops) · วันทำการ = จันทร์–ศุกร์ · การบำรุงรักษาตามแผน (แจ้งล่วงหน้า 7 วัน) ในช่วงให้บริการไม่นับ · วันหยุดนักขัตฤกษ์และผู้อนุมัติ `[TBD]` | [TBD] |
 | CI/CD | ไม่พบ `.github/workflows` | [Inferred] |
-| Hostname / certificate สำหรับรันจริง, ปลายทาง backup | ยังไม่กำหนด | [TBD] |
+| Hostname / certificate สำหรับรันจริง, ปลายทาง backup | ใช้ `localhost` กับ certificate ภายในของ Caddy (PO ให้ใช้ต่อ ตามที่เจ้าของงานแจ้ง) · ปลายทาง backup คือ `C:\04 - Claude-Training\workshop\mrr-db-backups` บนดิสก์เดียวกับข้อมูล · hostname/certificate จริงอยู่นอกขอบเขตตอนนี้ | [Explicit] |
 | เครื่องมือสแกน (Trivy, hadolint) | ยังไม่ติดตั้งบนเครื่องนี้ (ตรวจ 2026-12-02) | [Explicit] |
 
 ## 1. วิธีใช้กับ mrr
@@ -121,4 +121,4 @@ Output
 
 ## 5. Open Items
 
-อยู่ที่ตาราง `open_items` ใน [profiles/mrr.md](profiles/mrr.md) (เดิมคือส่วนที่ 6 ของไฟล์นี้) · ผู้รับผิดชอบข้อ 1–6 เป็นข้อเสนอของ AI ที่เจ้าของงานแจ้งว่ารับแล้ว (2026-12-03) ยังไม่มีบันทึกการลงนามของ PO
+อยู่ที่ตาราง `open_items` ใน [profiles/mrr.md](profiles/mrr.md) ผู้รับผิดชอบข้อ 1–6 เป็นข้อเสนอของ AI ที่เจ้าของงานแจ้งว่ารับแล้ว (2026-12-03) แต่ยังไม่มีบันทึกการลงนามของ PO
