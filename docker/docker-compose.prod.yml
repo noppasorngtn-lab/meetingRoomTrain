@@ -7,6 +7,8 @@
 #
 # What it changes (every value marked [Recommended] is an AI proposal for a person to confirm):
 #  1. ENABLE_TEST_CONTROLS is "false": the app opens /__test/* only when the value is exactly 'true'.
+#     COOKIE_SECURE is "true" and APP_BASE_URL is https://localhost:4443 (tested 2026-12-03: Chromium and Firefox sign in over http and https,
+#     WebKit only over https, so use https://localhost:4443 for real use).
 #  2. restart: unless-stopped on every service. Docker Desktop on Windows does not start itself at boot, so this only
 #     helps once Docker Desktop is running (see docs/ops/runbooks/start-stop.md).
 #  3. log rotation (json-file, 10m x 5 files per service) so logs cannot fill the disk [Recommended values].
@@ -17,7 +19,7 @@
 # What it does NOT change (still open, see docs/ops/profiles/mrr.md):
 #  - mailpit stays: the app sends sign-in codes and magic links through SMTP_HOST=mailpit and the real SMTP relay is
 #    undecided (DEC-005). Anyone who can open :8025 can read those codes, which is why it is bound to localhost.
-#  - APP_BASE_URL stays http://localhost:4173 and Caddy keeps `tls internal`: a real hostname and certificate are [TBD] (owner chose localhost for now, 2026-12-03).
+#  - Caddy keeps `tls internal` and the host stays localhost (owner chose it, 2026-12-03); a real hostname and certificate are out of scope for now.
 #  - no secret is written here; POSTGRES_PASSWORD still comes from docker/.env.
 
 x-logging: &logging
@@ -42,6 +44,9 @@ services:
     restart: unless-stopped
     environment:
       ENABLE_TEST_CONTROLS: "false"
+      # Session cookie gets the Secure flag; sign-in links in e-mails point at the https front. [Recommended]
+      COOKIE_SECURE: "true"
+      APP_BASE_URL: "https://localhost:4443"
     ports: !override
       - "127.0.0.1:3000:3000"
     logging: *logging

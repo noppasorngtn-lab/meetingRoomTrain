@@ -21,7 +21,7 @@
 | Secret | อยู่ใน `docker/.env` (ถูก `.gitignore`) มีตัวอย่างใน `docker/.env.example` | [Explicit] |
 | Health check | **ไม่มี route `/health`** — api ใช้ `/auth/me` ต้องตอบ 401 เท่านั้นจึงถือว่าปกติ | [Explicit] |
 | แหล่ง log | `docker compose logs`, Postgres, mailpit (:8025), audit trail (`booking-audit.service.ts`) · ใช้ `Logger` ของ NestJS ใน 2 ไฟล์เท่านั้น (`common/interval-runner.ts` ตัวรันงานตามเวลา ซึ่ง log error พร้อม stack, และ `modules/test-controls/test-controls.module.ts`) · **ไม่พบ log ของ request, ไม่พบ request/correlation id, ไม่พบ exception filter และไม่พบ `console`** (ตรวจ 2026-12-03) · รูปแบบเวลาและเขตเวลาของ log ที่ framework พิมพ์เองยังไม่ได้ยืนยัน · compose ยังไม่มี `restart:` หรือ `logging:` | [Inferred] |
-| NFR ที่เกี่ยว | NFR-mrr-002 (200 คนพร้อมกัน, หน้าตารางห้อง ≤ 2 วินาทีทุกคำขอ), NFR-mrr-003 (HTTPS + RBAC), NFR-mrr-004 (Uptime 99.9% รายเดือนวัดจาก log ไม่นับช่วงบำรุงรักษาตามแผน) — **ตัดสินแล้ว 2026-12-03 (เจ้าของงานแจ้ง, PO ยืนยันตามที่แจ้ง ไม่มีลายเซ็นแนบ):** วัด 99.9% เฉพาะ **08:00–18:00 น. วันทำการ** นอกช่วงไม่นับ · ข้อความ NFR ใน wiki ยังเขียน 24 ชั่วโมง (ใช้นิยามของ ops เป็นหลัก) · วันทำการ = จันทร์–ศุกร์ · การบำรุงรักษาตามแผนในช่วงให้บริการไม่นับ · วันหยุดนักขัตฤกษ์ `[TBD]` | [TBD] |
+| NFR ที่เกี่ยว | NFR-mrr-002 (200 คนพร้อมกัน, หน้าตารางห้อง ≤ 2 วินาทีทุกคำขอ), NFR-mrr-003 (HTTPS + RBAC), NFR-mrr-004 (Uptime 99.9% รายเดือนวัดจาก log ไม่นับช่วงบำรุงรักษาตามแผน) — **ตัดสินแล้ว 2026-12-03 (เจ้าของงานแจ้ง, PO ยืนยันตามที่แจ้ง ไม่มีลายเซ็นแนบ):** วัด 99.9% เฉพาะ **08:00–18:00 น. วันทำการ** นอกช่วงไม่นับ · ข้อความ NFR ใน wiki ยังเขียน 24 ชั่วโมง (เจ้าของงานเลือกให้แก้ wiki ให้ตรงนี้ รอคนรัน `/req:change` ระหว่างนี้ใช้นิยามของ ops) · วันทำการ = จันทร์–ศุกร์ · การบำรุงรักษาตามแผน (แจ้งล่วงหน้า 7 วัน) ในช่วงให้บริการไม่นับ · วันหยุดนักขัตฤกษ์และผู้อนุมัติ `[TBD]` | [TBD] |
 | CI/CD | ไม่พบ `.github/workflows` | [Inferred] |
 | Hostname / certificate สำหรับรันจริง, ปลายทาง backup | ยังไม่กำหนด | [TBD] |
 | เครื่องมือสแกน (Trivy, hadolint) | ยังไม่ติดตั้งบนเครื่องนี้ (ตรวจ 2026-12-02) | [Explicit] |
@@ -56,10 +56,11 @@ Context
   004 uptime 99.9%), docs/qa/qa-playbook.md for QA triage categories.
   NFR-mrr-004 for a machine that is not always on: decided (owner, 2026-12-03; the PO confirmed as relayed by the owner,
   no signature attached): 99.9% per month is measured only inside the service hours 08:00-18:00 Asia/Bangkok on working
-  days; downtime outside them is not counted, downtime inside them is. The NFR text in docs/wiki/nfr still says 24 hours
-  and is not edited (the ops definition governs). Working days are Monday-Friday (owner confirmed); planned maintenance
-  inside the hours is NOT counted (owner decided); public holidays and what "planned" means (notice, approver) are [TBD]:
-  write them as [TBD] and never decide them.
+  days; downtime outside them is not counted, downtime inside them is. The NFR text in docs/wiki/nfr still says 24 hours;
+  the owner chose (2026-12-03) to change that text to match this definition, which a person must do with /req:change
+  (AI does not edit docs/wiki/nfr); until then the ops definition governs. Working days are Monday-Friday; planned
+  maintenance inside the hours is NOT counted; "planned" means announced 7 days ahead; public holidays and who approves
+  planned maintenance are [TBD]: write them as [TBD] and never decide them.
 - Real staging / prod address, owner, machine spec, cloud platform, log platform,
   CI/CD, severity table and the prod approver are [TBD] unless docs/ops/profiles/mrr.md says otherwise.
 
