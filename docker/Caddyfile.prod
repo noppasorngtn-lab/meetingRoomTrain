@@ -1,0 +1,48 @@
+# TLS front for running mrr on the team machine (plan task 6.5). DRAFT: [Recommended], not yet reviewed or approved by a person.
+# Used through docker/docker-compose.prod.yml, which mounts this file over /etc/caddy/Caddyfile.
+# docker/Caddyfile (dev) is not edited: it belongs to the stack that /dev:deploy maintains.
+#
+# Host stays localhost (owner's call, 2026-12-03): a real hostname and a real certificate are still [TBD].
+# `tls internal` = Caddy's own local CA, so browsers warn until a person chooses to trust that CA (see docs/ops/runbooks/tls-localhost.md).
+#
+# Changes from the dev file, each one a proposal:
+#  - admin off: no admin API on :2019.
+#  - access log to stdout as JSON (collected by docker, rotated by the override's json-file limits) with a per-request id.
+#    The query string is dropped from the log: /auth/magic-link?token=... carries a sign-in token. Cookie and Authorization
+#    headers are redacted by Caddy by default.
+#  - the same id is sent to the api as X-Request-Id (the api does not log it yet; see profiles/mrr.md, code dependencies).
+#  - encode, and three response headers that cannot break the app.
+#  - NOT added on purpose: HSTS (browsers apply it to the whole host "localhost" regardless of port, which would force
+#    https on the plain-http dev pages at :4173 and :3000 and break the E2E suite) and Content-Security-Policy
+#    (needs a test against the real pages first, [TBD]).
+{
+	admin off
+	# no :80 listener and no automatic redirect: a plain-HTTP request to :4443 must get no application content
+	auto_https disable_redirects
+}
+
+https://localhost:4443 {
+	tls internal
+	encode zstd gzip
+
+	log {
+		output stdout
+		format filter {
+			wrap json
+			request>uri delete
+		}
+	}
+	log_append path {http.request.uri.path}
+	log_append request_id {http.request.uuid}
+
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		X-Frame-Options DENY
+		-Server
+	}
+
+	reverse_proxy web:4173 {
+		header_up X-Request-Id {http.request.uuid}
+	}
+}

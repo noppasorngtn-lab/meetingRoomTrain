@@ -12,11 +12,12 @@
 #  3. log rotation (json-file, 10m x 5 files per service) so logs cannot fill the disk [Recommended values].
 #  4. db stop_grace_period 60s so PostgreSQL has time to shut down cleanly [Recommended value, size of data unknown].
 #  5. host ports 3000 (api) and 8025 (mailpit UI) are bound to 127.0.0.1 only; the web front (4173) and the TLS front (4443) keep their ports.
+#  6. tls-proxy uses docker/Caddyfile.prod (admin off, JSON access log without query string, request id, safe headers); host stays localhost.
 #
 # What it does NOT change (still open, see docs/ops/profiles/mrr.md):
 #  - mailpit stays: the app sends sign-in codes and magic links through SMTP_HOST=mailpit and the real SMTP relay is
 #    undecided (DEC-005). Anyone who can open :8025 can read those codes, which is why it is bound to localhost.
-#  - APP_BASE_URL stays http://localhost:4173 and Caddy keeps `tls internal`: a real hostname and certificate are [TBD].
+#  - APP_BASE_URL stays http://localhost:4173 and Caddy keeps `tls internal`: a real hostname and certificate are [TBD] (owner chose localhost for now, 2026-12-03).
 #  - no secret is written here; POSTGRES_PASSWORD still comes from docker/.env.
 
 x-logging: &logging
@@ -51,4 +52,7 @@ services:
 
   tls-proxy:
     restart: unless-stopped
+    # Replaces the dev Caddyfile mount (same target path); caddy-data stays as it is.
+    volumes:
+      - ./Caddyfile.prod:/etc/caddy/Caddyfile:ro
     logging: *logging

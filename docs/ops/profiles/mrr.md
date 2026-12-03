@@ -16,7 +16,7 @@
 | ช่อง | ค่า |
 |---|---|
 | `iac_format` | compose (Docker Compose + Caddyfile + Dockerfile) · ไม่มี Terraform / CloudFormation / K8s |
-| `iac_paths` | `docker/docker-compose.yml`, `docker/docker-compose.staging.yml`, `docker/docker-compose.prod.yml` (override ร่างแล้ว ยังไม่อนุมัติ), `docker/Caddyfile`, `apps/api/Dockerfile`, `apps/web/Dockerfile`, `docker/.env.example` |
+| `iac_paths` | `docker/docker-compose.yml`, `docker/docker-compose.staging.yml`, `docker/docker-compose.prod.yml` (override ร่างแล้ว ยังไม่อนุมัติ), `docker/Caddyfile.prod`, `docker/Caddyfile`, `apps/api/Dockerfile`, `apps/web/Dockerfile`, `docker/.env.example` |
 | `iac_owner_tool` | `/dev:deploy` (plugin `dev`) ดูแล `docker/docker-compose.yml` ตาม `.aeon/dev-draft.stack.json` (`docker.compose`) · ยังไม่ยืนยันว่ารันซ้ำแล้วสร้างทับหรือไม่ → ใช้ไฟล์ override |
 | `protected_resources` | named volume `db-data`, `caddy-data` (dev) และ `stg-db-data` (staging-like) · การเปลี่ยนชื่อ volume นับเป็นการลบ |
 | `forbidden_settings` | `ENABLE_TEST_CONTROLS` ห้ามตั้งนอก dev (ชุด staging-like ของ QA นับว่านอก dev · ถ้า QA ต้อง reset ข้อมูลให้ใช้ชุด dev) |
@@ -138,4 +138,4 @@ docker compose logs --since 30m --no-color api db web tls-proxy
 ## หมายเหตุงาน IaC
 
 - `docker/docker-compose.prod.yml` เก็บ mailpit ไว้โดยตั้งใจ (แอปส่งรหัสเข้าสู่ระบบผ่าน SMTP_HOST=mailpit และ SMTP จริงยังไม่ตัดสิน DEC-005) แต่ผูกพอร์ต UI/api กับ localhost · **ต่างจากสเปก 5.5 ข้อ 3 ที่เขียนว่าตัด mailpit** บันทึกเป็นข้อตัดสินของ AI ให้ PO ยืนยัน
-- Caddyfile สำหรับรันจริง (งาน 6.5) **ยังไม่ทำ** ถูกบล็อกจน hostname/certificate ได้คำตอบ (Open Item 7) · ตอนนี้ APP_BASE_URL ยังเป็น localhost จึงเข้าจากเครื่องอื่นได้เฉพาะผ่าน 4173/4443 และ certificate เป็นแบบ `tls internal`
+- Caddyfile สำหรับรันจริง (งาน 6.5) **ร่างแล้วสำหรับ `localhost`** ที่ `docker/Caddyfile.prod` (admin off, access log JSON ไม่มี query string พร้อม request id, header ปลอดภัย 3 ตัว ไม่มี HSTS/CSP โดยตั้งใจ) ทดลองรันแล้ว 2026-12-03 ผลใน [tls-localhost.md](../runbooks/tls-localhost.md) · hostname/certificate จริง **ยังบล็อก** (Open Item 7) · APP_BASE_URL ยังเป็น `http://localhost:4173` ลิงก์ในอีเมลจึงยังเป็น http · NFR-mrr-003 ว่าพอหรือไม่ให้ผู้รีวิวตัดสิน

@@ -99,7 +99,7 @@ Output
 | 2 | ตรวจ `.env.example` ให้ครบทุกตัวแปรที่ compose ใช้ | ลดเหตุ stack ไม่ขึ้นเพราะขาดตัวแปร |
 | 3 | ไฟล์ override สำหรับรันจริง (restart policy, log rotation, ผูกพอร์ตกับ localhost, `ENABLE_TEST_CONTROLS=false` · **เก็บ mailpit ไว้** เพราะ SMTP จริงยังไม่ตัดสิน DEC-005) | ไม่แก้ไฟล์ที่ `/dev:deploy` ดูแล |
 | 4 | runbook backup/restore ของฐานข้อมูล | ปลายทาง backup ยัง `[TBD]` |
-| 5 | Caddyfile สำหรับรันจริง | **ถูกบล็อก** — `tls internal` ใช้ได้เฉพาะ dev (NFR-mrr-003) ต้องรู้ hostname และ certificate จริงก่อน |
+| 5 | Caddyfile สำหรับรันจริง | **ร่างแล้วสำหรับ `localhost`** (`docker/Caddyfile.prod` ติดตั้งผ่านไฟล์ override · เจ้าของงานเลือก localhost 2026-12-03) ยังใช้ `tls internal` · hostname และ certificate จริง **ยังบล็อก** รอ Open Item 7 · ดู [tls-localhost.md](runbooks/tls-localhost.md) |
 | — | route `/health`, logger ที่มี request id, แสดง version | เป็นงานของแอป ไม่ใช่ IaC · ดูรายการพึ่งพางานโค้ดใน [profiles/mrr.md](profiles/mrr.md) |
 
 ## 4. สิ่งที่ปรับจาก PDF ต้นฉบับ (N42)
