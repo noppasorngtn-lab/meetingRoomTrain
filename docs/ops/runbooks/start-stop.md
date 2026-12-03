@@ -71,9 +71,9 @@ docker compose --env-file .env ps -a
 |---|---|
 | เวลาให้บริการ (เปิดช่วงไหน) | [TBD] |
 | NFR-mrr-004 (Uptime 99.9%) ใช้กับเครื่องที่ไม่ได้เปิดตลอดอย่างไร | [TBD] — PO ตัดสิน AI ไม่ตัดสิน |
-| ปลายทาง backup | [TBD] |
-| ผู้ดูแลเมื่อเกิดเหตุนอกเวลางาน | [TBD] |
-| เปิดอัตโนมัติหลังล็อกอินหรือให้คนเปิดเอง | ตอนนี้ `AutoStart` = False (ตรวจแล้ว 2026-12-03) ให้ผู้ดูแลเครื่องตัดสินว่าจะเปิดหรือไม่ `[TBD]` |
+| ปลายทาง backup | `mrr-db-backups` บนดิสก์ C: (เจ้าของงานกำหนด) · ดู [backup-restore.md](backup-restore.md) |
+| เปิดอัตโนมัติหลังล็อกอินหรือให้คนเปิดเอง | เจ้าของงานสั่งเปิด: ตั้ง `AutoStart` = True แล้ว 2026-12-03 (ไฟล์ตั้งค่าเดิมสำรองเป็น `settings-store.json.bak-before-autostart`) · **ยังไม่ยืนยันด้วยการรีบูตจริง** และต้องล็อกอิน Windows ก่อน (ไม่ใช่ตอนบูต) |
+| ผู้ดูแลเมื่อเกิดเหตุนอกเวลางาน | IT Admin (เจ้าของงานแจ้ง) ยังไม่ระบุชื่อและช่องทางติดต่อ `[TBD]` |
 
 ## 7. ผลทดลองรันจริง (2026-12-03, AI รันตามคำสั่งเจ้าของงาน)
 
@@ -91,6 +91,6 @@ docker compose --env-file .env ps -a
 
 | ฆ่า db กะทันหัน (`docker kill -s KILL`) ระหว่างงานเขียนหนักบนฐานทดลอง | db ออก 137 · ภายใน ~12 วินาที **restart policy ไม่ได้เปิดกลับให้เอง** (ต้องรัน `up -d`) · หลังเปิด log แสดง "not properly shut down; automatic recovery" → "ready to accept connections" · แถวที่ commit ไม่มีช่องว่าง (5,698 แถว max = count) · `mrr` จริงไม่เปลี่ยน |
 | restart Docker Desktop (`docker desktop restart`) ขณะ stack รันอยู่ | db ปิดแบบสะอาด ("database system is shut down") แล้วทุก container **ขึ้นกลับเองด้วย `unless-stopped`** healthy ข้อมูลครบ (1,982 แถว) |
-| ตั้งค่า Docker Desktop `AutoStart` (เปิดเมื่อล็อกอิน) | **`False` บนเครื่องนี้** (อ่านจาก `%APPDATA%\Docker\settings-store.json`) หลังรีบูตเครื่อง Docker Desktop จึงไม่เริ่มเอง และ stack ไม่ขึ้นจนกว่าคนจะเปิด Docker Desktop · restart policy ช่วยได้เฉพาะหลัง Docker Desktop ทำงานอยู่แล้ว |
+| ตั้งค่า Docker Desktop `AutoStart` (เปิดเมื่อล็อกอิน) | **`False` ตอนทดลอง** (อ่านจาก `%APPDATA%\Docker\settings-store.json`) ภายหลังเจ้าของงานสั่งเปิดและตั้งเป็น `True` แล้ว (หัวข้อ 6) · ก่อนเปิด หลังรีบูตเครื่อง Docker Desktop จึงไม่เริ่มเอง และ stack ไม่ขึ้นจนกว่าคนจะเปิด Docker Desktop · restart policy ช่วยได้เฉพาะหลัง Docker Desktop ทำงานอยู่แล้ว |
 
 ไม่ได้ทดลอง: **รีบูตเครื่องจริง** (จะตัด session นี้ และเป็นการปิดเครื่องของผู้ใช้โดยไม่ได้ขออนุญาต) และการตัดไฟจริง (`docker kill` จำลองได้เฉพาะ container ตาย ไม่ใช่ทั้งโฮสต์ดับ จึงไม่ครอบคลุมกรณีดิสก์เขียนไม่ครบจากไฟฟ้าดับ)
