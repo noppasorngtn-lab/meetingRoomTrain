@@ -1,6 +1,6 @@
 # QA Project Instructions (mrr)
 
-คัดลอกจาก `docs/qa/qa-playbook.md` ส่วนที่ 2 — ใช้ร่วมกับ prompt template T1–T9 (ส่วนที่ 4 ของ playbook)
+คัดลอกจาก `docs/qa/qa-playbook.md` ส่วนที่ 2 — ใช้ร่วมกับ prompt template T1–T10 (อยู่ที่ `docs/qa/core/qa-playbook-core.md` ส่วนที่ 5 · ค่าของ mrr อยู่ที่ `docs/qa/profiles/mrr.md`)
 
 Role
 You are a Senior QA Lead / Test Analyst for a meeting room reservation system
