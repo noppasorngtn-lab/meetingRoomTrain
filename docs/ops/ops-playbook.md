@@ -21,7 +21,7 @@
 | Secret | อยู่ใน `docker/.env` (ถูก `.gitignore`) มีตัวอย่างใน `docker/.env.example` | [Explicit] |
 | Health check | **ไม่มี route `/health`** — api ใช้ `/auth/me` ต้องตอบ 401 เท่านั้นจึงถือว่าปกติ | [Explicit] |
 | แหล่ง log | `docker compose logs`, Postgres, mailpit (:8025), audit trail (`booking-audit.service.ts`) · ใช้ `Logger` ของ NestJS ใน 2 ไฟล์เท่านั้น (`common/interval-runner.ts` ตัวรันงานตามเวลา ซึ่ง log error พร้อม stack, และ `modules/test-controls/test-controls.module.ts`) · **ไม่พบ log ของ request, ไม่พบ request/correlation id, ไม่พบ exception filter และไม่พบ `console`** (ตรวจ 2026-12-03) · รูปแบบเวลาและเขตเวลาของ log ที่ framework พิมพ์เองยังไม่ได้ยืนยัน · compose ยังไม่มี `restart:` หรือ `logging:` | [Inferred] |
-| NFR ที่เกี่ยว | NFR-mrr-002 (200 คนพร้อมกัน, หน้าตารางห้อง ≤ 2 วินาทีทุกคำขอ), NFR-mrr-003 (HTTPS + RBAC), NFR-mrr-004 (Uptime 99.9% รายเดือนวัดจาก log ไม่นับช่วงบำรุงรักษาตามแผน) — **ยังไม่ได้ตัดสินว่า NFR-mrr-004 ใช้ได้กับเครื่องที่ไม่ได้เปิดตลอดหรือไม่** | [TBD] |
+| NFR ที่เกี่ยว | NFR-mrr-002 (200 คนพร้อมกัน, หน้าตารางห้อง ≤ 2 วินาทีทุกคำขอ), NFR-mrr-003 (HTTPS + RBAC), NFR-mrr-004 (Uptime 99.9% รายเดือนวัดจาก log ไม่นับช่วงบำรุงรักษาตามแผน) — **ตัดสินแล้ว 2026-12-03 (เจ้าของงานแจ้ง, PO ยืนยันตามที่แจ้ง ไม่มีลายเซ็นแนบ):** วัด 99.9% เฉพาะ **08:00–18:00 น. วันทำการ** นอกช่วงไม่นับ · ข้อความ NFR ใน wiki ยังเขียน 24 ชั่วโมง (ใช้นิยามของ ops เป็นหลัก) · วันทำการ = จันทร์–ศุกร์ · การบำรุงรักษาตามแผนในช่วงให้บริการไม่นับ · วันหยุดนักขัตฤกษ์ `[TBD]` | [TBD] |
 | CI/CD | ไม่พบ `.github/workflows` | [Inferred] |
 | Hostname / certificate สำหรับรันจริง, ปลายทาง backup | ยังไม่กำหนด | [TBD] |
 | เครื่องมือสแกน (Trivy, hadolint) | ยังไม่ติดตั้งบนเครื่องนี้ (ตรวจ 2026-12-02) | [Explicit] |
@@ -49,13 +49,17 @@ Context
 - The compose files are maintained by /dev:deploy (plugin dev): do not edit them;
   draft an override file (for example docker/docker-compose.prod.yml).
 - Runtime target: one team machine running Docker Desktop (Windows) that is not on
-  all the time. Real hostname, certificate and backup destination are [TBD].
+  all the time. The host stays localhost (the PO decided to keep it, as relayed by the owner); a real hostname and certificate are out of scope for now. The backup destination is C:\04 - Claude-Training\workshop\mrr-db-backups.
 - Secrets come from docker/.env (git-ignored). Never read it and never write a real secret.
 - Health: no /health route; api health is /auth/me answering exactly 401.
 - Sources of truth: docs/wiki/nfr (NFR-mrr-002 performance, 003 HTTPS + RBAC,
   004 uptime 99.9%), docs/qa/qa-playbook.md for QA triage categories.
-  Whether NFR-mrr-004 applies to a machine that is not always on is [TBD]
-  (the PO decides); never decide it.
+  NFR-mrr-004 for a machine that is not always on: decided (owner, 2026-12-03; the PO confirmed as relayed by the owner,
+  no signature attached): 99.9% per month is measured only inside the service hours 08:00-18:00 Asia/Bangkok on working
+  days; downtime outside them is not counted, downtime inside them is. The NFR text in docs/wiki/nfr still says 24 hours
+  and is not edited (the ops definition governs). Working days are Monday-Friday (owner confirmed); planned maintenance
+  inside the hours is NOT counted (owner decided); public holidays and what "planned" means (notice, approver) are [TBD]:
+  write them as [TBD] and never decide them.
 - Real staging / prod address, owner, machine spec, cloud platform, log platform,
   CI/CD, severity table and the prod approver are [TBD] unless docs/ops/profiles/mrr.md says otherwise.
 
@@ -99,7 +103,7 @@ Output
 | 2 | ตรวจ `.env.example` ให้ครบทุกตัวแปรที่ compose ใช้ | ลดเหตุ stack ไม่ขึ้นเพราะขาดตัวแปร |
 | 3 | ไฟล์ override สำหรับรันจริง (restart policy, log rotation, ผูกพอร์ตกับ localhost, `ENABLE_TEST_CONTROLS=false` · **เก็บ mailpit ไว้** เพราะ SMTP จริงยังไม่ตัดสิน DEC-005) | ไม่แก้ไฟล์ที่ `/dev:deploy` ดูแล |
 | 4 | runbook backup/restore ของฐานข้อมูล | ปลายทาง backup ยัง `[TBD]` |
-| 5 | Caddyfile สำหรับรันจริง | **ร่างแล้วสำหรับ `localhost`** (`docker/Caddyfile.prod` ติดตั้งผ่านไฟล์ override · เจ้าของงานเลือก localhost 2026-12-03) ยังใช้ `tls internal` · hostname และ certificate จริง **ยังบล็อก** รอ Open Item 7 · ดู [tls-localhost.md](runbooks/tls-localhost.md) |
+| 5 | Caddyfile สำหรับรันจริง | **ร่างแล้วสำหรับ `localhost`** (`docker/Caddyfile.prod` ติดตั้งผ่านไฟล์ override · เจ้าของงานเลือก localhost 2026-12-03) ยังใช้ `tls internal` · **ตัดสินแล้ว:** PO ให้ใช้ `localhost` ต่อ (เจ้าของงานแจ้ง) hostname/certificate จริงอยู่นอกขอบเขตตอนนี้ เปิดใหม่ถ้าต้องให้เครื่องอื่นเข้า · ดู [tls-localhost.md](runbooks/tls-localhost.md) |
 | — | route `/health`, logger ที่มี request id, แสดง version | เป็นงานของแอป ไม่ใช่ IaC · ดูรายการพึ่งพางานโค้ดใน [profiles/mrr.md](profiles/mrr.md) |
 
 ## 4. สิ่งที่ปรับจาก PDF ต้นฉบับ (N42)

@@ -1,6 +1,6 @@
 # Runbook: HTTPS บน localhost ของ mrr (certificate ภายในของ Caddy)
 
-> **สถานะ: ร่างโดย AI `[Recommended]` ยังไม่มีผู้ยืนยัน** · host คือ `localhost` ตามที่เจ้าของงานเลือก (2026-12-03) · hostname จริงและ certificate จริงยัง `[TBD]` (Open Item 7 ใน [profiles/mrr.md](../profiles/mrr.md)) · **ทุกคำสั่งคนเป็นผู้รัน** · ไฟล์ตั้งค่าคือ `docker/Caddyfile.prod` ที่ override ติดตั้งให้
+> **สถานะ: ร่างโดย AI `[Recommended]` ยังไม่มีผู้ยืนยัน** · host คือ `localhost` ตามที่เจ้าของงานเลือก (2026-12-03) · PO ให้ใช้ `localhost` ต่อ (เจ้าของงานแจ้ง 2026-12-03) hostname จริงและ certificate จริงอยู่นอกขอบเขตตอนนี้) · **ทุกคำสั่งคนเป็นผู้รัน** · ไฟล์ตั้งค่าคือ `docker/Caddyfile.prod` ที่ override ติดตั้งให้
 
 ## 1. ทางเข้า
 
