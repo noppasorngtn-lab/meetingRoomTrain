@@ -1,0 +1,54 @@
+# Override for running mrr on the team machine (docs/ops/ops-playbook.md, plan task 6.3). DRAFT: [Recommended], not yet reviewed or approved by a person.
+#
+# Use it ON TOP of the dev file, never alone and never replacing it:
+#   docker compose -f docker/docker-compose.yml -f docker/docker-compose.prod.yml --env-file docker/.env up -d
+# docker-compose.yml is maintained by /dev:deploy, so it is not edited. Same project name (mrr) and same named volumes
+# (db-data, caddy-data): this file creates, renames and removes no volume, so existing data stays where it is.
+#
+# What it changes (every value marked [Recommended] is an AI proposal for a person to confirm):
+#  1. ENABLE_TEST_CONTROLS is "false": the app opens /__test/* only when the value is exactly 'true'.
+#  2. restart: unless-stopped on every service. Docker Desktop on Windows does not start itself at boot, so this only
+#     helps once Docker Desktop is running (see docs/ops/runbooks/start-stop.md).
+#  3. log rotation (json-file, 10m x 5 files per service) so logs cannot fill the disk [Recommended values].
+#  4. db stop_grace_period 60s so PostgreSQL has time to shut down cleanly [Recommended value, size of data unknown].
+#  5. host ports 3000 (api) and 8025 (mailpit UI) are bound to 127.0.0.1 only; the web front (4173) and the TLS front (4443) keep their ports.
+#
+# What it does NOT change (still open, see docs/ops/profiles/mrr.md):
+#  - mailpit stays: the app sends sign-in codes and magic links through SMTP_HOST=mailpit and the real SMTP relay is
+#    undecided (DEC-005). Anyone who can open :8025 can read those codes, which is why it is bound to localhost.
+#  - APP_BASE_URL stays http://localhost:4173 and Caddy keeps `tls internal`: a real hostname and certificate are [TBD].
+#  - no secret is written here; POSTGRES_PASSWORD still comes from docker/.env.
+
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "5"
+
+services:
+  db:
+    restart: unless-stopped
+    stop_grace_period: 60s
+    logging: *logging
+
+  mailpit:
+    restart: unless-stopped
+    ports: !override
+      - "127.0.0.1:8025:8025"
+    logging: *logging
+
+  api:
+    restart: unless-stopped
+    environment:
+      ENABLE_TEST_CONTROLS: "false"
+    ports: !override
+      - "127.0.0.1:3000:3000"
+    logging: *logging
+
+  web:
+    restart: unless-stopped
+    logging: *logging
+
+  tls-proxy:
+    restart: unless-stopped
+    logging: *logging
